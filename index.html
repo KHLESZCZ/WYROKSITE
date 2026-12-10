@@ -159,9 +159,40 @@
     @keyframes tintGlitch{0%,91%,93%,100%{opacity:0;transform:translateX(0)}91.2%{opacity:.9;transform:translateX(-8px)}91.6%{opacity:.35;transform:translateX(5px)}92%{opacity:0;transform:translateX(0)}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
     @media(max-width:600px){header{min-height:78vh}.mark{width:94vw}.eyebrow{letter-spacing:.3em;font-size:9px}.photo-wrap{margin-bottom:75px}.video-section{margin-bottom:75px}footer{font-size:8px;letter-spacing:.15em}}
+
+    /* Homepage BIO: two-column story panels */
+    .bio-home{max-width:1180px;margin:0 auto 112px;padding:0 5vw;scroll-margin-top:30px}
+    .bio-home .bio-intro{margin:0 0 38px;padding:0 0 25px;border-bottom:1px solid rgba(181,9,8,.35)}
+    .bio-home .bio-intro h1{font-size:clamp(42px,6vw,72px);line-height:.95;letter-spacing:-.07em;margin:0 0 12px;color:#eee5dc}
+    .bio-home .bio-intro h2{font-size:11px;font-weight:400;margin:0 0 18px;color:#a49a91;letter-spacing:.28em;text-transform:uppercase}
+    .bio-home .bio-kicker{margin:0;color:#d4c9c0;font-size:clamp(16px,1.8vw,21px);line-height:1.6;max-width:60ch}
+    .bio-home .bio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;align-items:stretch}
+    .bio-home .bio-card{position:relative;min-width:0;padding:23px 23px 24px 27px;background:linear-gradient(145deg,rgba(24,19,18,.9),rgba(10,9,9,.82));border:1px solid rgba(130,65,58,.24);border-left:2px solid rgba(181,9,8,.62);box-shadow:0 16px 42px rgba(0,0,0,.24);overflow:hidden}
+    .bio-home .bio-card:after{content:"";position:absolute;top:0;right:0;width:46px;height:1px;background:rgba(181,9,8,.6);box-shadow:0 0 12px rgba(181,9,8,.5)}
+    .bio-home .bio-card p{margin:0!important;max-width:none!important;color:#d0c8c0!important;font-size:clamp(14px,1.08vw,15.5px)!important;line-height:1.85!important}
+    .bio-home .bio-index{display:block;margin:0 0 11px;color:#d21b16;font-size:9px;letter-spacing:.3em}
+    .bio-home .bio-last-card{grid-column:1/-1;background:linear-gradient(110deg,rgba(60,8,7,.38),rgba(13,10,10,.9))}
+    .bio-home .bio-last-card p{font-size:clamp(18px,2vw,24px)!important;color:#f1e7de!important;letter-spacing:.02em}
+    .bio-home .bio-intro[data-reveal],.bio-home .bio-card[data-reveal]{opacity:1;visibility:visible}
+    .bio-home .bio-intro.is-visible,.bio-home .bio-card.is-visible{animation:bioRise .8s cubic-bezier(.2,.7,.2,1) both}
+    @keyframes bioRise{from{opacity:.35;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:760px){.bio-home .bio-grid{grid-template-columns:1fr;gap:15px}.bio-home .bio-last-card{grid-column:auto}.bio-home .bio-card{padding:20px 19px 21px 23px}}
+    @media(prefers-reduced-motion:reduce){.bio-home .bio-intro.is-visible,.bio-home .bio-card.is-visible{animation:none!important}}
+
+    .page-edge-flash{position:fixed;inset:0;z-index:9996;pointer-events:none;overflow:hidden}
+    .page-edge-flash:before,.page-edge-flash:after{content:"";position:absolute;inset:0;pointer-events:none}
+    .page-edge-flash:before{opacity:.55;background:
+      linear-gradient(90deg,rgba(190,8,8,.34),transparent 2.2%,transparent 97.8%,rgba(190,8,8,.28)),
+      linear-gradient(180deg,rgba(220,18,12,.34),transparent 2%,transparent 98%,rgba(160,5,5,.3));
+      box-shadow:inset 0 0 24px rgba(181,9,8,.18);animation:edgeVoltage 7.4s steps(1,end) infinite}
+    .page-edge-flash:after{inset:3px;opacity:.35;border:1px solid rgba(190,12,8,.22);box-shadow:inset 0 0 14px rgba(181,9,8,.12);animation:edgeSnap 5.9s steps(1,end) infinite}
+    @keyframes edgeVoltage{0%,12%,14%,39%,41%,68%,70%,100%{opacity:.18;filter:brightness(.7)}13%{opacity:.88;filter:brightness(1.8)}40%{opacity:.58;filter:brightness(1.5)}69%{opacity:1;filter:brightness(2)}}
+    @keyframes edgeSnap{0%,31%,33%,77%,79%,100%{opacity:.12;transform:translate(0)}32%{opacity:.8;transform:translate(1px,-1px)}78%{opacity:.65;transform:translate(-1px,1px)}}
+    @media(prefers-reduced-motion:reduce){.page-edge-flash:before,.page-edge-flash:after{animation:none;opacity:.16}}
   </style>
 </head>
 <body>
+  <div class="page-edge-flash" aria-hidden="true"></div>
 
   <section class="entry-screen" id="entryScreen" aria-label="WYROK intro">
     <div class="entry-inner">
@@ -177,7 +208,7 @@
     <div class="scroll">Scroll to descend</div>
   </header>
   <nav class="site-nav" aria-label="Main navigation">
-    <a href="bio.html">Bio</a>
+    <a href="#bio">Bio</a>
     <a href="#band-photo">The band</a>
     <a href="#latest-video">Video</a>
     <a href="#contact">Contact</a>
@@ -186,6 +217,17 @@
     <section id="band-photo" aria-label="Band photograph">
       <p class="section-label">01 / The band</p>
       <div class="photo-wrap"><img class="band-photo" src="assets/band-photo.webp" alt="Band portrait"><span class="glitch-tint" aria-hidden="true"></span><span class="edge-flicker" aria-hidden="true"></span></div>
+    </section>
+    <section class="bio-home" id="bio" aria-label="WYROK biography">
+      <p class="section-label">02 / Bio</p>
+      <div class="bio-intro" data-reveal>
+        <h1>WYROK</h1>
+        <h2>Bydgoszcz, Poland | Thrash / Death Metal</h2>
+        <p class="bio-kicker">A history written in noise, silence and return.</p>
+      </div>
+      <div class="bio-grid">
+      <section class="bio-card" data-reveal><span class="bio-index">01</span><p class="bio-lead">Niektóre historie nie mają końca. Zostają przerwane, pogrzebane pod warstwami czasu, zmieniają twarze i nazwy, by po latach powrócić z tym samym ciężarem. Historia Wyroku jest jedną z nich.</p></section><section class="bio-card" data-reveal><span class="bio-index">02</span><p>Korzenie zespołu sięgają 1983 roku. Bydgoszcz, początek lat osiemdziesiątych. Czasy, w których dostęp do muzyki był ograniczony, sprzęt trudno osiągalny, a metalowa scena dopiero nabierała kształtów. Nie było profesjonalnych studiów, rozbudowanych sal prób ani łatwego dostępu do instrumentów. Były piwnice, prowizoryczne zestawy perkusyjne, pożyczane kasety i ludzie, których łączyła potrzeba tworzenia czegoś własnego. Tak rodziła się historia, która miała przetrwać znacznie dłużej niż jej pierwsi uczestnicy przypuszczali.</p></section><section class="bio-card" data-reveal><span class="bio-index">03</span><p>Początkowo jako Wy'Rock, zespół stopniowo przesuwał się w kierunku coraz cięższych brzmień. Wraz z pojawieniem się gitarzysty Radosława „Freda” Giżyńskiego i zmianami w składzie rozpoczął się kolejny rozdział – Morgoth. Pod tym szyldem muzycy zaznaczyli swoją obecność na polskiej scenie metalowej, dzieląc scenę z zespołami takimi jak Vader, Quo Vadis czy Armagedon. Był to czas intensywnego koncertowania, podróży z instrumentami pod pachą, występów organizowanych własnymi siłami i budowania pozycji w środowisku, które nie wybaczało słabości.</p></section><section class="bio-card" data-reveal><span class="bio-index">04</span><p>Historia nie biegła jednak prostą linią. Zmiany personalne, muzyczne poszukiwania i kolejne rozstania prowadziły do powstawania nowych konfiguracji. Na tej drodze pojawiło się również Indulgence – projekt związany z muzykami bydgoskiego podziemia, będący kolejnym rozdziałem tej samej niepokornej historii. Równolegle rozwijały się inne inicjatywy, a dawni członkowie zespołu podążali własnymi ścieżkami. Nazwy się zmieniały, składy rozpadały i odradzały, lecz wspólne doświadczenia pozostały.</p></section><section class="bio-card" data-reveal><span class="bio-index">05</span><p>Po latach działalność została przerwana. Muzykę zastąpiła codzienność – praca, rodziny, zobowiązania i życie toczące się poza sceną. Instrumenty odstawiono, a ludzie, którzy kiedyś spędzali noce w salach prób, znaleźli się po przeciwnych stronach własnych życiorysów. Nie był to jednak definitywny koniec.</p></section><section class="bio-card" data-reveal><span class="bio-index">06</span><p>Powrót do grania okazał się czymś więcej niż próbą odtworzenia dawnych czasów. Był odzyskaniem części siebie, której nie udało się zastąpić niczym innym. Po latach ciszy ponownie pojawiła się potrzeba tworzenia, spotkania z ludźmi, wspólnego hałasu i wyrzucenia z siebie wszystkiego, co przez lata pozostawało niewypowiedziane.</p></section><section class="bio-card" data-reveal><span class="bio-index">07</span><p>W 2005/2006 roku rozpoczął się kolejny etap działalności, początkowo pod nazwą Wy'Rock. Z czasem nazwa ewoluowała w Wyrok – krótszą, surowszą i bardziej bezpośrednią. Zanim nagraliśmy album „Judgement”, ukazały się wydawnictwa „Human Carcass” (2007) oraz „Espana” (2009). W 2012 roku ukazał się album „Judgement”, otwierający nowy rozdział w historii zespołu. Późniejsze wydawnictwa, w tym „To the Last Drop of Blood”, kontynuowały muzyczną drogę zakorzenioną w thrash i death metalu.</p></section><section class="bio-card" data-reveal><span class="bio-index">08</span><p>Dzisiejszy Wyrok jest spotkaniem różnych pokoleń, doświadczeń i muzycznych osobowości. To zespół, którego historia nie została zamknięta w jednej epoce ani jednym składzie. Łączy ludzi, których poza codziennością wciąż prowadzi ta sama potrzeba – grać, tworzyć i pozostać wiernym muzyce, niezależnie od wieku, okoliczności i zmieniającego się świata.</p></section><section class="bio-card" data-reveal><span class="bio-index">09</span><p>Nie ma tu kalkulacji podporządkowanej komercyjnym oczekiwaniom. Nie ma potrzeby wpisywania się w aktualne trendy ani udowadniania czegokolwiek na siłę. Jest ciężar riffów, bezkompromisowość i energia, która nie potrzebuje uzasadnienia.</p></section><section class="bio-card" data-reveal><span class="bio-index">10</span><p>Wyrok nie jest próbą powrotu do przeszłości. Jest dowodem na to, że przeszłość nigdy do końca nie odeszła.</p></section><section class="bio-card bio-last-card" data-reveal><span class="bio-index">11</span><p class="bio-last"><strong>Niektóre wyroki nie ulegają przedawnieniu.</strong></p></section>
+    </div>
     </section>
     <section class="video-section" id="latest-video" aria-label="Latest music video">
       <p class="section-label">03 / Latest transmission</p>
@@ -428,6 +470,23 @@
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+})();
+</script>
+
+<script>
+(() => {
+  const items = document.querySelectorAll('#bio [data-reveal]');
+  if (!items.length || !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.08, rootMargin:'0px 0px -25px 0px'});
+  items.forEach(item => observer.observe(item));
 })();
 </script>
 
