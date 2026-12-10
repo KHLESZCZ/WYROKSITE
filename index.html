@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080707">
+  <meta name="referrer" content="origin">
+  <meta name="description" content="Official website — latest video and band photo.">
+  <title>OFFICIAL — Band</title>
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
+  <style>
+    :root{--red:#b50908;--ink:#080707;--paper:#e9e4dc;--muted:#aaa39b}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+    body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.58;background:radial-gradient(ellipse at 18% 22%,rgba(83,83,83,.13),transparent 28%),radial-gradient(ellipse at 82% 68%,rgba(96,18,14,.12),transparent 32%),repeating-linear-gradient(178deg,transparent 0 31px,rgba(170,170,170,.025) 32px,transparent 33px 67px),repeating-linear-gradient(90deg,transparent 0 119px,rgba(190,190,190,.018) 120px,transparent 121px 241px),linear-gradient(135deg,#0b0a0a 0%,#080707 45%,#100b0b 100%);animation:industrialBreath 16s ease-in-out infinite alternate}
+    .topline{height:5px;background:var(--red)}
+    header{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:7vh 6vw 8vh;position:relative;text-align:center;isolation:isolate}
+    header:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(100,0,0,.16),transparent 58%);z-index:-1}
+    .mark{width:min(82vw,900px);max-height:42vh;object-fit:contain;filter:drop-shadow(0 0 18px rgba(181,9,8,.18));animation:reveal 1.2s ease both,logoPulse 5.2s ease-in-out 1.2s infinite;transform-origin:center}
+    .eyebrow{margin:35px 0 0;color:#9c9690;font-size:10px;letter-spacing:.55em;text-transform:uppercase}
+    .scroll{position:absolute;bottom:28px;color:#77716c;font-size:9px;letter-spacing:.35em;text-transform:uppercase}
+    .scroll:after{content:"";display:block;width:1px;height:35px;background:var(--red);margin:14px auto 0}
+    main{max-width:1250px;margin:auto;padding:0 5vw 100px}
+    .section-label{display:flex;align-items:center;gap:16px;margin:0 0 22px;color:var(--red);font-size:10px;letter-spacing:.42em;text-transform:uppercase}
+    .section-label:after{content:"";height:1px;background:#3b2523;flex:1}
+    .photo-wrap{position:relative;margin-bottom:100px;isolation:isolate;overflow:hidden;background:#080707;box-shadow:0 24px 80px rgba(0,0,0,.65)}
+    .photo-wrap:before{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid #5b1715;z-index:-1}
+    .band-photo{position:relative;z-index:0;display:block;width:100%;height:auto;max-height:75vh;object-fit:cover;filter:contrast(1.08) saturate(.78);transform:scale(1.015);animation:photoDrift 18s ease-in-out infinite,photoGlitch 9s steps(1,end) 2s infinite;will-change:transform,filter}
+    .photo-wrap:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.22;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.34) 4px),linear-gradient(115deg,transparent 15%,rgba(180,10,8,.10) 48%,transparent 68%);mix-blend-mode:screen;animation:scanPass 7s linear infinite}
+    .photo-wrap .glitch-tint{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent 0 37%,rgba(255,0,40,.22) 38% 39%,transparent 40% 62%,rgba(0,190,255,.16) 63% 64%,transparent 65%);mix-blend-mode:screen;animation:tintGlitch 8.5s steps(1,end) 3s infinite}
+    .video-section{max-width:900px;margin:0 auto 100px}
+    h1{font-size:clamp(28px,5vw,58px);line-height:.98;letter-spacing:-.055em;text-transform:uppercase;margin:0 0 28px;font-weight:900}
+    .video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#151111;border:1px solid #38201e;box-shadow:0 20px 70px #000}
+    .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .watch{display:inline-flex;align-items:center;gap:12px;margin-top:22px;color:var(--paper);text-decoration:none;font-size:10px;letter-spacing:.3em;text-transform:uppercase;border-bottom:1px solid var(--red);padding:0 0 10px;transition:color .2s}
+    .watch:hover{color:#ff5b50}.play{width:24px;height:24px;display:grid;place-items:center;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);}
+    .socials{display:flex;justify-content:center;align-items:center;gap:34px;margin:-28px auto 72px;padding:22px 0;border-top:1px solid #2a201e;border-bottom:1px solid #2a201e}
+    .social-link{position:relative;display:grid;place-items:center;width:58px;height:58px;color:#e9e4dc;text-decoration:none;transition:transform .25s,color .25s;isolation:isolate}
+    .social-link svg{position:relative;z-index:2;width:27px;height:27px;fill:currentColor;filter:drop-shadow(0 0 7px rgba(181,9,8,.55))}
+    .social-link:before,.social-link:after{content:"";position:absolute;z-index:1;left:50%;bottom:5px;width:25px;height:35px;transform:translateX(-50%);border-radius:55% 45% 55% 45%;background:radial-gradient(ellipse at 50% 80%,#fff0a6 0 10%,#ff7a16 28%,#d20b08 58%,transparent 72%);filter:blur(5px);opacity:.7;animation:flameDance 1.15s ease-in-out infinite alternate}
+    .social-link:after{width:37px;height:43px;bottom:2px;filter:blur(10px);opacity:.42;animation-duration:.78s;animation-direction:alternate-reverse}
+    .social-link:hover{transform:translateY(-5px) scale(1.08);color:#fff1df}
+    .social-link:hover:before{opacity:1;filter:blur(3px)}
+    .social-link:focus-visible{outline:1px solid var(--red);outline-offset:5px}
+    @keyframes flameDance{0%{transform:translateX(-50%) rotate(-7deg) scale(.88,1);border-radius:55% 45% 55% 45%}50%{transform:translateX(-48%) rotate(5deg) scale(1.05,.94)}100%{transform:translateX(-52%) rotate(-3deg) scale(.92,1.12);border-radius:45% 55% 48% 52%}}
+    footer{border-top:1px solid #2a201e;padding:28px 5vw 34px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#716b66;font-size:9px;letter-spacing:.25em;text-transform:uppercase}
+    footer span:last-child{color:#a49a91}
+    @keyframes industrialBreath{0%{filter:contrast(1) brightness(.92)}100%{filter:contrast(1.08) brightness(1.04)}}
+    @keyframes reveal{from{opacity:0;transform:translateY(16px);filter:blur(8px)}to{opacity:1;transform:none;filter:drop-shadow(0 0 18px rgba(181,9,8,.18))}}
+    @keyframes logoPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 14px rgba(181,9,8,.14))}50%{transform:scale(1.018);filter:drop-shadow(0 0 30px rgba(181,9,8,.42))}}
+    @keyframes photoDrift{0%,100%{transform:scale(1.015) translate3d(0,0,0)}50%{transform:scale(1.075) translate3d(-.35%,.2%,0)}}
+    @keyframes photoGlitch{0%,87%,89%,91%,100%{clip-path:inset(0);filter:contrast(1.08) saturate(.78);transform:scale(1.04) translate(0,0)}87.2%{clip-path:inset(16% 0 62% 0);filter:contrast(1.35) saturate(1.25) hue-rotate(-12deg);transform:scale(1.04) translate(7px,-2px)}87.6%{clip-path:inset(54% 0 24% 0);transform:scale(1.04) translate(-9px,1px)}88%{clip-path:inset(0);transform:scale(1.04) translate(2px,0)}90%{clip-path:inset(32% 0 48% 0);filter:contrast(1.4) saturate(1.3);transform:scale(1.04) translate(-5px,0)}}
+    @keyframes scanPass{0%{background-position:0 -100%}100%{background-position:0 200%}}
+    @keyframes tintGlitch{0%,91%,93%,100%{opacity:0;transform:translateX(0)}91.2%{opacity:.9;transform:translateX(-8px)}91.6%{opacity:.35;transform:translateX(5px)}92%{opacity:0;transform:translateX(0)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+    @media(max-width:600px){header{min-height:78vh}.mark{width:94vw}.eyebrow{letter-spacing:.3em;font-size:9px}.photo-wrap{margin-bottom:75px}.video-section{margin-bottom:75px}footer{font-size:8px;letter-spacing:.15em}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <img class="mark" src="assets/logo-transparent.png" alt="Band logo">
+    <p class="eyebrow">Official website · New video out now</p>
+    <div class="scroll">Scroll to descend</div>
+  </header>
+  <main>
+    <section aria-label="Band photograph">
+      <p class="section-label">01 / The band</p>
+      <div class="photo-wrap"><img class="band-photo" src="assets/band-photo.webp" alt="Band portrait"><span class="glitch-tint" aria-hidden="true"></span></div>
+    </section>
+    <section class="video-section" aria-label="Latest music video">
+      <p class="section-label">02 / Latest transmission</p>
+      <h1>Watch<br>the latest video.</h1>
+      <div class="video-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/isnVclvGNLA?rel=0&amp;playsinline=1" title="Latest music video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen></iframe>
+      </div>
+      <a class="watch" href="https://www.youtube.com/watch?v=isnVclvGNLA" target="_blank" rel="noopener"><span class="play"></span> Open on YouTube</a>
+    </section>
+  </main>
+  <nav class="socials" aria-label="Social media">
+    <a class="social-link" href="https://www.facebook.com/search/top?q=wyrok&amp;locale=pl_PL" target="_blank" rel="noopener noreferrer" aria-label="Wyrok on Facebook" title="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.42-3.2H13.5V7.55c0-.93.26-1.56 1.6-1.56h1.7V3.13c-.3-.04-1.35-.13-2.57-.13-2.55 0-4.3 1.56-4.3 4.43V9.6H7.05v3.2h2.88V21h3.57z"/></svg>
+    </a>
+    <a class="social-link" href="https://www.instagram.com/wyrokpl/" target="_blank" rel="noopener noreferrer" aria-label="Wyrok on Instagram" title="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg>
+    </a>
+  </nav>
+  <footer><span>© <span id="year">2026</span> · All noise reserved</span><span>Independent / Underground</span></footer>
+</body>
+</html>
