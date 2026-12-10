@@ -84,6 +84,22 @@
     @media(max-width:600px){body{padding-bottom:68px}.sound-dock{height:58px;gap:9px;padding:7px 10px}.sound-mark{font-size:8px;letter-spacing:.15em}.sound-state{display:none}#soundViz{height:36px}.sound-toggle{width:35px;height:35px;flex-basis:35px}}
     @media(prefers-reduced-motion:reduce){body:after{animation:none}.photo-wrap,.logo-link,.band-photo{transition:none}}
 
+
+    .site-nav{display:flex;justify-content:center;gap:clamp(22px,5vw,58px);padding:17px 18px;border-top:1px solid #2a201e;border-bottom:1px solid #2a201e;background:rgba(8,7,7,.82)}
+    .site-nav a{color:#aaa39b;text-decoration:none;font-size:9px;letter-spacing:.38em;text-transform:uppercase;transition:color .2s,text-shadow .2s}
+    .site-nav a:hover{color:#f1e8df;text-shadow:0 0 12px rgba(181,9,8,.8)}
+    .bio-section{max-width:900px;margin:0 auto 110px;scroll-margin-top:24px}
+    .bio-copy{border-left:1px solid rgba(181,9,8,.48);padding:4px 0 4px clamp(20px,4vw,46px);position:relative}
+    .bio-copy:before{content:"";position:absolute;left:-3px;top:0;width:5px;height:42px;background:#a20b08;box-shadow:0 0 16px rgba(181,9,8,.65)}
+    .bio-copy h1{font-size:clamp(38px,6vw,68px);margin:0 0 8px;letter-spacing:-.06em}
+    .bio-subtitle{margin:0 0 32px!important;color:#a49a91!important;font-size:11px!important;letter-spacing:.24em;text-transform:uppercase}
+    .bio-subtitle span{color:var(--red);padding:0 8px}
+    .bio-copy p{max-width:76ch;color:#c3bcb3;font-size:clamp(14px,1.35vw,16px);line-height:1.9;margin:0 0 23px}
+    .bio-copy .bio-lead{font-size:clamp(17px,1.8vw,21px);line-height:1.75;color:#eee5dc;margin-bottom:34px}
+    .bio-copy .bio-last{padding-top:12px;color:#f1e7de;font-size:clamp(17px,1.8vw,21px);letter-spacing:.01em}
+    .bio-copy .bio-last strong{color:#d7c8bb}
+    @media(max-width:600px){.site-nav{gap:20px;padding:15px 8px}.site-nav a{font-size:8px;letter-spacing:.22em}.bio-section{margin-bottom:78px}.bio-copy{padding-left:18px}.bio-copy p{line-height:1.78}}
+
     .topline{height:5px;background:var(--red)}
     header{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:7vh 6vw 8vh;position:relative;text-align:center;isolation:isolate}
     header:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(100,0,0,.16),transparent 58%);z-index:-1}
@@ -134,13 +150,19 @@
     <p class="eyebrow">Official website · New video out now</p>
     <div class="scroll">Scroll to descend</div>
   </header>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="#bio">Bio</a>
+    <a href="#band-photo">The band</a>
+    <a href="#latest-video">Video</a>
+    <a href="#contact">Contact</a>
+  </nav>
   <main>
-    <section aria-label="Band photograph">
+    <section id="band-photo" aria-label="Band photograph">
       <p class="section-label">01 / The band</p>
       <div class="photo-wrap"><img class="band-photo" src="assets/band-photo.webp" alt="Band portrait"><span class="glitch-tint" aria-hidden="true"></span><span class="edge-flicker" aria-hidden="true"></span></div>
     </section>
-    <section class="video-section" aria-label="Latest music video">
-      <p class="section-label">02 / Latest transmission</p>
+    <section class="video-section" id="latest-video" aria-label="Latest music video">
+      <p class="section-label">03 / Latest transmission</p>
       <h1>Watch<br>the latest video.</h1>
       <div class="video-frame">
         <iframe src="https://www.youtube-nocookie.com/embed/isnVclvGNLA?rel=0&amp;playsinline=1" title="Latest music video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen></iframe>
@@ -157,8 +179,8 @@
     </a>
   </nav>
 
-  <section class="contact" aria-label="Kontakt">
-    <h2>03 / Contact</h2>
+  <section class="contact" id="contact" aria-label="Kontakt">
+    <h2>04 / Contact</h2>
     <div class="contact-list">
       <a href="tel:+48503977018"><span class="contact-symbol" aria-hidden="true">✆</span>+48 503 977 018</a>
       <a href="mailto:radek_wyrock@o2.pl"><span class="contact-symbol" aria-hidden="true">✉</span>radek_wyrock@o2.pl</a>
