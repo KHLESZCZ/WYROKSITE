@@ -189,9 +189,90 @@
     @keyframes edgeVoltage{0%,12%,14%,39%,41%,68%,70%,100%{opacity:.18;filter:brightness(.7)}13%{opacity:.88;filter:brightness(1.8)}40%{opacity:.58;filter:brightness(1.5)}69%{opacity:1;filter:brightness(2)}}
     @keyframes edgeSnap{0%,31%,33%,77%,79%,100%{opacity:.12;transform:translate(0)}32%{opacity:.8;transform:translate(1px,-1px)}78%{opacity:.65;transform:translate(-1px,1px)}}
     @media(prefers-reduced-motion:reduce){.page-edge-flash:before,.page-edge-flash:after{animation:none;opacity:.16}}
-  </style>
+
+    .language-toggle{position:fixed;top:18px;right:22px;z-index:25000;min-width:52px;padding:10px 13px;border:1px solid rgba(181,9,8,.78);background:rgba(8,7,7,.88);backdrop-filter:blur(8px);color:#eee5dc;font:inherit;font-size:10px;letter-spacing:.24em;cursor:pointer;box-shadow:0 0 18px rgba(181,9,8,.16);transition:background .2s,box-shadow .2s,border-color .2s}
+    .language-toggle:hover{background:#300d0b;border-color:#e22;box-shadow:0 0 24px rgba(181,9,8,.42)}
+    @media(max-width:600px){.language-toggle{top:12px;right:12px;padding:9px 11px;min-width:46px}}
+
+    /* BIO archive reader — one fragment at a time */
+    .bio-home .bio-reader{display:grid;grid-template-columns:minmax(0,1fr) 118px;align-items:stretch;gap:22px;max-width:1040px;margin:0 auto}\n    .bio-home .bio-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0;margin:0}
+    .bio-home .bio-card[hidden]{display:none!important}
+    .bio-home .bio-card{min-height:0}
+    .bio-home .bio-next{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;margin:24px 0 0;padding:13px 15px;border:1px solid rgba(181,9,8,.5);border-left:2px solid #b50908;background:linear-gradient(90deg,rgba(60,8,7,.28),rgba(8,7,7,.8));color:#d8cec4;font:inherit;font-size:9px;letter-spacing:.22em;text-transform:uppercase;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+    .bio-home .bio-next-global{max-width:900px;margin:18px auto 0;min-height:50px;visibility:visible!important;opacity:1!important;pointer-events:auto!important}\n    .bio-home .bio-next-global[hidden]{display:none!important}\n    .bio-home .bio-next:hover{background:rgba(65,10,8,.5);border-color:#d51b16;box-shadow:0 0 22px rgba(181,9,8,.2)}
+    .bio-home .bio-next span{font-size:17px;color:#d51b16;transition:transform .2s}
+    .bio-home .bio-next:hover span{transform:translateX(5px)}
+    .bio-home .bio-card.loading{animation:terminalLoad .72s steps(7,end) both}
+    .bio-home .bio-card.loading:before{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(190,20,15,.16) 4px),linear-gradient(90deg,transparent,rgba(181,9,8,.16),transparent);background-size:100% 5px,220% 100%;animation:scanLoad .72s steps(8,end) both}
+    .bio-home .bio-card.loading .bio-index{animation:terminalBlink .12s steps(2,end) 5}
+    @keyframes terminalLoad{0%{opacity:.15;filter:brightness(2) contrast(1.7);transform:translateY(7px);clip-path:inset(0 100% 0 0)}45%{opacity:.8;clip-path:inset(0 0 0 0)}70%{filter:brightness(1.8) contrast(1.3);transform:translateX(2px)}100%{opacity:1;filter:none;transform:none;clip-path:inset(0)}}
+    @keyframes scanLoad{from{background-position:0 0,-100% 0}to{background-position:0 0,200% 0}}
+    @keyframes terminalBlink{50%{opacity:.1}}
+    @media(prefers-reduced-motion:reduce){.bio-home .bio-card.loading,.bio-home .bio-card.loading:before,.bio-home .bio-card.loading .bio-index{animation:none!important}}
+  @media(max-width:680px){
+      .bio-home .bio-reader{grid-template-columns:minmax(0,1fr) 78px;gap:10px}
+      .bio-home .bio-next{width:78px;padding:12px 6px;font-size:8px;letter-spacing:.1em}
+      .bio-home .bio-next:before{height:42px}
+      .bio-home .bio-next:after{width:38px;top:calc(50% - 25px)}
+    }
+    @media(max-width:420px){
+      .bio-home .bio-reader{grid-template-columns:minmax(0,1fr) 64px;gap:7px}
+      .bio-home .bio-next{width:64px;font-size:7px}
+    }
+    
+/* Industrial lever control for the BIO archive */
+.bio-home .bio-reader{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 126px;
+  align-items:stretch;
+  gap:22px;
+  max-width:1040px;
+  margin:0 auto;
+}
+.bio-home .bio-reader .bio-grid{min-width:0;max-width:none;margin:0}
+.bio-home .bio-next.bio-next-global{
+  position:relative;z-index:6;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;width:126px;min-height:100%;margin:0;padding:20px 10px;
+  border:1px solid rgba(181,9,8,.65);border-top:3px solid #8e100d;border-bottom:5px solid #390706;
+  border-radius:3px;
+  background:linear-gradient(90deg,#090707,#24100f 48%,#090707);
+  color:#e8d9cf;font:inherit;font-size:10px;font-weight:900;letter-spacing:.15em;
+  line-height:1.55;text-transform:uppercase;text-align:center;cursor:pointer;
+  box-shadow:inset 0 0 18px rgba(0,0,0,.9),0 0 20px rgba(181,9,8,.16);
+  transition:filter .2s,box-shadow .2s;
+}
+.bio-home .bio-next-global[hidden]{display:none!important}
+.bio-home .bio-next-global:before{
+  content:"";display:block;width:13px;height:66px;border:2px solid #8e1713;border-radius:9px;
+  background:linear-gradient(90deg,#2b0807,#c12720 48%,#4a0908);
+  box-shadow:0 0 14px rgba(181,9,8,.42);
+  transform:rotate(-10deg);transform-origin:bottom center;transition:transform .25s;
+}
+.bio-home .bio-next-global:after{
+  content:"";position:absolute;top:calc(50% - 39px);left:50%;width:54px;height:13px;
+  transform:translateX(-50%);border:1px solid #64100e;border-radius:3px;
+  background:linear-gradient(#3a0b09,#100707);box-shadow:0 4px 8px #000;
+}
+.bio-home .bio-next-global span{font-size:23px;color:#ed332b;line-height:1}
+.bio-home .bio-next-global:hover{filter:brightness(1.3);box-shadow:inset 0 0 18px rgba(0,0,0,.9),0 0 28px rgba(181,9,8,.35)}
+.bio-home .bio-next-global:hover:before{transform:rotate(9deg)}
+.bio-home .bio-next-global:active:before{transform:rotate(24deg)}
+@media(max-width:680px){
+  .bio-home .bio-reader{grid-template-columns:minmax(0,1fr) 82px;gap:10px}
+  .bio-home .bio-next.bio-next-global{width:82px;padding:12px 6px;font-size:8px;letter-spacing:.08em}
+  .bio-home .bio-next-global:before{height:46px}
+  .bio-home .bio-next-global:after{width:40px;top:calc(50% - 27px)}
+}
+@media(max-width:420px){
+  .bio-home .bio-reader{grid-template-columns:minmax(0,1fr) 68px;gap:7px}
+  .bio-home .bio-next.bio-next-global{width:68px;font-size:7px}
+}
+
+</style>
 </head>
-<body>
+<body>\n  <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language to English" title="Switch language">EN</button>
+
   <div class="page-edge-flash" aria-hidden="true"></div>
 
   <section class="entry-screen" id="entryScreen" aria-label="WYROK intro">
@@ -204,34 +285,37 @@
   <div class="topline"></div>
   <header>
     <a class="logo-link" href="https://youtube.com/@wyrok7217?si=9uOUzKmJCAggjQW-" target="_blank" rel="noopener noreferrer" aria-label="Otwórz kanał WYROK na YouTube"><img class="mark" src="assets/logo-transparent.png" alt="Band logo"></a>
-    <p class="eyebrow">Official website · New video out now</p>
-    <div class="scroll">Scroll to descend</div>
+    <p class="eyebrow" data-pl="Oficjalna strona · Nowy teledysk już dostępny" data-en="Official website · New video out now">Oficjalna strona · Nowy teledysk już dostępny</p>
+    <div class="scroll" data-pl="Przewiń w dół" data-en="Scroll to descend">Przewiń w dół</div>
   </header>
-  <nav class="site-nav" aria-label="Main navigation">
+  <nav class="site-nav" aria-label="Nawigacja główna">
     <a href="#bio">Bio</a>
-    <a href="#band-photo">The band</a>
-    <a href="#latest-video">Video</a>
-    <a href="#contact">Contact</a>
+    <a href="#band-photo" data-pl="Zespół" data-en="The band">Zespół</a>
+    <a href="#latest-video" data-pl="Wideo" data-en="Video">Wideo</a>
+    <a href="#contact" data-pl="Kontakt" data-en="Contact">Kontakt</a>
   </nav>
   <main>
     <section id="band-photo" aria-label="Band photograph">
-      <p class="section-label">01 / The band</p>
+      <p class="section-label" data-pl="01 / Zespół" data-en="01 / The band">01 / Zespół</p>
       <div class="photo-wrap"><img class="band-photo" src="assets/band-photo.webp" alt="Band portrait"><span class="glitch-tint" aria-hidden="true"></span><span class="edge-flicker" aria-hidden="true"></span></div>
     </section>
     <section class="bio-home" id="bio" aria-label="WYROK biography">
-      <p class="section-label">02 / Bio</p>
+      <p class="section-label" data-pl="02 / Biografia" data-en="02 / Bio">02 / Biografia</p>
       <div class="bio-intro" data-reveal>
         <h1>WYROK</h1>
         <h2>Bydgoszcz, Poland | Thrash / Death Metal</h2>
-        <p class="bio-kicker">A history written in noise, silence and return.</p>
+        <p class="bio-kicker" data-pl="Historia zapisana hałasem, ciszą i powrotem." data-en="A history written in noise, silence and return.">Historia zapisana hałasem, ciszą i powrotem.</p>
       </div>
-      <div class="bio-grid">
-      <section class="bio-card" data-reveal><span class="bio-index">01</span><p class="bio-lead">Niektóre historie nie mają końca. Zostają przerwane, pogrzebane pod warstwami czasu, zmieniają twarze i nazwy, by po latach powrócić z tym samym ciężarem. Historia Wyroku jest jedną z nich.</p></section><section class="bio-card" data-reveal><span class="bio-index">02</span><p>Korzenie zespołu sięgają 1983 roku. Bydgoszcz, początek lat osiemdziesiątych. Czasy, w których dostęp do muzyki był ograniczony, sprzęt trudno osiągalny, a metalowa scena dopiero nabierała kształtów. Nie było profesjonalnych studiów, rozbudowanych sal prób ani łatwego dostępu do instrumentów. Były piwnice, prowizoryczne zestawy perkusyjne, pożyczane kasety i ludzie, których łączyła potrzeba tworzenia czegoś własnego. Tak rodziła się historia, która miała przetrwać znacznie dłużej niż jej pierwsi uczestnicy przypuszczali.</p></section><section class="bio-card" data-reveal><span class="bio-index">03</span><p>Początkowo jako Wy'Rock, zespół stopniowo przesuwał się w kierunku coraz cięższych brzmień. Wraz z pojawieniem się gitarzysty Radosława „Freda” Giżyńskiego i zmianami w składzie rozpoczął się kolejny rozdział – Morgoth. Pod tym szyldem muzycy zaznaczyli swoją obecność na polskiej scenie metalowej, dzieląc scenę z zespołami takimi jak Vader, Quo Vadis czy Armagedon. Był to czas intensywnego koncertowania, podróży z instrumentami pod pachą, występów organizowanych własnymi siłami i budowania pozycji w środowisku, które nie wybaczało słabości.</p></section><section class="bio-card" data-reveal><span class="bio-index">04</span><p>Historia nie biegła jednak prostą linią. Zmiany personalne, muzyczne poszukiwania i kolejne rozstania prowadziły do powstawania nowych konfiguracji. Na tej drodze pojawiło się również Indulgence – projekt związany z muzykami bydgoskiego podziemia, będący kolejnym rozdziałem tej samej niepokornej historii. Równolegle rozwijały się inne inicjatywy, a dawni członkowie zespołu podążali własnymi ścieżkami. Nazwy się zmieniały, składy rozpadały i odradzały, lecz wspólne doświadczenia pozostały.</p></section><section class="bio-card" data-reveal><span class="bio-index">05</span><p>Po latach działalność została przerwana. Muzykę zastąpiła codzienność – praca, rodziny, zobowiązania i życie toczące się poza sceną. Instrumenty odstawiono, a ludzie, którzy kiedyś spędzali noce w salach prób, znaleźli się po przeciwnych stronach własnych życiorysów. Nie był to jednak definitywny koniec.</p></section><section class="bio-card" data-reveal><span class="bio-index">06</span><p>Powrót do grania okazał się czymś więcej niż próbą odtworzenia dawnych czasów. Był odzyskaniem części siebie, której nie udało się zastąpić niczym innym. Po latach ciszy ponownie pojawiła się potrzeba tworzenia, spotkania z ludźmi, wspólnego hałasu i wyrzucenia z siebie wszystkiego, co przez lata pozostawało niewypowiedziane.</p></section><section class="bio-card" data-reveal><span class="bio-index">07</span><p>W 2005/2006 roku rozpoczął się kolejny etap działalności, początkowo pod nazwą Wy'Rock. Z czasem nazwa ewoluowała w Wyrok – krótszą, surowszą i bardziej bezpośrednią. Zanim nagraliśmy album „Judgement”, ukazały się wydawnictwa „Human Carcass” (2007) oraz „Espana” (2009). W 2012 roku ukazał się album „Judgement”, otwierający nowy rozdział w historii zespołu. Późniejsze wydawnictwa, w tym „To the Last Drop of Blood”, kontynuowały muzyczną drogę zakorzenioną w thrash i death metalu.</p></section><section class="bio-card" data-reveal><span class="bio-index">08</span><p>Dzisiejszy Wyrok jest spotkaniem różnych pokoleń, doświadczeń i muzycznych osobowości. To zespół, którego historia nie została zamknięta w jednej epoce ani jednym składzie. Łączy ludzi, których poza codziennością wciąż prowadzi ta sama potrzeba – grać, tworzyć i pozostać wiernym muzyce, niezależnie od wieku, okoliczności i zmieniającego się świata.</p></section><section class="bio-card" data-reveal><span class="bio-index">09</span><p>Nie ma tu kalkulacji podporządkowanej komercyjnym oczekiwaniom. Nie ma potrzeby wpisywania się w aktualne trendy ani udowadniania czegokolwiek na siłę. Jest ciężar riffów, bezkompromisowość i energia, która nie potrzebuje uzasadnienia.</p></section><section class="bio-card" data-reveal><span class="bio-index">10</span><p>Wyrok nie jest próbą powrotu do przeszłości. Jest dowodem na to, że przeszłość nigdy do końca nie odeszła.</p></section><section class="bio-card bio-last-card" data-reveal><span class="bio-index">11</span><p class="bio-last"><strong>Niektóre wyroki nie ulegają przedawnieniu.</strong></p></section>
-    </div>
+      <div class="bio-reader">
+<div class="bio-grid" id="bioArchive"><section class="bio-card" data-reveal><span class="bio-index">01</span><p class="bio-lead" data-pl="Niektóre historie nie mają końca. Zostają przerwane, pogrzebane pod warstwami czasu, zmieniają twarze i nazwy, by po latach powrócić z tym samym ciężarem. Historia Wyroku jest jedną z nich." data-en="Some stories never truly end. They are interrupted, buried beneath layers of time, changing faces and names, only to return years later with the same weight. The story of Wyrok is one of them."Niektóre historie nie mają końca. Zostają przerwane, pogrzebane pod warstwami czasu, zmieniają twarze i nazwy, by po latach powrócić z tym samym ciężarem. Historia Wyroku jest jedną z nich.</p><button class="bio-next" type="button" data-next="1" data-pl="ODCZYTAJ NASTĘPNY FRAGMENT" data-en="LOAD NEXT FRAGMENT">ODCZYTAJ NASTĘPNY FRAGMENT <span aria-hidden="true">▸</span></button></section><section class="bio-card" data-reveal hidden><span class="bio-index">02</span><p data-pl="Korzenie zespołu sięgają 1983 roku. Bydgoszcz, początek lat osiemdziesiątych. Czasy, w których dostęp do muzyki był ograniczony, sprzęt trudno osiągalny, a metalowa scena dopiero nabierała kształtów. Nie było profesjonalnych studiów, rozbudowanych sal prób ani łatwego dostępu do instrumentów. Były piwnice, prowizoryczne zestawy perkusyjne, pożyczane kasety i ludzie, których łączyła potrzeba tworzenia czegoś własnego. Tak rodziła się historia, która miała przetrwać znacznie dłużej niż jej pierwsi uczestnicy przypuszczali." data-en="The band's roots reach back to 1983. Bydgoszcz, the early eighties. Music was hard to come by, equipment was difficult to obtain, and the metal scene was only beginning to take shape. There were no professional studios, fully equipped rehearsal rooms or easy access to instruments. There were basements, makeshift drum kits, borrowed cassette tapes and people driven by the need to create something of their own. A story was beginning to take shape — one that would outlast what its first participants could have imagined."Korzenie zespołu sięgają 1983 roku. Bydgoszcz, początek lat osiemdziesiątych. Czasy, w których dostęp do muzyki był ograniczony, sprzęt trudno osiągalny, a metalowa scena dopiero nabierała kształtów. Nie było profesjonalnych studiów, rozbudowanych sal prób ani łatwego dostępu do instrumentów. Były piwnice, prowizoryczne zestawy perkusyjne, pożyczane kasety i ludzie, których łączyła potrzeba tworzenia czegoś własnego. Tak rodziła się historia, która miała przetrwać znacznie dłużej niż jej pierwsi uczestnicy przypuszczali.</p><button class="bio-next" type="button" data-next="2" data-pl="ODCZYTAJ NASTĘPNY FRAGMENT" data-en="LOAD NEXT FRAGMENT">ODCZYTAJ NASTĘPNY FRAGMENT <span aria-hidden="true">▸</span></button></section><section class="bio-card" data-reveal hidden><span class="bio-index">03</span><p data-pl="Początkowo jako Wy'Rock, zespół stopniowo przesuwał się w kierunku coraz cięższych brzmień. Wraz z pojawieniem się gitarzysty Radosława „Freda” Giżyńskiego i zmianami w składzie rozpoczął się kolejny rozdział – Morgoth. Pod tym szyldem muzycy zaznaczyli swoją obecność na polskiej scenie metalowej, dzieląc scenę z zespołami takimi jak Vader, Quo Vadis czy Armagedon. Był to czas intensywnego koncertowania, podróży z instrumentami pod pachą, występów organizowanych własnymi siłami i budowania pozycji w środowisku, które nie wybaczało słabości." data-en="First known as Wy'Rock, the band gradually moved towards heavier sounds. With the arrival of guitarist Radosław “Fred” Giżyński and further line-up changes, a new chapter began: Morgoth. Under that name, the musicians made their mark on the Polish metal scene, sharing stages with bands such as Vader, Quo Vadis and Armagedon. It was a time of relentless gigging, travelling with instruments in tow, organising shows independently and building a reputation in a scene that had little tolerance for weakness."Początkowo jako Wy'Rock, zespół stopniowo przesuwał się w kierunku coraz cięższych brzmień. Wraz z pojawieniem się gitarzysty Radosława „Freda” Giżyńskiego i zmianami w składzie rozpoczął się kolejny rozdział – Morgoth. Pod tym szyldem muzycy zaznaczyli swoją obecność na polskiej scenie metalowej, dzieląc scenę z zespołami takimi jak Vader, Quo Vadis czy Armagedon. Był to czas intensywnego koncertowania, podróży z instrumentami pod pachą, występów organizowanych własnymi siłami i budowania pozycji w środowisku, które nie wybaczało słabości.</p><button class="bio-next" type="button" data-next="3" data-pl="ODCZYTAJ NASTĘPNY FRAGMENT" data-en="LOAD NEXT FRAGMENT">ODCZYTAJ NASTĘPNY FRAGMENT <span aria-hidden="true">▸</span></button></section><section class="bio-card" data-reveal hidden><span class="bio-index">04</span><p data-pl="Historia nie biegła jednak prostą linią. Zmiany personalne, muzyczne poszukiwania i kolejne rozstania prowadziły do powstawania nowych konfiguracji. Na tej drodze pojawiło się również Indulgence – projekt związany z muzykami bydgoskiego podziemia, będący kolejnym rozdziałem tej samej niepokornej historii. Równolegle rozwijały się inne inicjatywy, a dawni członkowie zespołu podążali własnymi ścieżkami. Nazwy się zmieniały, składy rozpadały i odradzały, lecz wspólne doświadczenia pozostały." data-en="But the story did not follow a straight line. Line-up changes, musical explorations and successive partings led to new configurations. Along the way came Indulgence — a project connected with musicians from the Bydgoszcz underground, another chapter in the same defiant story. Other initiatives developed in parallel, while former members followed their own paths. Names changed, line-ups dissolved and re-emerged, but the shared experiences remained."Historia nie biegła jednak prostą linią. Zmiany personalne, muzyczne poszukiwania i kolejne rozstania prowadziły do powstawania nowych konfiguracji. Na tej drodze pojawiło się również Indulgence – projekt związany z muzykami bydgoskiego podziemia, będący kolejnym rozdziałem tej samej niepokornej historii. Równolegle rozwijały się inne inicjatywy, a dawni członkowie zespołu podążali własnymi ścieżkami. Nazwy się zmieniały, składy rozpadały i odradzały, lecz wspólne doświadczenia pozostały.</p><button class="bio-next" type="button" data-next="4" data-pl="ODCZYTAJ NASTĘPNY FRAGMENT" data-en="LOAD NEXT FRAGMENT">ODCZYTAJ NASTĘPNY FRAGMENT <span aria-hidden="true">▸</span></button></section><section class="bio-card" data-reveal hidden><span class="bio-index">05</span><p data-pl="Po latach działalność została przerwana. Muzykę zastąpiła codzienność – praca, rodziny, zobowiązania i życie toczące się poza sceną. Instrumenty odstawiono, a ludzie, którzy kiedyś spędzali noce w salach prób, znaleźli się po przeciwnych stronach własnych życiorysów. Nie był to jednak definitywny koniec." data-en="After years of activity, the music stopped. Everyday life took its place — work, families, responsibilities and lives unfolding away from the stage. Instruments were put aside, and people who had once spent nights in rehearsal rooms found themselves on different paths. But it was not the end."Po latach działalność została przerwana. Muzykę zastąpiła codzienność – praca, rodziny, zobowiązania i życie toczące się poza sceną. Instrumenty odstawiono, a ludzie, którzy kiedyś spędzali noce w salach prób, znaleźli się po przeciwnych stronach własnych życiorysów. Nie był to jednak definitywny koniec.</p><button class="bio-next" type="button" data-next="5" data-pl="ODCZYTAJ NASTĘPNY FRAGMENT" data-en="LOAD NEXT FRAGMENT">ODCZYTAJ NASTĘPNY FRAGMENT <span aria-hidden="true">▸</span></button></section><section class="bio-card" data-reveal hidden><span class="bio-index">06</span><p data-pl="Powrót do grania okazał się czymś więcej niż próbą odtworzenia dawnych czasów. Był odzyskaniem części siebie, której nie udało się zastąpić niczym innym. Po latach ciszy ponownie pojawiła się potrzeba tworzenia, spotkania z ludźmi, wspólnego hałasu i wyrzucenia z siebie wszystkiego, co przez lata pozostawało niewypowiedziane." data-en="Returning to music became more than an attempt to recreate the old days. It meant reclaiming a part of themselves that nothing else could replace. After years of silence, the need to create returned — to meet, make noise together and release everything that had remained unspoken for so long."Powrót do grania okazał się czymś więcej niż próbą odtworzenia dawnych czasów. Był odzyskaniem części siebie, której nie udało się zastąpić niczym innym. Po latach ciszy ponownie pojawiła się potrzeba tworzenia, spotkania z ludźmi, wspólnego hałasu i wyrzucenia z siebie wszystkiego, co przez lata pozostawało niewypowiedziane.</p><button class="bio-next" type="button" data-next="6" data-pl="ODCZYTAJ NASTĘPNY FRAGMENT" data-en="LOAD NEXT FRAGMENT">ODCZYTAJ NASTĘPNY FRAGMENT <span aria-hidden="true">▸</span></button></section><section class="bio-card" data-reveal hidden><span class="bio-index">07</span><p data-pl="W 2005/2006 roku rozpoczął się kolejny etap działalności, początkowo pod nazwą Wy'Rock. Z czasem nazwa ewoluowała w Wyrok – krótszą, surowszą i bardziej bezpośrednią. Zanim nagraliśmy album „Judgement”, ukazały się wydawnictwa „Human Carcass” (2007) oraz „Espana” (2009). W 2012 roku ukazał się album „Judgement”, otwierający nowy rozdział w historii zespołu. Późniejsze wydawnictwa, w tym „To the Last Drop of Blood”, kontynuowały muzyczną drogę zakorzenioną w thrash i death metalu." data-en="A new chapter began in 2005/2006, initially under the name Wy'Rock. Over time, the name evolved into Wyrok — shorter, harsher and more direct. Before the album “Judgement” was recorded, the releases “Human Carcass” (2007) and “Espana” (2009) had appeared. In 2012, the album “Judgement” opened a new chapter in the band's history. Later releases, including “To the Last Drop of Blood”, continued a musical path rooted in thrash and death metal."W 2005/2006 roku rozpoczął się kolejny etap działalności, początkowo pod nazwą Wy'Rock. Z czasem nazwa ewoluowała w Wyrok – krótszą, surowszą i bardziej bezpośrednią. Zanim nagraliśmy album „Judgement”, ukazały się wydawnictwa „Human Carcass” (2007) oraz „Espana” (2009). W 2012 roku ukazał się album „Judgement”, otwierający nowy rozdział w historii zespołu. Późniejsze wydawnictwa, w tym „To the Last Drop of Blood”, kontynuowały muzyczną drogę zakorzenioną w thrash i death metalu.</p><button class="bio-next" type="button" data-next="7" data-pl="ODCZYTAJ NASTĘPNY FRAGMENT" data-en="LOAD NEXT FRAGMENT">ODCZYTAJ NASTĘPNY FRAGMENT <span aria-hidden="true">▸</span></button></section><section class="bio-card" data-reveal hidden><span class="bio-index">08</span><p data-pl="Dzisiejszy Wyrok jest spotkaniem różnych pokoleń, doświadczeń i muzycznych osobowości. To zespół, którego historia nie została zamknięta w jednej epoce ani jednym składzie. Łączy ludzi, których poza codziennością wciąż prowadzi ta sama potrzeba – grać, tworzyć i pozostać wiernym muzyce, niezależnie od wieku, okoliczności i zmieniającego się świata." data-en="Today's Wyrok brings together different generations, experiences and musical personalities. Its story is not confined to a single era or line-up. It connects people who, beyond everyday life, are still driven by the same need: to play, create and remain true to the music, regardless of age, circumstances or a changing world."Dzisiejszy Wyrok jest spotkaniem różnych pokoleń, doświadczeń i muzycznych osobowości. To zespół, którego historia nie została zamknięta w jednej epoce ani jednym składzie. Łączy ludzi, których poza codziennością wciąż prowadzi ta sama potrzeba – grać, tworzyć i pozostać wiernym muzyce, niezależnie od wieku, okoliczności i zmieniającego się świata.</p><button class="bio-next" type="button" data-next="8" data-pl="ODCZYTAJ NASTĘPNY FRAGMENT" data-en="LOAD NEXT FRAGMENT">ODCZYTAJ NASTĘPNY FRAGMENT <span aria-hidden="true">▸</span></button></section><section class="bio-card" data-reveal hidden><span class="bio-index">09</span><p data-pl="Nie ma tu kalkulacji podporządkowanej komercyjnym oczekiwaniom. Nie ma potrzeby wpisywania się w aktualne trendy ani udowadniania czegokolwiek na siłę. Jest ciężar riffów, bezkompromisowość i energia, która nie potrzebuje uzasadnienia." data-en="There is no calculation shaped by commercial expectations. No need to follow current trends or prove anything for the sake of it. There is the weight of the riffs, uncompromising intent and an energy that needs no justification."Nie ma tu kalkulacji podporządkowanej komercyjnym oczekiwaniom. Nie ma potrzeby wpisywania się w aktualne trendy ani udowadniania czegokolwiek na siłę. Jest ciężar riffów, bezkompromisowość i energia, która nie potrzebuje uzasadnienia.</p><button class="bio-next" type="button" data-next="9" data-pl="ODCZYTAJ NASTĘPNY FRAGMENT" data-en="LOAD NEXT FRAGMENT">ODCZYTAJ NASTĘPNY FRAGMENT <span aria-hidden="true">▸</span></button></section><section class="bio-card" data-reveal hidden><span class="bio-index">10</span><p data-pl="Wyrok nie jest próbą powrotu do przeszłości. Jest dowodem na to, że przeszłość nigdy do końca nie odeszła." data-en="Wyrok is not an attempt to return to the past. It is proof that the past never really left."Wyrok nie jest próbą powrotu do przeszłości. Jest dowodem na to, że przeszłość nigdy do końca nie odeszła.</p><button class="bio-next" type="button" data-next="10" data-pl="ODCZYTAJ NASTĘPNY FRAGMENT" data-en="LOAD NEXT FRAGMENT">ODCZYTAJ NASTĘPNY FRAGMENT <span aria-hidden="true">▸</span></button></section><section class="bio-card bio-last-card" data-reveal hidden><span class="bio-index">11</span><p class="bio-last" data-pl="Niektóre wyroki nie ulegają przedawnieniu." data-en="Some verdicts never become time-barred."><strong>Niektóre wyroki nie ulegają przedawnieniu.</strong></p></section></div>
+<button class="bio-next bio-next-global" id="bioNext" type="button"
+        data-pl="ODCZYTAJ NASTĘPNY ROZDZIAŁ" data-en="LOAD NEXT CHAPTER"
+        aria-controls="bioArchive">ODCZYTAJ NASTĘPNY ROZDZIAŁ <span aria-hidden="true">▸</span></button>
+</div>
     </section>
     <section class="video-section" id="latest-video" aria-label="Latest music video">
-      <p class="section-label">03 / Latest transmission</p>
-      <h1>Watch<br>the latest video.</h1>
+      <p class="section-label" data-pl="03 / Ostatnia transmisja" data-en="03 / Latest transmission">03 / Ostatnia transmisja</p>
+      <h1 data-pl="Obejrzyj<br>najnowszy teledysk." data-en="Watch<br>the latest video.">Obejrzyj<br>najnowszy teledysk.</h1>
       <div class="video-frame">
         <iframe src="https://www.youtube-nocookie.com/embed/isnVclvGNLA?rel=0&amp;playsinline=1" title="Latest music video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen></iframe>
       </div>
@@ -248,13 +332,13 @@
   </nav>
 
   <section class="contact" id="contact" aria-label="Kontakt">
-    <h2>04 / Contact</h2>
+    <h2 data-pl="04 / Kontakt" data-en="04 / Contact">04 / Kontakt</h2>
     <div class="contact-list">
       <a href="tel:+48503977018"><span class="contact-symbol" aria-hidden="true">✆</span>+48 503 977 018</a>
       <a href="mailto:radek_wyrock@o2.pl"><span class="contact-symbol" aria-hidden="true">✉</span>radek_wyrock@o2.pl</a>
     </div>
   </section>
-  <footer><span>© <span id="year">2026</span> · All noise reserved</span><span>Independent / Underground</span></footer>
+  <footer><span>© <span id="year">2026</span> · All noise reserved</span><span data-pl="Niezależnie / Underground" data-en="Independent / Underground">Niezależnie / Underground</span></footer>
 
 <script>
 (() => {
@@ -490,5 +574,61 @@
 })();
 </script>
 
-</body>
+<script>
+(() => {
+  const button = document.getElementById('languageToggle');
+  if (!button) return;
+  let language = 'pl';
+  const update = () => {
+    document.documentElement.lang = language;
+    document.querySelectorAll('[data-pl][data-en]').forEach(node => {
+      const value = node.getAttribute('data-' + language);
+      if (value !== null) {
+        if (node.tagName === 'P' && node.querySelector('strong')) {
+          const strong = node.querySelector('strong');
+          strong.textContent = value;
+        } else {
+          node.innerHTML = value;
+        }
+      }
+    });
+    button.textContent = language === 'pl' ? 'EN' : 'PL';
+    button.setAttribute('aria-label', language === 'pl' ? 'Switch language to English' : 'Zmień język na polski');
+    button.title = language === 'pl' ? 'English' : 'Polski';
+  };
+  button.addEventListener('click', () => {
+    language = language === 'pl' ? 'en' : 'pl';
+    update();
+  });
+  update();
+})();
+</script>
+\n<script>
+(() => {
+  const grid = document.querySelector('#bioArchive');
+  const button = document.querySelector('#bioNext');
+  if (!grid || !button) return;
+
+  button.addEventListener('click', () => {
+    const cards = Array.from(grid.querySelectorAll('.bio-card'));
+    const next = cards.find(card => card.hidden);
+    if (!next) {
+      button.hidden = true;
+      return;
+    }
+    next.hidden = false;
+    next.classList.add('loading');
+    next.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'center'
+    });
+    window.setTimeout(() => {
+      next.classList.remove('loading');
+      button.hidden = !cards.some(card => card.hidden);
+      if (!button.hidden) button.focus({preventScroll:true});
+    }, 740);
+  });
+})();
+</script>
+\n</body>
 </html>
