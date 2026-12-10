@@ -100,6 +100,24 @@
     .bio-copy .bio-last strong{color:#d7c8bb}
     @media(max-width:600px){.site-nav{gap:20px;padding:15px 8px}.site-nav a{font-size:8px;letter-spacing:.22em}.bio-section{margin-bottom:78px}.bio-copy{padding-left:18px}.bio-copy p{line-height:1.78}}
 
+
+    html:not(.entered){overflow:hidden}
+    body:not(.entered){overflow:hidden;height:100vh}
+    .entry-screen{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,5vh,48px);padding:24px;background:
+      radial-gradient(ellipse at 50% 43%,rgba(112,8,7,.2),transparent 35%),
+      repeating-linear-gradient(0deg,transparent 0 42px,rgba(180,180,180,.018) 43px,transparent 44px 86px),
+      linear-gradient(145deg,#090808,#151111 52%,#070606);transition:opacity .85s ease,visibility .85s ease}
+    .entry-screen:before{content:"";position:absolute;inset:18px;border:1px solid rgba(181,9,8,.22);pointer-events:none}
+    .entry-screen:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
+    .entry-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(25px,5vh,48px)}
+    .entry-logo{display:block;width:min(72vw,680px);max-height:38vh;object-fit:contain;filter:drop-shadow(0 0 24px rgba(181,9,8,.28));animation:logoPulse 5.2s ease-in-out infinite}
+    .entry-tag{color:#8e8580;font-size:9px;letter-spacing:.55em;text-transform:uppercase;text-align:center}
+    .enter-button{min-width:132px;padding:13px 28px;border:1px solid rgba(181,9,8,.75);background:rgba(12,8,8,.75);color:#e9e4dc;font:inherit;font-size:10px;letter-spacing:.48em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 22px rgba(181,9,8,.12),inset 0 0 16px rgba(181,9,8,.06);transition:background .25s,box-shadow .25s,letter-spacing .25s,transform .25s}
+    .enter-button:hover{background:#300d0b;box-shadow:0 0 30px rgba(181,9,8,.38),inset 0 0 20px rgba(181,9,8,.15);letter-spacing:.62em;transform:translateY(-2px)}
+    .entry-screen.leaving{opacity:0;visibility:hidden;pointer-events:none}
+    @media(max-width:600px){.entry-logo{width:84vw}.entry-screen:before{inset:10px}.entry-tag{letter-spacing:.32em;font-size:8px}}
+    @media(prefers-reduced-motion:reduce){.entry-screen,.entry-logo,.enter-button{transition:none;animation:none}}
+
     .topline{height:5px;background:var(--red)}
     header{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:7vh 6vw 8vh;position:relative;text-align:center;isolation:isolate}
     header:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(100,0,0,.16),transparent 58%);z-index:-1}
@@ -144,6 +162,14 @@
   </style>
 </head>
 <body>
+
+  <section class="entry-screen" id="entryScreen" aria-label="WYROK intro">
+    <div class="entry-inner">
+      <img class="entry-logo" src="assets/entry-logo-cutout.png" alt="WYROK">
+      <div class="entry-tag">Bydgoszcz · Thrash / Death Metal</div>
+      <button class="enter-button" id="enterButton" type="button">Enter</button>
+    </div>
+  </section>
   <div class="topline"></div>
   <header>
     <a class="logo-link" href="https://youtube.com/@wyrok7217?si=9uOUzKmJCAggjQW-" target="_blank" rel="noopener noreferrer" aria-label="Otwórz kanał WYROK na YouTube"><img class="mark" src="assets/logo-transparent.png" alt="Band logo"></a>
@@ -151,7 +177,7 @@
     <div class="scroll">Scroll to descend</div>
   </header>
   <nav class="site-nav" aria-label="Main navigation">
-    <a href="#bio">Bio</a>
+    <a href="bio.html">Bio</a>
     <a href="#band-photo">The band</a>
     <a href="#latest-video">Video</a>
     <a href="#contact">Contact</a>
@@ -287,6 +313,21 @@
         icon.innerHTML = speakerOn;
       }
     }
+
+    const entryScreen = document.getElementById('entryScreen');
+    const enterButton = document.getElementById('enterButton');
+    let entered = false;
+    enterButton.addEventListener('click', async () => {
+      if (entered) return;
+      entered = true;
+      // Start audio directly from this user gesture so browsers allow playback.
+      await startAudio();
+      document.documentElement.classList.add('entered');
+      document.body.classList.add('entered');
+      entryScreen.classList.add('leaving');
+      window.setTimeout(() => entryScreen.remove(), 900);
+    });
+
     toggle.addEventListener('click', async () => {
       if (!playing || audio.paused) {
         muted = false; audio.muted = false;
@@ -302,12 +343,12 @@
     });
     // Browsers often block audible autoplay. Start on the first deliberate page interaction.
     const firstGesture = () => {
+      if (!entered && !playing && audio.paused) return;
       if (!playing && audio.paused) startAudio();
       window.removeEventListener('pointerdown', firstGesture);
       window.removeEventListener('keydown', firstGesture);
     };
-    window.addEventListener('pointerdown', firstGesture, {once:true, passive:true});
-    window.addEventListener('keydown', firstGesture, {once:true});
+
     window.addEventListener('resize', resize);
     resize();
 

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090808">
+  <title>WYROK — Bio</title>
+  <style>
+
+    :root{--red:#b50908;--ink:#080707;--paper:#e9e4dc;--muted:#aaa39b}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+    body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.58;background:radial-gradient(ellipse at 18% 22%,rgba(83,83,83,.13),transparent 28%),radial-gradient(ellipse at 82% 68%,rgba(96,18,14,.12),transparent 32%),repeating-linear-gradient(178deg,transparent 0 31px,rgba(170,170,170,.025) 32px,transparent 33px 67px),repeating-linear-gradient(90deg,transparent 0 119px,rgba(190,190,190,.018) 120px,transparent 121px 241px),linear-gradient(135deg,#0b0a0a 0%,#080707 45%,#100b0b 100%);animation:industrialBreath 16s ease-in-out infinite alternate}
+
+    .logo-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+    .logo-link:focus-visible{outline:1px solid var(--red);outline-offset:12px}
+    .contact{max-width:900px;margin:0 auto 54px;padding:30px 0 34px;border-top:1px solid #392320;border-bottom:1px solid #392320}
+    .contact h2{margin:0 0 22px;color:var(--red);font-size:10px;font-weight:400;letter-spacing:.42em;text-transform:uppercase}
+    .contact-list{display:flex;flex-wrap:wrap;gap:18px 34px}
+    .contact a{display:inline-flex;align-items:center;gap:12px;color:var(--paper);text-decoration:none;font-size:clamp(14px,2vw,17px);letter-spacing:.04em;transition:color .2s, text-shadow .2s}
+    .contact a:hover{color:#fff;text-shadow:0 0 12px rgba(181,9,8,.75)}
+    .contact .contact-symbol{color:var(--red);font-size:18px}
+    .spark{position:fixed;z-index:9999;left:0;top:0;width:5px;height:5px;border-radius:50%;pointer-events:none;background:#ffe8a0;box-shadow:0 0 5px 2px #ff8a24,0 0 12px 4px rgba(181,9,8,.8);animation:sparkFly .55s ease-out forwards}
+    @keyframes sparkFly{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.05)}}
+    @media(max-width:600px){.contact-list{flex-direction:column;gap:18px}}
+    @media(prefers-reduced-motion:reduce){.spark{display:none}}
+
+
+    /* WYROK industrial layer */
+    body{padding-bottom:76px;cursor:crosshair}
+    body:after{background:
+      radial-gradient(ellipse at 12% 18%,rgba(130,20,16,.16),transparent 25%),
+      radial-gradient(ellipse at 88% 72%,rgba(90,90,90,.10),transparent 28%),
+      repeating-linear-gradient(0deg,transparent 0 42px,rgba(190,190,190,.025) 43px,transparent 44px 86px),
+      repeating-linear-gradient(90deg,transparent 0 83px,rgba(190,190,190,.018) 84px,transparent 85px 167px),
+      linear-gradient(135deg,#090808 0%,#111010 47%,#080707 100%);
+      animation:industrialBreath 12s ease-in-out infinite alternate,industrialFlicker 17s steps(1,end) infinite}
+    body:before{opacity:.22;mix-blend-mode:screen}
+    .topline{height:3px;box-shadow:0 0 14px rgba(181,9,8,.65)}
+    header:before{content:"";position:absolute;inset:8% 4%;pointer-events:none;border:1px solid rgba(150,30,24,.12);background:repeating-linear-gradient(135deg,transparent 0 17px,rgba(255,255,255,.012) 18px,transparent 19px 36px);mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent)}
+    .logo-link{filter:drop-shadow(0 0 0 transparent);transition:filter .35s,transform .35s}
+    .logo-link:hover{filter:drop-shadow(0 0 28px rgba(190,8,8,.5));transform:scale(1.025) rotate(-.35deg)}
+    .photo-wrap{outline:1px solid rgba(181,9,8,.14);transition:box-shadow .4s,transform .4s}
+    .photo-wrap:hover{box-shadow:0 0 0 1px rgba(181,9,8,.38),0 25px 95px rgba(120,0,0,.18),0 24px 80px #000;transform:translateY(-3px)}
+    .band-photo{transition:filter .4s}
+    .photo-wrap:hover .band-photo{filter:contrast(1.22) saturate(.95)}
+    .section-label{ text-shadow:0 0 12px rgba(181,9,8,.3)}
+    a{position:relative}
+    a:focus-visible{outline:1px solid #d22;outline-offset:5px}
+    .video-frame{transition:border-color .3s,box-shadow .3s}
+    .video-frame:hover{border-color:#7b2924;box-shadow:0 0 28px rgba(181,9,8,.18),0 20px 70px #000}
+
+    /* Unstable edge light around the band photograph */
+    .edge-flicker{position:absolute;inset:0;z-index:3;pointer-events:none;border:1px solid rgba(181,9,8,.35);box-shadow:inset 0 0 22px rgba(181,9,8,.12);opacity:.55;animation:edgeFlicker 5.7s steps(1,end) infinite}
+    .edge-flicker:before,.edge-flicker:after{content:"";position:absolute;inset:0;pointer-events:none}
+    .edge-flicker:before{border:1px solid rgba(210,30,20,.2);clip-path:polygon(0 0,100% 0,100% 3px,0 3px,0 0,0 100%,3px 100%,3px 0,0 0);animation:edgePulse 2.4s ease-in-out infinite alternate}
+    .edge-flicker:after{background:linear-gradient(90deg,rgba(190,10,8,.18),transparent 2%,transparent 98%,rgba(190,10,8,.18)),linear-gradient(0deg,rgba(190,10,8,.13),transparent 2%,transparent 98%,rgba(190,10,8,.13));mix-blend-mode:screen;opacity:.3;animation:edgeFlicker 3.1s steps(1,end) infinite reverse}
+    @keyframes edgeFlicker{0%,18%,20%,54%,56%,100%{opacity:.42;filter:brightness(.9)}19%{opacity:.9;filter:brightness(1.7)}55%{opacity:.18}72%{opacity:.62}73%{opacity:.28}74%{opacity:.82}}
+    @keyframes edgePulse{from{box-shadow:inset 0 0 4px rgba(181,9,8,.1)}to{box-shadow:inset 0 0 18px rgba(181,9,8,.32)}}
+
+    /* Small wandering fly that darts away from the pointer */
+    .wandering-fly{position:fixed;left:42vw;top:38vh;width:28px;height:22px;z-index:9998;pointer-events:none;opacity:.88;transform:translate(-50%,-50%);filter:drop-shadow(0 0 4px rgba(210,190,150,.25));will-change:left,top,transform}
+    .wandering-fly svg{display:block;width:100%;height:100%;overflow:visible}
+    .wandering-fly .fly-wing{transform-box:fill-box;transform-origin:center;animation:flyWing .085s ease-in-out infinite alternate}
+    .wandering-fly .fly-wing.right{animation-delay:-.04s}
+    .wandering-fly.is-darting{filter:drop-shadow(0 0 7px rgba(181,9,8,.65))}
+    @keyframes flyWing{from{transform:rotate(-25deg) scaleY(.8)}to{transform:rotate(25deg) scaleY(1.12)}}
+    @media(max-width:700px),(hover:none){.wandering-fly{display:none}}
+    @media(prefers-reduced-motion:reduce){.edge-flicker,.edge-flicker:before,.edge-flicker:after,.wandering-fly .fly-wing{animation:none!important}}
+
+    .sound-dock{position:fixed;left:0;right:0;bottom:0;z-index:10000;height:64px;display:flex;align-items:center;gap:14px;padding:8px clamp(12px,3vw,34px);background:linear-gradient(180deg,rgba(10,8,8,.88),rgba(4,4,4,.97));border-top:1px solid rgba(181,9,8,.55);box-shadow:0 -8px 35px rgba(0,0,0,.65),0 -1px 14px rgba(181,9,8,.12);backdrop-filter:blur(12px)}
+    .sound-mark{font-size:9px;letter-spacing:.28em;color:#a49a91;white-space:nowrap}
+    .sound-mark b{color:#c41b16;font-weight:600}
+    #soundViz{height:42px;flex:1;min-width:0;display:block}
+    .sound-toggle{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #5b2521;background:#130d0d;color:#e9e4dc;border-radius:2px;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+    .sound-toggle:hover{background:#35100e;border-color:#b50908;box-shadow:0 0 18px rgba(181,9,8,.3)}
+    .sound-toggle svg{width:17px;height:17px;fill:currentColor}
+    .sound-state{font-size:8px;letter-spacing:.16em;color:#766d67;white-space:nowrap;min-width:72px;text-align:right}
+    @keyframes industrialFlicker{0%,94%,96%,100%{opacity:1}94.2%{opacity:.88}95%{opacity:.96}}
+    @keyframes dockPulse{0%,100%{opacity:.6}50%{opacity:1}}
+    @media(max-width:600px){body{padding-bottom:68px}.sound-dock{height:58px;gap:9px;padding:7px 10px}.sound-mark{font-size:8px;letter-spacing:.15em}.sound-state{display:none}#soundViz{height:36px}.sound-toggle{width:35px;height:35px;flex-basis:35px}}
+    @media(prefers-reduced-motion:reduce){body:after{animation:none}.photo-wrap,.logo-link,.band-photo{transition:none}}
+
+
+    .site-nav{display:flex;justify-content:center;gap:clamp(22px,5vw,58px);padding:17px 18px;border-top:1px solid #2a201e;border-bottom:1px solid #2a201e;background:rgba(8,7,7,.82)}
+    .site-nav a{color:#aaa39b;text-decoration:none;font-size:9px;letter-spacing:.38em;text-transform:uppercase;transition:color .2s,text-shadow .2s}
+    .site-nav a:hover{color:#f1e8df;text-shadow:0 0 12px rgba(181,9,8,.8)}
+    .bio-section{max-width:900px;margin:0 auto 110px;scroll-margin-top:24px}
+    .bio-copy{border-left:1px solid rgba(181,9,8,.48);padding:4px 0 4px clamp(20px,4vw,46px);position:relative}
+    .bio-copy:before{content:"";position:absolute;left:-3px;top:0;width:5px;height:42px;background:#a20b08;box-shadow:0 0 16px rgba(181,9,8,.65)}
+    .bio-copy h1{font-size:clamp(38px,6vw,68px);margin:0 0 8px;letter-spacing:-.06em}
+    .bio-subtitle{margin:0 0 32px!important;color:#a49a91!important;font-size:11px!important;letter-spacing:.24em;text-transform:uppercase}
+    .bio-subtitle span{color:var(--red);padding:0 8px}
+    .bio-copy p{max-width:76ch;color:#c3bcb3;font-size:clamp(14px,1.35vw,16px);line-height:1.9;margin:0 0 23px}
+    .bio-copy .bio-lead{font-size:clamp(17px,1.8vw,21px);line-height:1.75;color:#eee5dc;margin-bottom:34px}
+    .bio-copy .bio-last{padding-top:12px;color:#f1e7de;font-size:clamp(17px,1.8vw,21px);letter-spacing:.01em}
+    .bio-copy .bio-last strong{color:#d7c8bb}
+    @media(max-width:600px){.site-nav{gap:20px;padding:15px 8px}.site-nav a{font-size:8px;letter-spacing:.22em}.bio-section{margin-bottom:78px}.bio-copy{padding-left:18px}.bio-copy p{line-height:1.78}}
+
+
+    html:not(.entered){overflow:hidden}
+    body:not(.entered){overflow:hidden;height:100vh}
+    .entry-screen{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,5vh,48px);padding:24px;background:
+      radial-gradient(ellipse at 50% 43%,rgba(112,8,7,.2),transparent 35%),
+      repeating-linear-gradient(0deg,transparent 0 42px,rgba(180,180,180,.018) 43px,transparent 44px 86px),
+      linear-gradient(145deg,#090808,#151111 52%,#070606);transition:opacity .85s ease,visibility .85s ease}
+    .entry-screen:before{content:"";position:absolute;inset:18px;border:1px solid rgba(181,9,8,.22);pointer-events:none}
+    .entry-screen:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
+    .entry-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(25px,5vh,48px)}
+    .entry-logo{display:block;width:min(72vw,680px);max-height:38vh;object-fit:contain;filter:drop-shadow(0 0 24px rgba(181,9,8,.28));animation:logoPulse 5.2s ease-in-out infinite}
+    .entry-tag{color:#8e8580;font-size:9px;letter-spacing:.55em;text-transform:uppercase;text-align:center}
+    .enter-button{min-width:132px;padding:13px 28px;border:1px solid rgba(181,9,8,.75);background:rgba(12,8,8,.75);color:#e9e4dc;font:inherit;font-size:10px;letter-spacing:.48em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 22px rgba(181,9,8,.12),inset 0 0 16px rgba(181,9,8,.06);transition:background .25s,box-shadow .25s,letter-spacing .25s,transform .25s}
+    .enter-button:hover{background:#300d0b;box-shadow:0 0 30px rgba(181,9,8,.38),inset 0 0 20px rgba(181,9,8,.15);letter-spacing:.62em;transform:translateY(-2px)}
+    .entry-screen.leaving{opacity:0;visibility:hidden;pointer-events:none}
+    @media(max-width:600px){.entry-logo{width:84vw}.entry-screen:before{inset:10px}.entry-tag{letter-spacing:.32em;font-size:8px}}
+    @media(prefers-reduced-motion:reduce){.entry-screen,.entry-logo,.enter-button{transition:none;animation:none}}
+
+    .topline{height:5px;background:var(--red)}
+    header{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:7vh 6vw 8vh;position:relative;text-align:center;isolation:isolate}
+    header:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(100,0,0,.16),transparent 58%);z-index:-1}
+    .mark{width:min(82vw,900px);max-height:42vh;object-fit:contain;filter:drop-shadow(0 0 18px rgba(181,9,8,.18));animation:reveal 1.2s ease both,logoPulse 5.2s ease-in-out 1.2s infinite;transform-origin:center}
+    .eyebrow{margin:35px 0 0;color:#9c9690;font-size:10px;letter-spacing:.55em;text-transform:uppercase}
+    .scroll{position:absolute;bottom:28px;color:#77716c;font-size:9px;letter-spacing:.35em;text-transform:uppercase}
+    .scroll:after{content:"";display:block;width:1px;height:35px;background:var(--red);margin:14px auto 0}
+    main{max-width:1250px;margin:auto;padding:0 5vw 100px}
+    .section-label{display:flex;align-items:center;gap:16px;margin:0 0 22px;color:var(--red);font-size:10px;letter-spacing:.42em;text-transform:uppercase}
+    .section-label:after{content:"";height:1px;background:#3b2523;flex:1}
+    .photo-wrap{position:relative;margin-bottom:100px;isolation:isolate;overflow:hidden;background:#080707;box-shadow:0 24px 80px rgba(0,0,0,.65)}
+    .photo-wrap:before{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid #5b1715;z-index:-1}
+    .band-photo{position:relative;z-index:0;display:block;width:100%;height:auto;max-height:75vh;object-fit:cover;filter:contrast(1.08) saturate(.78);transform:scale(1.015);animation:photoDrift 18s ease-in-out infinite,photoGlitch 9s steps(1,end) 2s infinite;will-change:transform,filter}
+    .photo-wrap:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.22;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.34) 4px),linear-gradient(115deg,transparent 15%,rgba(180,10,8,.10) 48%,transparent 68%);mix-blend-mode:screen;animation:scanPass 7s linear infinite}
+    .photo-wrap .glitch-tint{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent 0 37%,rgba(255,0,40,.22) 38% 39%,transparent 40% 62%,rgba(0,190,255,.16) 63% 64%,transparent 65%);mix-blend-mode:screen;animation:tintGlitch 8.5s steps(1,end) 3s infinite}
+    .video-section{max-width:900px;margin:0 auto 100px}
+    h1{font-size:clamp(28px,5vw,58px);line-height:.98;letter-spacing:-.055em;text-transform:uppercase;margin:0 0 28px;font-weight:900}
+    .video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#151111;border:1px solid #38201e;box-shadow:0 20px 70px #000}
+    .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .watch{display:inline-flex;align-items:center;gap:12px;margin-top:22px;color:var(--paper);text-decoration:none;font-size:10px;letter-spacing:.3em;text-transform:uppercase;border-bottom:1px solid var(--red);padding:0 0 10px;transition:color .2s}
+    .watch:hover{color:#ff5b50}.play{width:24px;height:24px;display:grid;place-items:center;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);}
+    .socials{display:flex;justify-content:center;align-items:center;gap:34px;margin:-28px auto 72px;padding:22px 0;border-top:1px solid #2a201e;border-bottom:1px solid #2a201e}
+    .social-link{position:relative;display:grid;place-items:center;width:58px;height:58px;color:#e9e4dc;text-decoration:none;transition:transform .25s,color .25s;isolation:isolate}
+    .social-link svg{position:relative;z-index:2;width:27px;height:27px;fill:currentColor;filter:drop-shadow(0 0 7px rgba(181,9,8,.55))}
+    .social-link:before,.social-link:after{content:"";position:absolute;z-index:1;left:50%;bottom:5px;width:25px;height:35px;transform:translateX(-50%);border-radius:55% 45% 55% 45%;background:radial-gradient(ellipse at 50% 80%,#fff0a6 0 10%,#ff7a16 28%,#d20b08 58%,transparent 72%);filter:blur(5px);opacity:.7;animation:flameDance 1.15s ease-in-out infinite alternate}
+    .social-link:after{width:37px;height:43px;bottom:2px;filter:blur(10px);opacity:.42;animation-duration:.78s;animation-direction:alternate-reverse}
+    .social-link:hover{transform:translateY(-5px) scale(1.08);color:#fff1df}
+    .social-link:hover:before{opacity:1;filter:blur(3px)}
+    .social-link:focus-visible{outline:1px solid var(--red);outline-offset:5px}
+    @keyframes flameDance{0%{transform:translateX(-50%) rotate(-7deg) scale(.88,1);border-radius:55% 45% 55% 45%}50%{transform:translateX(-48%) rotate(5deg) scale(1.05,.94)}100%{transform:translateX(-52%) rotate(-3deg) scale(.92,1.12);border-radius:45% 55% 48% 52%}}
+    footer{border-top:1px solid #2a201e;padding:28px 5vw 34px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#716b66;font-size:9px;letter-spacing:.25em;text-transform:uppercase}
+    footer span:last-child{color:#a49a91}
+    @keyframes industrialBreath{0%{filter:contrast(1) brightness(.92)}100%{filter:contrast(1.08) brightness(1.04)}}
+    @keyframes reveal{from{opacity:0;transform:translateY(16px);filter:blur(8px)}to{opacity:1;transform:none;filter:drop-shadow(0 0 18px rgba(181,9,8,.18))}}
+    @keyframes logoPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 14px rgba(181,9,8,.14))}50%{transform:scale(1.018);filter:drop-shadow(0 0 30px rgba(181,9,8,.42))}}
+    @keyframes photoDrift{0%,100%{transform:scale(1.015) translate3d(0,0,0)}50%{transform:scale(1.075) translate3d(-.35%,.2%,0)}}
+    @keyframes photoGlitch{0%,87%,89%,91%,100%{clip-path:inset(0);filter:contrast(1.08) saturate(.78);transform:scale(1.04) translate(0,0)}87.2%{clip-path:inset(16% 0 62% 0);filter:contrast(1.35) saturate(1.25) hue-rotate(-12deg);transform:scale(1.04) translate(7px,-2px)}87.6%{clip-path:inset(54% 0 24% 0);transform:scale(1.04) translate(-9px,1px)}88%{clip-path:inset(0);transform:scale(1.04) translate(2px,0)}90%{clip-path:inset(32% 0 48% 0);filter:contrast(1.4) saturate(1.3);transform:scale(1.04) translate(-5px,0)}}
+    @keyframes scanPass{0%{background-position:0 -100%}100%{background-position:0 200%}}
+    @keyframes tintGlitch{0%,91%,93%,100%{opacity:0;transform:translateX(0)}91.2%{opacity:.9;transform:translateX(-8px)}91.6%{opacity:.35;transform:translateX(5px)}92%{opacity:0;transform:translateX(0)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+    @media(max-width:600px){header{min-height:78vh}.mark{width:94vw}.eyebrow{letter-spacing:.3em;font-size:9px}.photo-wrap{margin-bottom:75px}.video-section{margin-bottom:75px}footer{font-size:8px;letter-spacing:.15em}}
+  
+    .bio-page{max-width:980px;margin:0 auto;padding:70px 6vw 120px}
+    .bio-page .bio-copy{border-left:1px solid rgba(181,9,8,.48);padding:4px 0 4px clamp(20px,4vw,46px);position:relative}
+    .bio-page .bio-copy:before{content:"";position:absolute;left:-3px;top:0;width:5px;height:42px;background:#a20b08;box-shadow:0 0 16px rgba(181,9,8,.65)}
+    .bio-page .bio-copy h1{font-size:clamp(42px,7vw,76px);margin:0 0 8px;letter-spacing:-.06em}
+    .bio-page .bio-copy h2{font-size:12px;font-weight:400;margin:0 0 38px;color:#a49a91;letter-spacing:.24em;text-transform:uppercase}
+    .bio-page .bio-copy p{max-width:78ch;color:#c3bcb3;font-size:clamp(14px,1.35vw,16px);line-height:1.9;margin:0 0 25px}
+    .bio-page .bio-copy .bio-lead{font-size:clamp(17px,1.8vw,21px);line-height:1.75;color:#eee5dc;margin-bottom:36px}
+    .bio-page .bio-copy .bio-last{padding-top:12px;color:#f1e7de;font-size:clamp(17px,1.8vw,21px);letter-spacing:.01em}
+    .bio-page .bio-copy .bio-last strong{color:#d7c8bb}
+    .bio-back{display:inline-block;margin:0 0 36px;color:#aaa39b;text-decoration:none;font-size:9px;letter-spacing:.38em;text-transform:uppercase}
+    .bio-back:hover{color:#f1e8df;text-shadow:0 0 12px rgba(181,9,8,.8)}
+    @media(max-width:600px){.bio-page{padding:48px 6vw 90px}.bio-page .bio-copy{padding-left:18px}.bio-page .bio-copy p{line-height:1.78}}
+  
+
+    /* BIO: readable two-column chronology with scroll-triggered reveals */
+    .bio-page{width:min(1180px,100%);margin:0 auto;padding:58px clamp(20px,5vw,70px) 130px}
+    .bio-back{margin-bottom:34px}
+    .bio-intro{margin:0 0 46px;padding:0 0 28px;border-bottom:1px solid rgba(181,9,8,.35)}
+    .bio-intro h1{font-size:clamp(44px,7vw,82px);line-height:.95;letter-spacing:-.07em;margin:0 0 12px;color:#eee5dc}
+    .bio-intro h2{font-size:11px;font-weight:400;margin:0 0 20px;color:#a49a91;letter-spacing:.28em;text-transform:uppercase}
+    .bio-kicker{margin:0;color:#d4c9c0;font-size:clamp(16px,1.8vw,21px);line-height:1.6;max-width:60ch}
+    .bio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px;align-items:stretch}
+    .bio-card{position:relative;min-width:0;padding:24px 24px 25px 28px;background:linear-gradient(145deg,rgba(24,19,18,.88),rgba(10,9,9,.78));border:1px solid rgba(130,65,58,.22);border-left:2px solid rgba(181,9,8,.58);box-shadow:0 16px 42px rgba(0,0,0,.22);overflow:hidden}
+    .bio-card:after{content:"";position:absolute;top:0;right:0;width:46px;height:1px;background:rgba(181,9,8,.55);box-shadow:0 0 12px rgba(181,9,8,.5)}
+    .bio-card p{margin:0!important;max-width:none!important;color:#d0c8c0!important;font-size:clamp(14px,1.1vw,15.5px)!important;line-height:1.9!important}
+    .bio-index{display:block;margin:0 0 12px;color:#b50908;font-size:9px;letter-spacing:.3em}
+    .bio-last-card{grid-column:1/-1;background:linear-gradient(110deg,rgba(60,8,7,.35),rgba(13,10,10,.88))}
+    .bio-last-card p{font-size:clamp(18px,2vw,24px)!important;color:#f1e7de!important;letter-spacing:.02em}
+    .bio-card.is-visible,.bio-intro.is-visible{animation:bioRise .75s cubic-bezier(.2,.7,.2,1) both}
+    @keyframes bioRise{from{opacity:.35;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:760px){.bio-grid{grid-template-columns:1fr;gap:15px}.bio-last-card{grid-column:auto}.bio-card{padding:21px 20px 22px 23px}.bio-page{padding-top:38px}}
+    @media(prefers-reduced-motion:reduce){.bio-card.is-visible,.bio-intro.is-visible{animation:none!important}}
+  
+    .bio-intro,.bio-card{opacity:1!important;visibility:visible!important;transform:none}
+    .bio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px;align-items:stretch}
+    @media(max-width:760px){.bio-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <a class="logo-link" href="index.html" aria-label="Back to WYROK homepage"><img class="mark" src="assets/logo-transparent.png" alt="WYROK"></a>
+    <p class="eyebrow">Official website · Bydgoszcz, Poland</p>
+    <div class="scroll">Scroll to descend</div>
+  </header>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="bio.html" aria-current="page">Bio</a>
+    <a href="index.html#band-photo">The band</a>
+    <a href="index.html#latest-video">Video</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+  <main class="bio-page">
+    <a class="bio-back" href="index.html">← Back to homepage</a>
+        <div class="bio-intro" data-reveal>
+      <h1>WYROK</h1>
+      <h2>Bydgoszcz, Poland | Thrash / Death Metal</h2>
+      <p class="bio-kicker">A history written in noise, silence and return.</p>
+    </div>
+    <div class="bio-grid">
+      <section class="bio-card" data-reveal><span class="bio-index">01</span><p class="bio-lead">Niektóre historie nie mają końca. Zostają przerwane, pogrzebane pod warstwami czasu, zmieniają twarze i nazwy, by po latach powrócić z tym samym ciężarem. Historia Wyroku jest jedną z nich.</p></section><section class="bio-card" data-reveal><span class="bio-index">02</span><p>Korzenie zespołu sięgają 1983 roku. Bydgoszcz, początek lat osiemdziesiątych. Czasy, w których dostęp do muzyki był ograniczony, sprzęt trudno osiągalny, a metalowa scena dopiero nabierała kształtów. Nie było profesjonalnych studiów, rozbudowanych sal prób ani łatwego dostępu do instrumentów. Były piwnice, prowizoryczne zestawy perkusyjne, pożyczane kasety i ludzie, których łączyła potrzeba tworzenia czegoś własnego. Tak rodziła się historia, która miała przetrwać znacznie dłużej niż jej pierwsi uczestnicy przypuszczali.</p></section><section class="bio-card" data-reveal><span class="bio-index">03</span><p>Początkowo jako Wy'Rock, zespół stopniowo przesuwał się w kierunku coraz cięższych brzmień. Wraz z pojawieniem się gitarzysty Radosława „Freda” Giżyńskiego i zmianami w składzie rozpoczął się kolejny rozdział – Morgoth. Pod tym szyldem muzycy zaznaczyli swoją obecność na polskiej scenie metalowej, dzieląc scenę z zespołami takimi jak Vader, Quo Vadis czy Armagedon. Był to czas intensywnego koncertowania, podróży z instrumentami pod pachą, występów organizowanych własnymi siłami i budowania pozycji w środowisku, które nie wybaczało słabości.</p></section><section class="bio-card" data-reveal><span class="bio-index">04</span><p>Historia nie biegła jednak prostą linią. Zmiany personalne, muzyczne poszukiwania i kolejne rozstania prowadziły do powstawania nowych konfiguracji. Na tej drodze pojawiło się również Indulgence – projekt związany z muzykami bydgoskiego podziemia, będący kolejnym rozdziałem tej samej niepokornej historii. Równolegle rozwijały się inne inicjatywy, a dawni członkowie zespołu podążali własnymi ścieżkami. Nazwy się zmieniały, składy rozpadały i odradzały, lecz wspólne doświadczenia pozostały.</p></section><section class="bio-card" data-reveal><span class="bio-index">05</span><p>Po latach działalność została przerwana. Muzykę zastąpiła codzienność – praca, rodziny, zobowiązania i życie toczące się poza sceną. Instrumenty odstawiono, a ludzie, którzy kiedyś spędzali noce w salach prób, znaleźli się po przeciwnych stronach własnych życiorysów. Nie był to jednak definitywny koniec.</p></section><section class="bio-card" data-reveal><span class="bio-index">06</span><p>Powrót do grania okazał się czymś więcej niż próbą odtworzenia dawnych czasów. Był odzyskaniem części siebie, której nie udało się zastąpić niczym innym. Po latach ciszy ponownie pojawiła się potrzeba tworzenia, spotkania z ludźmi, wspólnego hałasu i wyrzucenia z siebie wszystkiego, co przez lata pozostawało niewypowiedziane.</p></section><section class="bio-card" data-reveal><span class="bio-index">07</span><p>W 2005/2006 roku rozpoczął się kolejny etap działalności, początkowo pod nazwą Wy'Rock. Z czasem nazwa ewoluowała w Wyrok – krótszą, surowszą i bardziej bezpośrednią. Zanim nagraliśmy album „Judgement”, ukazały się wydawnictwa „Human Carcass” (2007) oraz „Espana” (2009). W 2012 roku ukazał się album „Judgement”, otwierający nowy rozdział w historii zespołu. Późniejsze wydawnictwa, w tym „To the Last Drop of Blood”, kontynuowały muzyczną drogę zakorzenioną w thrash i death metalu.</p></section><section class="bio-card" data-reveal><span class="bio-index">08</span><p>Dzisiejszy Wyrok jest spotkaniem różnych pokoleń, doświadczeń i muzycznych osobowości. To zespół, którego historia nie została zamknięta w jednej epoce ani jednym składzie. Łączy ludzi, których poza codziennością wciąż prowadzi ta sama potrzeba – grać, tworzyć i pozostać wiernym muzyce, niezależnie od wieku, okoliczności i zmieniającego się świata.</p></section><section class="bio-card" data-reveal><span class="bio-index">09</span><p>Nie ma tu kalkulacji podporządkowanej komercyjnym oczekiwaniom. Nie ma potrzeby wpisywania się w aktualne trendy ani udowadniania czegokolwiek na siłę. Jest ciężar riffów, bezkompromisowość i energia, która nie potrzebuje uzasadnienia.</p></section><section class="bio-card" data-reveal><span class="bio-index">10</span><p>Wyrok nie jest próbą powrotu do przeszłości. Jest dowodem na to, że przeszłość nigdy do końca nie odeszła.</p></section><section class="bio-card bio-last-card" data-reveal><span class="bio-index">11</span><p class="bio-last"><strong>Niektóre wyroki nie ulegają przedawnieniu.</strong></p></section>
+    </div>
+  </main>
+  <footer><span>© <span id="year">2026</span> · All noise reserved</span><span>Independent / Underground</span></footer>
+
+<script>
+(() => {
+  const items = document.querySelectorAll('[data-reveal]');
+  if (!items.length) return;
+  // The text is visible by default. This observer only adds an entrance effect.
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -25px 0px' });
+  items.forEach(item => observer.observe(item));
+})();
+</script>
+
+</body>
+</html>
