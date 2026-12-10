@@ -14,6 +14,76 @@
     body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
     body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
     body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.58;background:radial-gradient(ellipse at 18% 22%,rgba(83,83,83,.13),transparent 28%),radial-gradient(ellipse at 82% 68%,rgba(96,18,14,.12),transparent 32%),repeating-linear-gradient(178deg,transparent 0 31px,rgba(170,170,170,.025) 32px,transparent 33px 67px),repeating-linear-gradient(90deg,transparent 0 119px,rgba(190,190,190,.018) 120px,transparent 121px 241px),linear-gradient(135deg,#0b0a0a 0%,#080707 45%,#100b0b 100%);animation:industrialBreath 16s ease-in-out infinite alternate}
+
+    .logo-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+    .logo-link:focus-visible{outline:1px solid var(--red);outline-offset:12px}
+    .contact{max-width:900px;margin:0 auto 54px;padding:30px 0 34px;border-top:1px solid #392320;border-bottom:1px solid #392320}
+    .contact h2{margin:0 0 22px;color:var(--red);font-size:10px;font-weight:400;letter-spacing:.42em;text-transform:uppercase}
+    .contact-list{display:flex;flex-wrap:wrap;gap:18px 34px}
+    .contact a{display:inline-flex;align-items:center;gap:12px;color:var(--paper);text-decoration:none;font-size:clamp(14px,2vw,17px);letter-spacing:.04em;transition:color .2s, text-shadow .2s}
+    .contact a:hover{color:#fff;text-shadow:0 0 12px rgba(181,9,8,.75)}
+    .contact .contact-symbol{color:var(--red);font-size:18px}
+    .spark{position:fixed;z-index:9999;left:0;top:0;width:5px;height:5px;border-radius:50%;pointer-events:none;background:#ffe8a0;box-shadow:0 0 5px 2px #ff8a24,0 0 12px 4px rgba(181,9,8,.8);animation:sparkFly .55s ease-out forwards}
+    @keyframes sparkFly{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.05)}}
+    @media(max-width:600px){.contact-list{flex-direction:column;gap:18px}}
+    @media(prefers-reduced-motion:reduce){.spark{display:none}}
+
+
+    /* WYROK industrial layer */
+    body{padding-bottom:76px;cursor:crosshair}
+    body:after{background:
+      radial-gradient(ellipse at 12% 18%,rgba(130,20,16,.16),transparent 25%),
+      radial-gradient(ellipse at 88% 72%,rgba(90,90,90,.10),transparent 28%),
+      repeating-linear-gradient(0deg,transparent 0 42px,rgba(190,190,190,.025) 43px,transparent 44px 86px),
+      repeating-linear-gradient(90deg,transparent 0 83px,rgba(190,190,190,.018) 84px,transparent 85px 167px),
+      linear-gradient(135deg,#090808 0%,#111010 47%,#080707 100%);
+      animation:industrialBreath 12s ease-in-out infinite alternate,industrialFlicker 17s steps(1,end) infinite}
+    body:before{opacity:.22;mix-blend-mode:screen}
+    .topline{height:3px;box-shadow:0 0 14px rgba(181,9,8,.65)}
+    header:before{content:"";position:absolute;inset:8% 4%;pointer-events:none;border:1px solid rgba(150,30,24,.12);background:repeating-linear-gradient(135deg,transparent 0 17px,rgba(255,255,255,.012) 18px,transparent 19px 36px);mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent)}
+    .logo-link{filter:drop-shadow(0 0 0 transparent);transition:filter .35s,transform .35s}
+    .logo-link:hover{filter:drop-shadow(0 0 28px rgba(190,8,8,.5));transform:scale(1.025) rotate(-.35deg)}
+    .photo-wrap{outline:1px solid rgba(181,9,8,.14);transition:box-shadow .4s,transform .4s}
+    .photo-wrap:hover{box-shadow:0 0 0 1px rgba(181,9,8,.38),0 25px 95px rgba(120,0,0,.18),0 24px 80px #000;transform:translateY(-3px)}
+    .band-photo{transition:filter .4s}
+    .photo-wrap:hover .band-photo{filter:contrast(1.22) saturate(.95)}
+    .section-label{ text-shadow:0 0 12px rgba(181,9,8,.3)}
+    a{position:relative}
+    a:focus-visible{outline:1px solid #d22;outline-offset:5px}
+    .video-frame{transition:border-color .3s,box-shadow .3s}
+    .video-frame:hover{border-color:#7b2924;box-shadow:0 0 28px rgba(181,9,8,.18),0 20px 70px #000}
+
+    /* Unstable edge light around the band photograph */
+    .edge-flicker{position:absolute;inset:0;z-index:3;pointer-events:none;border:1px solid rgba(181,9,8,.35);box-shadow:inset 0 0 22px rgba(181,9,8,.12);opacity:.55;animation:edgeFlicker 5.7s steps(1,end) infinite}
+    .edge-flicker:before,.edge-flicker:after{content:"";position:absolute;inset:0;pointer-events:none}
+    .edge-flicker:before{border:1px solid rgba(210,30,20,.2);clip-path:polygon(0 0,100% 0,100% 3px,0 3px,0 0,0 100%,3px 100%,3px 0,0 0);animation:edgePulse 2.4s ease-in-out infinite alternate}
+    .edge-flicker:after{background:linear-gradient(90deg,rgba(190,10,8,.18),transparent 2%,transparent 98%,rgba(190,10,8,.18)),linear-gradient(0deg,rgba(190,10,8,.13),transparent 2%,transparent 98%,rgba(190,10,8,.13));mix-blend-mode:screen;opacity:.3;animation:edgeFlicker 3.1s steps(1,end) infinite reverse}
+    @keyframes edgeFlicker{0%,18%,20%,54%,56%,100%{opacity:.42;filter:brightness(.9)}19%{opacity:.9;filter:brightness(1.7)}55%{opacity:.18}72%{opacity:.62}73%{opacity:.28}74%{opacity:.82}}
+    @keyframes edgePulse{from{box-shadow:inset 0 0 4px rgba(181,9,8,.1)}to{box-shadow:inset 0 0 18px rgba(181,9,8,.32)}}
+
+    /* Small wandering fly that darts away from the pointer */
+    .wandering-fly{position:fixed;left:42vw;top:38vh;width:28px;height:22px;z-index:9998;pointer-events:none;opacity:.88;transform:translate(-50%,-50%);filter:drop-shadow(0 0 4px rgba(210,190,150,.25));will-change:left,top,transform}
+    .wandering-fly svg{display:block;width:100%;height:100%;overflow:visible}
+    .wandering-fly .fly-wing{transform-box:fill-box;transform-origin:center;animation:flyWing .085s ease-in-out infinite alternate}
+    .wandering-fly .fly-wing.right{animation-delay:-.04s}
+    .wandering-fly.is-darting{filter:drop-shadow(0 0 7px rgba(181,9,8,.65))}
+    @keyframes flyWing{from{transform:rotate(-25deg) scaleY(.8)}to{transform:rotate(25deg) scaleY(1.12)}}
+    @media(max-width:700px),(hover:none){.wandering-fly{display:none}}
+    @media(prefers-reduced-motion:reduce){.edge-flicker,.edge-flicker:before,.edge-flicker:after,.wandering-fly .fly-wing{animation:none!important}}
+
+    .sound-dock{position:fixed;left:0;right:0;bottom:0;z-index:10000;height:64px;display:flex;align-items:center;gap:14px;padding:8px clamp(12px,3vw,34px);background:linear-gradient(180deg,rgba(10,8,8,.88),rgba(4,4,4,.97));border-top:1px solid rgba(181,9,8,.55);box-shadow:0 -8px 35px rgba(0,0,0,.65),0 -1px 14px rgba(181,9,8,.12);backdrop-filter:blur(12px)}
+    .sound-mark{font-size:9px;letter-spacing:.28em;color:#a49a91;white-space:nowrap}
+    .sound-mark b{color:#c41b16;font-weight:600}
+    #soundViz{height:42px;flex:1;min-width:0;display:block}
+    .sound-toggle{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #5b2521;background:#130d0d;color:#e9e4dc;border-radius:2px;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+    .sound-toggle:hover{background:#35100e;border-color:#b50908;box-shadow:0 0 18px rgba(181,9,8,.3)}
+    .sound-toggle svg{width:17px;height:17px;fill:currentColor}
+    .sound-state{font-size:8px;letter-spacing:.16em;color:#766d67;white-space:nowrap;min-width:72px;text-align:right}
+    @keyframes industrialFlicker{0%,94%,96%,100%{opacity:1}94.2%{opacity:.88}95%{opacity:.96}}
+    @keyframes dockPulse{0%,100%{opacity:.6}50%{opacity:1}}
+    @media(max-width:600px){body{padding-bottom:68px}.sound-dock{height:58px;gap:9px;padding:7px 10px}.sound-mark{font-size:8px;letter-spacing:.15em}.sound-state{display:none}#soundViz{height:36px}.sound-toggle{width:35px;height:35px;flex-basis:35px}}
+    @media(prefers-reduced-motion:reduce){body:after{animation:none}.photo-wrap,.logo-link,.band-photo{transition:none}}
+
     .topline{height:5px;background:var(--red)}
     header{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:7vh 6vw 8vh;position:relative;text-align:center;isolation:isolate}
     header:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(100,0,0,.16),transparent 58%);z-index:-1}
@@ -60,14 +130,14 @@
 <body>
   <div class="topline"></div>
   <header>
-    <img class="mark" src="assets/logo-transparent.png" alt="Band logo">
+    <a class="logo-link" href="https://youtube.com/@wyrok7217?si=9uOUzKmJCAggjQW-" target="_blank" rel="noopener noreferrer" aria-label="Otwórz kanał WYROK na YouTube"><img class="mark" src="assets/logo-transparent.png" alt="Band logo"></a>
     <p class="eyebrow">Official website · New video out now</p>
     <div class="scroll">Scroll to descend</div>
   </header>
   <main>
     <section aria-label="Band photograph">
       <p class="section-label">01 / The band</p>
-      <div class="photo-wrap"><img class="band-photo" src="assets/band-photo.webp" alt="Band portrait"><span class="glitch-tint" aria-hidden="true"></span></div>
+      <div class="photo-wrap"><img class="band-photo" src="assets/band-photo.webp" alt="Band portrait"><span class="glitch-tint" aria-hidden="true"></span><span class="edge-flicker" aria-hidden="true"></span></div>
     </section>
     <section class="video-section" aria-label="Latest music video">
       <p class="section-label">02 / Latest transmission</p>
@@ -86,6 +156,217 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg>
     </a>
   </nav>
+
+  <section class="contact" aria-label="Kontakt">
+    <h2>03 / Contact</h2>
+    <div class="contact-list">
+      <a href="tel:+48503977018"><span class="contact-symbol" aria-hidden="true">✆</span>+48 503 977 018</a>
+      <a href="mailto:radek_wyrock@o2.pl"><span class="contact-symbol" aria-hidden="true">✉</span>radek_wyrock@o2.pl</a>
+    </div>
+  </section>
   <footer><span>© <span id="year">2026</span> · All noise reserved</span><span>Independent / Underground</span></footer>
+
+<script>
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let last = 0;
+  document.addEventListener('pointermove', (event) => {
+    if (!event.target.closest('a')) return;
+    const now = performance.now();
+    if (now - last < 38) return;
+    last = now;
+    const spark = document.createElement('i');
+    spark.className = 'spark';
+    spark.style.left = event.clientX + 'px';
+    spark.style.top = event.clientY + 'px';
+    spark.style.setProperty('--dx', (Math.random() * 34 - 17) + 'px');
+    spark.style.setProperty('--dy', (Math.random() * 34 - 17) + 'px');
+    document.body.appendChild(spark);
+    spark.addEventListener('animationend', () => spark.remove(), {once:true});
+  }, {passive:true});
+})();
+</script>
+
+
+
+  <div class="wandering-fly" id="wanderingFly" aria-hidden="true">
+    <svg viewBox="0 0 64 48">
+      <g fill="#b9b1a2" stroke="#26211d" stroke-width="1.5">
+        <ellipse class="fly-wing" cx="25" cy="15" rx="13" ry="5" transform="rotate(-27 25 15)" opacity=".72"/>
+        <ellipse class="fly-wing right" cx="39" cy="15" rx="13" ry="5" transform="rotate(27 39 15)" opacity=".72"/>
+      </g>
+      <g fill="#39332c" stroke="#b6a58b" stroke-width="1">
+        <ellipse cx="32" cy="25" rx="5" ry="12"/>
+        <circle cx="32" cy="12" r="5" fill="#171514"/>
+        <path d="M29 34L20 43M35 34L44 43M28 27L17 31M36 27L47 31" fill="none" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="30" cy="11" r="1.2" fill="#b50908" stroke="none"/>
+        <circle cx="34" cy="11" r="1.2" fill="#b50908" stroke="none"/>
+      </g>
+    </svg>
+  </div>
+
+  <audio id="wyrokAudio" src="assets/wyrok-rtm-intro3.mp3" preload="auto" loop></audio>
+  <div class="sound-dock" role="region" aria-label="Odtwarzacz muzyki WYROK">
+    <div class="sound-mark"><b>WYROK</b> / LIVE SIGNAL</div>
+    <canvas id="soundViz" aria-label="Wizualizacja dźwięku"></canvas>
+    <div class="sound-state" id="soundState">CLICK TO START</div>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-label="Uruchom dźwięk" title="Uruchom dźwięk">
+      <svg id="soundIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>
+    </button>
+  </div>
+  <script>
+  (() => {
+    const audio = document.getElementById('wyrokAudio');
+    const toggle = document.getElementById('soundToggle');
+    const icon = document.getElementById('soundIcon');
+    const state = document.getElementById('soundState');
+    const canvas = document.getElementById('soundViz');
+    const ctx = canvas.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let audioContext = null, analyser = null, source = null, data = null, playing = false, muted = false;
+    audio.volume = 0.42;
+    const speakerOn = '<path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/>';
+    const speakerOff = '<path d="M3 9v6h4l5 4V5L7 9H3zm13.6 3 2.8 2.8-1.4 1.4-2.8-2.8-2.8 2.8-1.4-1.4 2.8-2.8-2.8-2.8 1.4-1.4 2.8 2.8 2.8-2.8 1.4 1.4-2.8 2.8z"/>';
+    function resize(){
+      const r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(r.width*dpr));
+      canvas.height = Math.max(1, Math.floor(r.height*dpr));
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function setupAudio(){
+      if (audioContext) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioContext = new AC();
+      analyser = audioContext.createAnalyser();
+      analyser.fftSize = 128;
+      analyser.smoothingTimeConstant = .82;
+      source = audioContext.createMediaElementSource(audio);
+      source.connect(analyser);
+      analyser.connect(audioContext.destination);
+      data = new Uint8Array(analyser.frequencyBinCount);
+    }
+    async function startAudio(){
+      try {
+        setupAudio();
+        if (audioContext && audioContext.state === 'suspended') await audioContext.resume();
+        await audio.play();
+        playing = true;
+        state.textContent = muted ? 'MUTED' : 'SIGNAL ACTIVE';
+        toggle.setAttribute('aria-label', muted ? 'Włącz dźwięk' : 'Wycisz dźwięk');
+        toggle.title = muted ? 'Włącz dźwięk' : 'Wycisz dźwięk';
+        icon.innerHTML = muted ? speakerOff : speakerOn;
+      } catch(e) {
+        playing = false;
+        state.textContent = 'CLICK TO START';
+        toggle.setAttribute('aria-label','Uruchom dźwięk');
+        toggle.title = 'Uruchom dźwięk';
+        icon.innerHTML = speakerOn;
+      }
+    }
+    toggle.addEventListener('click', async () => {
+      if (!playing || audio.paused) {
+        muted = false; audio.muted = false;
+        await startAudio();
+        return;
+      }
+      muted = !muted;
+      audio.muted = muted;
+      state.textContent = muted ? 'MUTED' : 'SIGNAL ACTIVE';
+      toggle.setAttribute('aria-label', muted ? 'Włącz dźwięk' : 'Wycisz dźwięk');
+      toggle.title = muted ? 'Włącz dźwięk' : 'Wycisz dźwięk';
+      icon.innerHTML = muted ? speakerOff : speakerOn;
+    });
+    // Browsers often block audible autoplay. Start on the first deliberate page interaction.
+    const firstGesture = () => {
+      if (!playing && audio.paused) startAudio();
+      window.removeEventListener('pointerdown', firstGesture);
+      window.removeEventListener('keydown', firstGesture);
+    };
+    window.addEventListener('pointerdown', firstGesture, {once:true, passive:true});
+    window.addEventListener('keydown', firstGesture, {once:true});
+    window.addEventListener('resize', resize);
+    resize();
+
+    function draw(){
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.clearRect(0,0,w,h);
+      const bars = Math.max(24, Math.floor(w/5));
+      if (analyser && data && playing && !audio.paused) analyser.getByteFrequencyData(data);
+      for(let i=0;i<bars;i++){
+        const v = (analyser && data && playing && !audio.paused)
+          ? data[Math.floor(i/bars*data.length)]/255
+          : (0.08 + Math.abs(Math.sin(Date.now()/650+i*.47))*.11);
+        const bh = Math.max(2, v*(h*.88));
+        const x = i*(w/bars), bw = Math.max(1,w/bars-2);
+        const grad = ctx.createLinearGradient(0,h/2-bh/2,0,h/2+bh/2);
+        grad.addColorStop(0,'rgba(230,75,48,.95)');
+        grad.addColorStop(.5,'rgba(155,20,17,.85)');
+        grad.addColorStop(1,'rgba(80,35,32,.55)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(x,(h-bh)/2,bw,bh);
+      }
+      ctx.fillStyle='rgba(190,35,25,.25)';
+      ctx.fillRect(0,h-1,w,1);
+      if (!reduceMotion) requestAnimationFrame(draw);
+    }
+    if (reduceMotion) { draw(); } else { requestAnimationFrame(draw); }
+  })();
+  </script>
+
+
+<script>
+(() => {
+  const fly = document.getElementById('wanderingFly');
+  if (!fly || window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  let x = window.innerWidth * .42, y = window.innerHeight * .38;
+  let vx = 1.15, vy = .7, pointerX = -1000, pointerY = -1000;
+  let dartUntil = 0, last = performance.now();
+  const margin = 35;
+
+  window.addEventListener('pointermove', e => {
+    pointerX = e.clientX; pointerY = e.clientY;
+  }, {passive:true});
+
+  function tick(now) {
+    const dt = Math.min(2.2, (now-last)/16.67);
+    last = now;
+    const dx = x-pointerX, dy = y-pointerY;
+    const dist = Math.hypot(dx,dy);
+    if (dist < 155) {
+      const force = (155-dist)/155;
+      vx += (dx/(dist||1))*force*2.9;
+      vy += (dy/(dist||1))*force*2.9;
+      dartUntil = now+420;
+    } else {
+      // Lazy, erratic drift when the pointer is far away.
+      vx += (Math.sin(now/730)+Math.sin(now/311)*.45)*.025;
+      vy += (Math.cos(now/810)+Math.sin(now/390)*.4)*.025;
+    }
+    const speed = Math.hypot(vx,vy);
+    const maxSpeed = now < dartUntil ? 8.5 : 2.3;
+    if (speed > maxSpeed) { vx = vx/speed*maxSpeed; vy = vy/speed*maxSpeed; }
+    x += vx*dt; y += vy*dt;
+
+    const w=window.innerWidth, h=window.innerHeight;
+    if (x<margin || x>w-margin) vx *= -1;
+    if (y<margin || y>h-margin-70) vy *= -1;
+    x=Math.max(margin,Math.min(w-margin,x));
+    y=Math.max(margin,Math.min(h-margin-70,y));
+
+    const angle=Math.atan2(vy,vx)*180/Math.PI;
+    fly.style.left=x+'px';
+    fly.style.top=y+'px';
+    fly.style.transform=`translate(-50%,-50%) rotate(${angle}deg) scale(${now<dartUntil?1.12:1})`;
+    fly.classList.toggle('is-darting', now<dartUntil);
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+
 </body>
 </html>
