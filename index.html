@@ -78,10 +78,17 @@
     .sound-toggle{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #5b2521;background:#130d0d;color:#e9e4dc;border-radius:2px;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
     .sound-toggle:hover{background:#35100e;border-color:#b50908;box-shadow:0 0 18px rgba(181,9,8,.3)}
     .sound-toggle svg{width:17px;height:17px;fill:currentColor}
+    .volume-control{height:38px;display:flex;align-items:center;gap:9px;flex:0 0 128px;padding:0 10px;border:1px solid rgba(91,37,33,.8);background:rgba(19,13,13,.82);border-radius:2px}
+    .volume-label{font-size:8px;letter-spacing:.18em;color:#a49a91}
+    #volumeSlider{-webkit-appearance:none;appearance:none;width:100%;height:3px;margin:0;background:linear-gradient(90deg,#b50908 0%,#b50908 42%,#443331 42%,#443331 100%);outline:none;cursor:pointer}
+    #volumeSlider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:12px;height:16px;border:1px solid #e04a40;border-radius:1px;background:linear-gradient(90deg,#5d0c0a,#c51b16,#5d0c0a);box-shadow:0 0 9px rgba(181,9,8,.45)}
+    #volumeSlider::-moz-range-thumb{width:10px;height:14px;border:1px solid #e04a40;border-radius:1px;background:#a81712;box-shadow:0 0 9px rgba(181,9,8,.45)}
+    #volumeSlider:focus-visible{outline:1px solid #e04a40;outline-offset:5px}
+
     .sound-state{font-size:8px;letter-spacing:.16em;color:#766d67;white-space:nowrap;min-width:72px;text-align:right}
     @keyframes industrialFlicker{0%,94%,96%,100%{opacity:1}94.2%{opacity:.88}95%{opacity:.96}}
     @keyframes dockPulse{0%,100%{opacity:.6}50%{opacity:1}}
-    @media(max-width:600px){body{padding-bottom:68px}.sound-dock{height:58px;gap:9px;padding:7px 10px}.sound-mark{font-size:8px;letter-spacing:.15em}.sound-state{display:none}#soundViz{height:36px}.sound-toggle{width:35px;height:35px;flex-basis:35px}}
+    @media(max-width:600px){body{padding-bottom:68px}.sound-dock{height:58px;gap:7px;padding:7px 10px}.sound-mark{font-size:8px;letter-spacing:.15em}.sound-state{display:none}#soundViz{height:36px}.sound-toggle{width:35px;height:35px;flex-basis:35px}.volume-control{height:35px;flex-basis:92px;gap:6px;padding:0 7px}.volume-label{font-size:7px;letter-spacing:.1em}}
     @media(prefers-reduced-motion:reduce){body:after{animation:none}.photo-wrap,.logo-link,.band-photo{transition:none}}
 
 
@@ -388,11 +395,18 @@
     <button class="sound-toggle" id="soundToggle" type="button" aria-label="Uruchom dźwięk" title="Uruchom dźwięk">
       <svg id="soundIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>
     </button>
+    <label class="volume-control" aria-label="Głośność">
+      <span class="volume-label">VOL</span>
+      <input id="volumeSlider" type="range" min="0" max="100" value="42"
+        aria-label="Poziom głośności" aria-valuetext="42 procent"
+        title="Głośność: 42%">
+    </label>
   </div>
   <script>
   (() => {
     const audio = document.getElementById('wyrokAudio');
     const toggle = document.getElementById('soundToggle');
+    const volumeSlider = document.getElementById('volumeSlider');
     const icon = document.getElementById('soundIcon');
     const state = document.getElementById('soundState');
     const canvas = document.getElementById('soundViz');
@@ -400,6 +414,21 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let audioContext = null, analyser = null, source = null, data = null, playing = false, muted = false;
     audio.volume = 0.42;
+    volumeSlider.addEventListener('input', () => {
+      const level = Number(volumeSlider.value);
+      audio.volume = level / 100;
+      volumeSlider.style.background = `linear-gradient(90deg,#b50908 0%,#b50908 ${level}%,#443331 ${level}%,#443331 100%)`;
+      volumeSlider.setAttribute('aria-valuetext', `${level} procent`);
+      volumeSlider.title = `Głośność: ${level}%`;
+      if (level > 0 && muted) {
+        muted = false;
+        audio.muted = false;
+        state.textContent = playing && !audio.paused ? 'SIGNAL ACTIVE' : 'CLICK TO START';
+        toggle.setAttribute('aria-label', playing ? 'Wycisz dźwięk' : 'Uruchom dźwięk');
+        toggle.title = playing ? 'Wycisz dźwięk' : 'Uruchom dźwięk';
+        icon.innerHTML = speakerOn;
+      }
+    });
     const speakerOn = '<path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/>';
     const speakerOff = '<path d="M3 9v6h4l5 4V5L7 9H3zm13.6 3 2.8 2.8-1.4 1.4-2.8-2.8-2.8 2.8-1.4-1.4 2.8-2.8-2.8-2.8 1.4-1.4 2.8 2.8 2.8-2.8 1.4 1.4-2.8 2.8z"/>';
     function resize(){
