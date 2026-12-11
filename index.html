@@ -12,7 +12,7 @@
     :root{--red:#b50908;--ink:#080707;--paper:#e9e4dc;--muted:#aaa39b}
     *{box-sizing:border-box} html{scroll-behavior:smooth}
     body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");mix-blend-mode:soft-light;animation:globalGrainDrift 2.8s ease-in-out infinite}
     body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.58;background:radial-gradient(ellipse at 18% 22%,rgba(83,83,83,.13),transparent 28%),radial-gradient(ellipse at 82% 68%,rgba(96,18,14,.12),transparent 32%),repeating-linear-gradient(178deg,transparent 0 31px,rgba(170,170,170,.025) 32px,transparent 33px 67px),repeating-linear-gradient(90deg,transparent 0 119px,rgba(190,190,190,.018) 120px,transparent 121px 241px),linear-gradient(135deg,#0b0a0a 0%,#080707 45%,#100b0b 100%);animation:industrialBreath 16s ease-in-out infinite alternate}
 
     .logo-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
@@ -281,7 +281,98 @@
   .bio-home .bio-next.bio-next-global{width:68px;font-size:7px}
 }
 
-</style>
+
+    /* Distressed cyberpunk channel player */
+    .cyber-player{max-width:980px;margin:42px auto 0;padding:14px 16px 13px;position:relative;background:linear-gradient(145deg,#211b1a 0%,#0c0a0a 44%,#171111 100%);border:1px solid #63302c;box-shadow:0 0 0 4px rgba(0,0,0,.7),0 0 28px rgba(181,9,8,.13),inset 0 0 25px rgba(0,0,0,.9);isolation:isolate}
+    .cyber-player:before{content:"";position:absolute;inset:5px;pointer-events:none;border:1px solid rgba(255,255,255,.055);background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(255,255,255,.018) 14px,transparent 15px 29px);z-index:-1}
+    .cyber-player-head,.cyber-player-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font:10px/1.4 monospace;letter-spacing:.16em}
+    .cyber-player-head{padding:1px 5px 12px;color:#a49a92;border-bottom:1px solid rgba(181,9,8,.42)}
+    .cyber-brand{font-weight:bold;color:#d0c7bf}.cyber-brand b{color:#b50908}
+    .cyber-live{color:#c6a9a2;font-size:9px}.cyber-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c20e0b;margin-right:7px;box-shadow:0 0 9px #f21b16}
+    .cyber-screen-row{display:grid;grid-template-columns:58px minmax(0,1fr) 58px;align-items:center;gap:12px;padding:20px 2px 17px}
+    .cyber-screen{position:relative;aspect-ratio:16/9;min-width:0;overflow:hidden;background:#030303;border:1px solid #8a2520;box-shadow:0 0 0 4px #17100f,0 0 0 5px #4c2926,0 0 25px rgba(181,9,8,.2),inset 0 0 25px #000}
+    .cyber-screen:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(0deg,rgba(0,0,0,.17) 0px,rgba(0,0,0,.17) 1px,transparent 2px,transparent 4px),linear-gradient(90deg,rgba(181,9,8,.09),transparent 16%,transparent 84%,rgba(181,9,8,.08));mix-blend-mode:screen}
+    .cyber-screen iframe{display:block;width:100%;height:100%;border:0;position:relative;z-index:1}
+    .screen-noise{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.7'/%3E%3C/svg%3E");mix-blend-mode:screen}
+    .screen-overlay{position:absolute;z-index:4;top:10px;left:12px;right:12px;display:flex;align-items:center;gap:7px;pointer-events:none;font:9px monospace;letter-spacing:.12em;color:rgba(255,220,210,.62);text-shadow:0 0 5px #b50908}
+    .screen-overlay span{color:#e14a42}.screen-overlay i{width:5px;height:5px;border-radius:50%;background:#d21b16;box-shadow:0 0 7px #f22}.screen-overlay small{margin-left:auto;font-size:8px;opacity:.7}
+    .screen-corner{position:absolute;z-index:5;width:13px;height:13px;pointer-events:none;border-color:#d23a31}
+    .corner-tl{top:5px;left:5px;border-top:1px solid;border-left:1px solid}.corner-tr{top:5px;right:5px;border-top:1px solid;border-right:1px solid}.corner-bl{bottom:5px;left:5px;border-bottom:1px solid;border-left:1px solid}.corner-br{bottom:5px;right:5px;border-bottom:1px solid;border-right:1px solid}
+    .channel-switch{height:74px;width:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#c7b9b1;background:linear-gradient(145deg,#302725,#100d0d 55%,#241817);border:1px solid #70403b;box-shadow:inset 0 0 9px #000,0 3px 0 #050404;cursor:pointer;transition:color .18s,border-color .18s,transform .18s,box-shadow .18s}
+    .channel-switch:hover{color:#fff;border-color:#d13b32;box-shadow:0 0 14px rgba(181,9,8,.3),inset 0 0 9px #000;transform:translateY(-2px)}
+    .channel-switch:active{transform:translateY(1px)}
+    .switch-arrow{font-size:21px;color:#c52a24;text-shadow:0 0 8px rgba(220,30,20,.55)}
+    .channel-switch small{font:8px/1.2 monospace;letter-spacing:.14em;text-align:center}
+    .cyber-player-foot{padding:12px 5px 10px;border-top:1px solid rgba(181,9,8,.36);color:#aaa09a}
+    .channel-readout{display:flex;align-items:baseline;gap:7px;font-family:monospace}
+    .readout-label{font-size:8px;letter-spacing:.16em;color:#82766e}.channel-readout strong{font-size:19px;color:#e5d8d0}.readout-separator,.readout-total{color:#756b64}
+    .channel-name{flex:1;text-align:center;color:#c7b9b1;font-size:9px}
+    .cyber-youtube{color:#c94a42;text-decoration:none;font-size:9px;white-space:nowrap}.cyber-youtube:hover{color:#fff;text-shadow:0 0 8px #b50908}
+    .cyber-tuning{display:flex;align-items:center;gap:12px;padding:9px 5px 0;border-top:1px solid rgba(255,255,255,.07);font:8px monospace;letter-spacing:.14em;color:#716861}
+    .tuning-bars{display:flex;align-items:center;gap:3px;flex:1;height:12px}.tuning-bars i{display:block;width:100%;height:3px;background:#57201d;box-shadow:0 0 3px rgba(181,9,8,.35)}.tuning-bars i:nth-child(3n){height:8px;background:#8b211d}.tuning-bars i:nth-child(4n){height:5px}
+    #clipFrequency{color:#b7a59a;white-space:nowrap}
+    @media(max-width:600px){.cyber-player{padding:11px 9px}.cyber-screen-row{grid-template-columns:38px minmax(0,1fr) 38px;gap:7px;padding:15px 0}.channel-switch{width:38px;height:58px}.switch-arrow{font-size:17px}.channel-switch small{font-size:7px}.cyber-player-head,.cyber-player-foot{font-size:8px}.channel-name{font-size:8px}.cyber-youtube{font-size:8px}.cyber-tuning{gap:7px;font-size:7px}.screen-overlay small{display:none}}
+
+  
+    /* Archive of destruction — sealed steel hatch and CRT reveal */
+    .ruin-archive{padding-top:76px}
+    .ruin-title{font-size:clamp(38px,7vw,76px);line-height:.92;letter-spacing:-.055em;text-transform:uppercase;margin:20px 0 34px}
+    .vault-console{max-width:900px;margin:0 auto;padding:15px;background:linear-gradient(145deg,#272321,#090808 48%,#1b1514);border:1px solid #55413d;box-shadow:0 0 0 4px rgba(0,0,0,.7),0 0 30px rgba(181,9,8,.12),inset 0 0 30px #000;position:relative}
+    .vault-header,.ruin-screen-head,.ruin-screen-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font:9px/1.5 monospace;letter-spacing:.16em;color:#92867e}
+    .vault-header{padding:0 4px 12px;border-bottom:1px solid rgba(181,9,8,.35)}
+    .vault-warning{color:#bd4a40}.vault-warning i,.screen-state i{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#c31b15;box-shadow:0 0 8px #f21b16}
+    .vault-door{width:100%;min-height:290px;margin-top:14px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;overflow:hidden;color:#c5b9b0;border:1px solid #75645d;cursor:pointer;background:radial-gradient(ellipse at 50% 45%,rgba(100,83,75,.35),transparent 40%),repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),linear-gradient(145deg,#44403d 0%,#1c1a19 24%,#33302d 48%,#111 76%,#292321 100%);box-shadow:inset 0 0 0 6px #171413,inset 0 0 0 8px #62534c,inset 0 0 35px #000,0 6px 12px #000;transition:filter .25s,transform .25s}
+    .vault-door:before{content:"";position:absolute;inset:15px;border:1px solid rgba(194,174,160,.25);background:repeating-linear-gradient(0deg,transparent 0 32px,rgba(0,0,0,.2) 33px,transparent 35px),linear-gradient(110deg,transparent 20%,rgba(255,255,255,.06) 21%,transparent 22% 78%,rgba(0,0,0,.28) 79%,transparent 80%);pointer-events:none}
+    .vault-door:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;background:linear-gradient(17deg,transparent 0 43%,rgba(0,0,0,.8) 43.2% 43.8%,transparent 44.2%),linear-gradient(168deg,transparent 0 68%,rgba(0,0,0,.65) 68.2% 68.8%,transparent 69%)}
+    .vault-door:hover{filter:brightness(1.18);transform:translateY(-2px)}
+    .vault-rivets{position:absolute;inset:26px;pointer-events:none;background:radial-gradient(circle at 0 0,#b2a49a 0 3px,#292321 4px,transparent 6px),radial-gradient(circle at 100% 0,#b2a49a 0 3px,#292321 4px,transparent 6px),radial-gradient(circle at 0 100%,#b2a49a 0 3px,#292321 4px,transparent 6px),radial-gradient(circle at 100% 100%,#b2a49a 0 3px,#292321 4px,transparent 6px)}
+    .vault-wheel{position:relative;z-index:1;width:112px;height:112px;border-radius:50%;border:8px ridge #786b63;background:radial-gradient(circle,#171413 0 28%,#4a403a 29% 33%,#171413 34% 50%,#62564d 51% 58%,#171413 59%);box-shadow:0 0 0 5px #171413,0 0 0 7px #88786d,0 8px 18px #000,inset 0 0 12px #000;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+    .vault-wheel:before,.vault-wheel:after,.vault-wheel i,.vault-wheel b{content:"";position:absolute;left:50%;top:50%;width:7px;height:92px;margin:-46px 0 0 -3.5px;border-radius:3px;background:linear-gradient(90deg,#51463f,#c2b3a5 45%,#51463f);box-shadow:0 0 4px #000}
+    .vault-wheel:after{transform:rotate(90deg)}.vault-wheel i{transform:rotate(45deg)}.vault-wheel b{transform:rotate(-45deg)}
+    .vault-label,.vault-action,.vault-hint{position:relative;z-index:1;font-family:monospace;letter-spacing:.2em}
+    .vault-label{font-size:10px;color:#b50908}.vault-action{font-size:12px;font-weight:bold;color:#eee0d5;text-shadow:0 0 8px rgba(181,9,8,.5)}
+    .vault-hint{font-size:8px;color:#8f8279;text-align:center;padding:0 12px}
+    .vault-door[aria-expanded="true"] .vault-wheel{transform:rotate(540deg)}
+    .vault-door[aria-expanded="true"]{filter:brightness(.7);border-color:#a22d27}
+    .ruin-screen-wrap{margin-top:16px;padding:12px;background:linear-gradient(145deg,#171312,#050505);border:1px solid #5b2925;box-shadow:inset 0 0 20px #000;animation:archiveReveal .65s ease both}
+    @keyframes archiveReveal{from{opacity:0;transform:translateY(16px);filter:brightness(2)}to{opacity:1;transform:translateY(0);filter:brightness(1)}}
+    .ruin-screen-head{padding:0 2px 10px}.screen-state{color:#c15a4f}
+    .ruin-crt{padding:12px;border-radius:12px;background:linear-gradient(145deg,#34302d,#090909 35%,#211b19);border:2px solid #62524a;box-shadow:inset 0 0 20px #000,0 4px 8px #000}
+    .crt-glass{position:relative;overflow:hidden;aspect-ratio:16/9;border:7px solid #080707;border-radius:7px;background:#000;box-shadow:inset 0 0 25px #000,0 0 12px rgba(181,9,8,.18)}
+    .crt-glass iframe{position:relative;z-index:1;width:100%;height:100%;display:block;border:0}
+    .crt-scanlines{position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 2px 4px),linear-gradient(90deg,rgba(181,9,8,.08),transparent 18%,transparent 82%,rgba(181,9,8,.07));mix-blend-mode:screen}
+    .crt-osd{position:absolute;top:10px;left:12px;z-index:3;pointer-events:none;font:8px monospace;letter-spacing:.12em;color:rgba(255,220,210,.62);text-shadow:0 0 5px #b50908}
+    .ruin-screen-foot{padding:11px 2px 0}.ruin-screen-foot a{color:#cb5148;text-decoration:none}.ruin-screen-foot a:hover{color:#fff}
+    @media(max-width:600px){.ruin-archive{padding-top:52px}.vault-door{min-height:245px}.vault-wheel{width:92px;height:92px}.vault-wheel:before,.vault-wheel:after,.vault-wheel i,.vault-wheel b{height:74px;margin-top:-37px}.ruin-screen-wrap{padding:8px}.ruin-crt{padding:7px}.ruin-screen-head,.ruin-screen-foot,.vault-header{font-size:8px}}
+
+  
+    /* Beast-code access panel */
+    .vault-access-panel{margin:14px 0 0;padding:18px 20px;background:linear-gradient(145deg,#211918,#080707);border:1px solid #8b2924;box-shadow:inset 0 0 24px #000,0 0 14px rgba(181,9,8,.12);animation:archiveReveal .35s ease both}
+    .vault-access-panel[hidden]{display:none}
+    .vault-access-panel label{display:block;margin-bottom:12px;color:#d34a40;font:11px monospace;letter-spacing:.2em;text-align:center;text-shadow:0 0 8px rgba(181,9,8,.45)}
+    .vault-code-row{display:flex;justify-content:center;gap:9px}
+    #beastCode{width:140px;padding:12px 14px;background:#050505;border:1px solid #6d302c;color:#f1dfd5;text-align:center;font:20px monospace;letter-spacing:.4em;outline:none;box-shadow:inset 0 0 12px #000}
+    #beastCode:focus{border-color:#d23a31;box-shadow:0 0 10px rgba(181,9,8,.25),inset 0 0 12px #000}
+    .vault-confirm{padding:0 17px;border:1px solid #8d3932;background:linear-gradient(#42201d,#170c0b);color:#e8d8ce;font:10px monospace;letter-spacing:.13em;cursor:pointer}
+    .vault-confirm:hover{background:linear-gradient(#682521,#240e0d);border-color:#e04a40}
+    .vault-code-message{margin:12px 0 0;text-align:center;color:#8e8179;font:9px monospace;letter-spacing:.12em}
+    .vault-code-message.success{color:#d94a40;text-shadow:0 0 8px rgba(181,9,8,.5)}
+    .vault-door:not(.unlocked){cursor:pointer;filter:grayscale(.4) brightness(.75)}
+    .vault-door.unlocked{border-color:#bd332c;box-shadow:inset 0 0 0 6px #171413,inset 0 0 0 8px #8e2822,inset 0 0 35px #000,0 0 18px rgba(181,9,8,.28)}
+    .vault-door.unlocked .vault-action{color:#ff6257}
+    @media(max-width:600px){.vault-access-panel{padding:15px 10px}.vault-code-row{gap:6px}#beastCode{width:112px;padding:10px 8px}.vault-confirm{padding:0 11px;font-size:9px}}
+
+  
+    @keyframes globalGrainDrift{
+      0%{background-position:0 0;opacity:.105}
+      25%{background-position:8px -5px;opacity:.115}
+      50%{background-position:-6px 7px;opacity:.10}
+      75%{background-position:5px 9px;opacity:.12}
+      100%{background-position:-8px -6px;opacity:.105}
+    }
+    @media(prefers-reduced-motion:reduce){body:before{animation:none}}
+
+  </style>
 </head>
 <body>\n  <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language to English" title="Switch language">EN</button>
 
@@ -297,7 +388,7 @@
   <div class="topline"></div>
   <header>
     <a class="logo-link" href="https://youtube.com/@wyrok7217?si=9uOUzKmJCAggjQW-" target="_blank" rel="noopener noreferrer" aria-label="Otwórz kanał WYROK na YouTube"><img class="mark" src="assets/logo-transparent.png" alt="Band logo"></a>
-    <p class="eyebrow" data-pl="Oficjalna strona · Nowy teledysk już dostępny" data-en="Official website · New video out now">Oficjalna strona · Nowy teledysk już dostępny</p>
+    <p class="eyebrow" data-pl="Oficjalna strona · Nowy materiał wkrótce" data-en="Official website · New material coming soon">Oficjalna strona · Nowy materiał wkrótce</p>
     <div class="scroll" data-pl="Przewiń w dół" data-en="Scroll to descend">Przewiń w dół</div>
   </header>
   <nav class="site-nav" aria-label="Nawigacja główna">
@@ -325,14 +416,72 @@
         aria-controls="bioArchive">ODCZYTAJ NASTĘPNY ROZDZIAŁ <span aria-hidden="true">▸</span></button>
 </div>
     </section>
-    <section class="video-section" id="latest-video" aria-label="Latest music video">
+    <section class="video-section" id="latest-video" aria-label="Latest music videos">
       <p class="section-label" data-pl="03 / Ostatnia transmisja" data-en="03 / Latest transmission">03 / Ostatnia transmisja</p>
-      <h1 data-pl="Obejrzyj<br>najnowszy teledysk." data-en="Watch<br>the latest video.">Obejrzyj<br>najnowszy teledysk.</h1>
-      <div class="video-frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/isnVclvGNLA?rel=0&amp;playsinline=1" title="Latest music video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen></iframe>
+      <h1 data-pl="Obejrzyj<br>ostatnie klipy." data-en="Watch<br>the latest clips.">Obejrzyj<br>ostatnie klipy.</h1>
+      <div class="cyber-player" id="wyrokPlayer">
+        <div class="cyber-player-head">
+          <span class="cyber-brand">WYROK <b>//</b> SIGNAL TERMINAL</span>
+          <span class="cyber-live"><i></i> LIVE SIGNAL</span>
+        </div>
+        <div class="cyber-screen-row">
+          <button class="channel-switch channel-prev" id="clipPrev" type="button" aria-label="Poprzedni klip">
+            <span class="switch-arrow">◀</span><small>PREV<br>CH</small>
+          </button>
+          <div class="cyber-screen">
+            <div class="screen-corner corner-tl"></div><div class="screen-corner corner-tr"></div>
+            <div class="screen-corner corner-bl"></div><div class="screen-corner corner-br"></div>
+            <div class="screen-noise" aria-hidden="true"></div>
+            <iframe id="wyrokClipFrame" src="https://www.youtube-nocookie.com/embed/m0jUOsBFTIs?rel=0&amp;playsinline=1" title="WYROK — PANDEMIA" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen></iframe>
+            <div class="screen-overlay" aria-hidden="true"><span>REC</span><i></i><small>NO SIGNAL IS SAFE</small></div>
+          </div>
+          <button class="channel-switch channel-next" id="clipNext" type="button" aria-label="Następny klip">
+            <span class="switch-arrow">▶</span><small>NEXT<br>CH</small>
+          </button>
+        </div>
+        <div class="cyber-player-foot">
+          <div class="channel-readout"><span class="readout-label">CHANNEL</span><strong id="clipChannel">01</strong><span class="readout-separator">/</span><span class="readout-total">04</span></div>
+          <div class="channel-name" id="clipName">WYROK // TRANSMISSION 01</div>
+          <a class="cyber-youtube" id="clipExternal" href="https://www.youtube.com/watch?v=m0jUOsBFTIs" target="_blank" rel="noopener noreferrer">OPEN SIGNAL ↗</a>
+        </div>
+        <div class="cyber-tuning"><span>FREQUENCY</span><div class="tuning-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="clipFrequency">87.5 MHz</span></div>
       </div>
-      <a class="watch" href="https://www.youtube.com/watch?v=isnVclvGNLA" target="_blank" rel="noopener"><span class="play"></span> Open on YouTube</a>
     </section>
+
+    <section class="ruin-archive" id="ruin-archive" aria-label="Archiwum zniszczenia">
+      <p class="section-label" data-pl="04 / Strefa zamknięta" data-en="04 / Restricted zone">04 / Strefa zamknięta</p>
+      <h1 class="ruin-title" data-pl="Archiwum<br>zniszczenia." data-en="Archive of<br>destruction.">Archiwum<br>zniszczenia.</h1>
+      <div class="vault-console">
+        <div class="vault-header"><span>SECTOR 04 // SEALED DATA</span><span class="vault-warning"><i></i> CLASSIFIED</span></div>
+        <div class="vault-access-panel" id="vaultAccessPanel" hidden>
+          <label for="beastCode" data-pl="WPISZ NUMER BESTII" data-en="ENTER THE NUMBER OF THE BEAST">WPISZ NUMER BESTII</label>
+          <div class="vault-code-row">
+            <input id="beastCode" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="•••" aria-label="Numer bestii">
+            <button type="button" id="beastConfirm" class="vault-confirm" data-pl="POTWIERDŹ" data-en="CONFIRM">POTWIERDŹ</button>
+          </div>
+          <p class="vault-code-message" id="vaultCodeMessage" aria-live="polite">ACCESS DENIED // AWAITING CODE</p>
+        </div>
+        <button class="vault-door" id="vaultDoor" type="button" aria-expanded="false" aria-controls="ruinScreen">
+          <span class="vault-rivets" aria-hidden="true"></span>
+          <span class="vault-wheel" aria-hidden="true"><i></i><b></b></span>
+          <span class="vault-label">WYROK // ARCHIVE</span>
+          <span class="vault-action" data-pl="ZABLOKOWANY WŁAZ" data-en="SEALED HATCH">ZABLOKOWANY WŁAZ</span>
+          <span class="vault-hint" data-pl="WPROWADŹ KOD, ABY ODBLOKOWAĆ MECHANIZM" data-en="ENTER THE CODE TO UNLOCK THE MECHANISM">WPROWADŹ KOD, ABY ODBLOKOWAĆ MECHANIZM</span>
+        </button>
+        <div class="ruin-screen-wrap" id="ruinScreen" hidden>
+          <div class="ruin-screen-head"><span>ARCHIVE FEED // HS18DP</span><span class="screen-state"><i></i> PLAYBACK ENABLED</span></div>
+          <div class="ruin-crt">
+            <div class="crt-glass">
+              <iframe src="https://www.youtube-nocookie.com/embed/HS18dpCW19g?rel=0&amp;playsinline=1" title="WYROK — Archiwum zniszczenia" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen></iframe>
+              <span class="crt-scanlines" aria-hidden="true"></span>
+              <span class="crt-osd" aria-hidden="true">PLAY ▶ // SOURCE: UNKNOWN</span>
+            </div>
+          </div>
+          <div class="ruin-screen-foot"><span>RECOVERED FOOTAGE</span><a href="https://www.youtube.com/watch?v=HS18dpCW19g" target="_blank" rel="noopener noreferrer">OPEN ORIGINAL ↗</a></div>
+        </div>
+      </div>
+    </section>
+
   </main>
   <nav class="socials" aria-label="Social media">
     <a class="social-link" href="https://www.facebook.com/search/top?q=wyrok&amp;locale=pl_PL" target="_blank" rel="noopener noreferrer" aria-label="Wyrok on Facebook" title="Facebook">
@@ -667,5 +816,94 @@
   });
 })();
 </script>
-\n</body>
+\n
+  <script>
+  (() => {
+    const frame = document.getElementById('wyrokClipFrame');
+    const prev = document.getElementById('clipPrev');
+    const next = document.getElementById('clipNext');
+    const channel = document.getElementById('clipChannel');
+    const name = document.getElementById('clipName');
+    const external = document.getElementById('clipExternal');
+    const frequency = document.getElementById('clipFrequency');
+    if (!frame || !prev || !next || !channel || !name || !external) return;
+    const clips = [
+      { id: 'm0jUOsBFTIs', title: 'PANDEMIA', frequency: '87.5 MHz' },
+      { id: 'T1wKY-neSaA', title: 'WYROK // TRANSMISSION 02', frequency: '91.7 MHz' },
+      { id: 'Aizk-e7P6XE', title: 'WYROK // TRANSMISSION 03', frequency: '94.3 MHz' },
+      { id: 'isnVclvGNLA', title: 'WYROK // TRANSMISSION 04', frequency: '98.1 MHz' }
+    ];
+    let current = 0;
+    const tune = (index) => {
+      current = (index + clips.length) % clips.length;
+      const clip = clips[current];
+      frame.src = `https://www.youtube-nocookie.com/embed/${clip.id}?rel=0&playsinline=1`;
+      frame.title = `WYROK — klip ${current + 1}`;
+      channel.textContent = String(current + 1).padStart(2, '0');
+      name.textContent = clip.title;
+      external.href = `https://www.youtube.com/watch?v=${clip.id}`;
+      frequency.textContent = clip.frequency;
+    };
+    prev.addEventListener('click', () => tune(current - 1));
+    next.addEventListener('click', () => tune(current + 1));
+    tune(0);
+  })();
+  </script>
+
+
+  <script>
+  (() => {
+    const door = document.getElementById('vaultDoor');
+    const screen = document.getElementById('ruinScreen');
+    const panel = document.getElementById('vaultAccessPanel');
+    const code = document.getElementById('beastCode');
+    const confirm = document.getElementById('beastConfirm');
+    const message = document.getElementById('vaultCodeMessage');
+    if (!door || !screen || !panel || !code || !confirm || !message) return;
+
+    let unlocked = false;
+    door.addEventListener('click', () => {
+      if (!unlocked) {
+        panel.hidden = false;
+        window.setTimeout(() => {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          code.focus();
+        }, 80);
+        return;
+      }
+      const open = door.getAttribute('aria-expanded') === 'true';
+      door.setAttribute('aria-expanded', String(!open));
+      screen.hidden = open;
+      if (!open) {
+        window.setTimeout(() => screen.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 120);
+      }
+    });
+
+    confirm.addEventListener('click', () => {
+      if (code.value.trim() === '666') {
+        unlocked = true;
+        door.classList.add('unlocked');
+        message.textContent = 'ACCESS GRANTED // HATCH UNLOCKED';
+        message.classList.add('success');
+        door.querySelector('.vault-action').textContent = 'OTWÓRZ WŁAZ';
+        door.querySelector('.vault-hint').textContent = 'KOD PRZYJĘTY — KLIKNIJ WŁAZ, ABY OTWORZYĆ';
+        door.setAttribute('aria-disabled', 'false');
+      } else {
+        message.textContent = 'ACCESS DENIED // INVALID CODE';
+        message.classList.remove('success');
+        code.value = '';
+        code.focus();
+      }
+    });
+
+    code.addEventListener('keydown', event => {
+      if (event.key === 'Enter') confirm.click();
+    });
+    door.addEventListener('pointerenter', () => {
+      if (unlocked) door.querySelector('.vault-action').textContent = 'OTWÓRZ WŁAZ';
+    });
+  })();
+  </script>
+
+</body>
 </html>
