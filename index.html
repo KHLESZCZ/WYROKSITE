@@ -12,7 +12,7 @@
     :root{--red:#b50908;--ink:#080707;--paper:#e9e4dc;--muted:#aaa39b}
     *{box-sizing:border-box} html{scroll-behavior:smooth}
     body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");mix-blend-mode:soft-light;animation:globalGrainDrift 2.8s ease-in-out infinite}
+    body:before{content:"";position:fixed;inset:-2%;pointer-events:none;z-index:5;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.62'/%3E%3C/svg%3E");mix-blend-mode:screen;animation:crtStatic 0.19s steps(2,end) infinite}
     body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.58;background:radial-gradient(ellipse at 18% 22%,rgba(83,83,83,.13),transparent 28%),radial-gradient(ellipse at 82% 68%,rgba(96,18,14,.12),transparent 32%),repeating-linear-gradient(178deg,transparent 0 31px,rgba(170,170,170,.025) 32px,transparent 33px 67px),repeating-linear-gradient(90deg,transparent 0 119px,rgba(190,190,190,.018) 120px,transparent 121px 241px),linear-gradient(135deg,#0b0a0a 0%,#080707 45%,#100b0b 100%);animation:industrialBreath 16s ease-in-out infinite alternate}
 
     .logo-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
@@ -39,6 +39,22 @@
       linear-gradient(135deg,#090808 0%,#111010 47%,#080707 100%);
       animation:industrialBreath 12s ease-in-out infinite alternate,industrialFlicker 17s steps(1,end) infinite}
     body:before{opacity:.22;mix-blend-mode:screen}
+
+    /* Global CRT glass: restrained curvature illusion, phosphor scanlines and edge colour fringing. */
+    .crt-screen-effect{position:fixed;inset:0;z-index:9996;pointer-events:none;overflow:hidden;border-radius:2.1% / 1.8%;
+      box-shadow:inset 0 0 8vw 1.2vw rgba(0,0,0,.62),inset 0 0 2.2vw rgba(0,0,0,.48);
+      background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.12) 78%,rgba(0,0,0,.42) 100%);}
+    .crt-screen-effect:before{content:"";position:absolute;inset:-1px;opacity:.24;
+      background:repeating-linear-gradient(to bottom,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),
+      linear-gradient(90deg,rgba(255,0,36,.055),transparent 7%,transparent 93%,rgba(0,190,255,.045));
+      mix-blend-mode:screen;transform:scale(1.002);}
+    .crt-screen-effect:after{content:"";position:absolute;inset:0;opacity:.38;
+      background:linear-gradient(90deg,rgba(255,0,32,.075),transparent 2.5%,transparent 97.5%,rgba(0,170,255,.065)),
+      radial-gradient(ellipse at 50% 48%,transparent 66%,rgba(0,0,0,.20) 100%);
+      filter:blur(1.2px);}
+    @keyframes crtStatic{0%{background-position:0 0;opacity:.18}25%{background-position:-11px 7px;opacity:.22}50%{background-position:8px -9px;opacity:.16}75%{background-position:4px 11px;opacity:.21}100%{background-position:-7px -4px;opacity:.18}}
+    @media(max-width:700px){.crt-screen-effect{border-radius:1.2% / .8%;box-shadow:inset 0 0 12vw 2vw rgba(0,0,0,.42)}.crt-screen-effect:before{opacity:.16;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.16) 0 1px,transparent 1px 4px),linear-gradient(90deg,rgba(255,0,36,.035),transparent 8%,transparent 92%,rgba(0,190,255,.03))}.crt-screen-effect:after{opacity:.22}}
+    @media(prefers-reduced-motion:reduce){body:before{animation:none!important}.crt-screen-effect:before{opacity:.12}}
     .topline{height:3px;box-shadow:0 0 14px rgba(181,9,8,.65)}
     header:before{content:"";position:absolute;inset:8% 4%;pointer-events:none;border:1px solid rgba(150,30,24,.12);background:repeating-linear-gradient(135deg,transparent 0 17px,rgba(255,255,255,.012) 18px,transparent 19px 36px);mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent)}
     .logo-link{filter:drop-shadow(0 0 0 transparent);transition:filter .35s,transform .35s}
@@ -398,17 +414,76 @@
     @media(max-width:600px){.entry-actions{gap:9px}.skip-intro-button{padding:12px 13px;font-size:8px;letter-spacing:.14em}.sound-dock.intro-complete .sound-state{display:block;min-width:0;font-size:7px}.sound-dock.intro-complete .sound-mark{font-size:7px;letter-spacing:.12em}.sound-dock.intro-complete #soundViz{height:34px}}
     @media(max-width:600px){.spotify-heading-row{align-items:flex-start;flex-direction:column;gap:14px}.spotify-section{margin-bottom:58px}.spotify-inner{padding:18px 14px}.spotify-kicker{font-size:8px;letter-spacing:.18em}.spotify-frame-wrap iframe{min-height:352px}}
     @media(prefers-reduced-motion:reduce){.spotify-section.is-visible{animation:none;opacity:1;transform:none}}
-\n  </style>
+\n  
+    /* SIGNAL BREACH — playable opening sequence */
+    .breach-shell{width:min(94vw,850px);gap:clamp(10px,2vh,18px)!important}
+    .breach-shell .entry-logo{width:min(48vw,420px);max-height:17vh}
+    .breach-intro-copy,.breach-controls-hint,.breach-footnote{font-size:8px;letter-spacing:.28em;color:#887d77;text-align:center}
+    .breach-hud{display:flex;justify-content:space-between;width:min(100%,640px);font-size:9px;letter-spacing:.2em;color:#8f8580}
+    .breach-hud b{color:#e8ddd3;font-weight:600;margin-left:8px}
+    .breach-game-frame{position:relative;width:min(100%,640px);aspect-ratio:16/9;border:1px solid rgba(181,9,8,.55);background:#050505;box-shadow:0 0 34px rgba(181,9,8,.14),inset 0 0 24px #000;overflow:hidden}
+    #signalCanvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+    .breach-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(4,4,4,.72);padding:20px;pointer-events:none;transition:opacity .25s}
+    .breach-overlay.is-hidden{opacity:0}
+    .breach-overlay-title{font-size:clamp(20px,4vw,36px);letter-spacing:.28em;color:#e8ddd3;text-shadow:0 0 18px rgba(181,9,8,.8)}
+    .breach-overlay p{font-size:8px;letter-spacing:.18em;color:#a49a91;line-height:1.8}
+    .breach-controls-hint span{color:#b50908;padding:0 8px}
+    .breach-actions{gap:9px}
+    .breach-actions .enter-button,.breach-actions .skip-intro-button{font-size:8px;letter-spacing:.2em;padding:12px 16px}
+    .breach-continue[hidden]{display:none!important}
+    .breach-footnote{font-size:7px;opacity:.65}
+    @media(max-width:600px){.breach-shell{gap:10px!important}.breach-shell .entry-logo{width:60vw;max-height:13vh}.breach-intro-copy{font-size:7px;letter-spacing:.14em}.breach-hud{font-size:8px}.breach-actions .enter-button,.breach-actions .skip-intro-button{padding:11px 12px}.breach-controls-hint{font-size:7px;letter-spacing:.12em}}
+    /* THE ROOM — optional CSS 3D discovery space */
+    .room-section.is-immersive .room-stage{height:min(62vh,520px)}
+    .room-section.is-immersive .room-box{transform:rotateX(10deg) rotateY(-6deg) scale(1.07);transition:transform .45s,height .45s}
+    .room-section.is-immersive .room-box:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(0,0,0,.62) 100%);box-shadow:inset 0 0 65px #000}
+    .room-section{position:relative;margin:100px auto 80px;padding:70px 5vw 76px;max-width:1180px;border-top:1px solid rgba(181,9,8,.28);border-bottom:1px solid rgba(181,9,8,.18);overflow:hidden;background:radial-gradient(ellipse at 50% 70%,rgba(90,8,7,.16),transparent 58%),linear-gradient(180deg,rgba(8,7,7,.3),rgba(12,9,9,.78))}
+    .room-kicker{font-size:9px;letter-spacing:.35em;color:#a39a92;text-align:center}
+    .room-title{font-size:clamp(28px,5vw,54px);letter-spacing:.18em;text-align:center;margin:14px 0;color:#e5ddd4}
+    .room-desc{max-width:620px;margin:0 auto 34px;text-align:center;color:#8d8580;font-size:12px;line-height:1.8}
+    .room-stage{height:340px;max-width:850px;margin:0 auto;position:relative;perspective:900px;display:grid;place-items:center;isolation:isolate}
+    .room-box{position:relative;width:min(90%,660px);height:270px;transform-style:preserve-3d;transform:rotateX(4deg);background:linear-gradient(180deg,#141111 0%,#080707 100%);border:1px solid rgba(181,9,8,.4);box-shadow:0 24px 70px #000,0 0 30px rgba(181,9,8,.12);overflow:hidden}
+    .room-box:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,rgba(181,9,8,.14) 50%,transparent 50.2%),linear-gradient(180deg,transparent 49.8%,rgba(181,9,8,.12) 50%,transparent 50.2%),repeating-linear-gradient(0deg,transparent 0 38px,rgba(255,255,255,.025) 39px,transparent 40px);pointer-events:none}
+    .room-ceiling{position:absolute;left:8%;right:8%;top:0;height:22%;background:linear-gradient(180deg,#272020,#100d0d);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-bottom:1px solid rgba(181,9,8,.3)}
+    .room-console{position:absolute;left:50%;bottom:18px;transform:translateX(-50%) rotateX(10deg);width:48%;height:90px;background:linear-gradient(180deg,#302827,#100d0d);border:1px solid #5b2925;box-shadow:0 15px 20px #000;display:flex;align-items:center;justify-content:center;gap:12px}
+    .room-console-screen{width:56%;height:55px;background:radial-gradient(ellipse,#4b0d0b,#080505 72%);border:1px solid #7d2420;box-shadow:0 0 18px rgba(181,9,8,.32);display:grid;place-items:center;color:#e6a39a;font-size:8px;letter-spacing:.2em;text-align:center}
+    .room-light{width:7px;height:7px;border-radius:50%;background:#c21b16;box-shadow:0 0 12px #b50908;animation:roomPulse 1.8s infinite alternate}
+    @keyframes roomPulse{to{opacity:.35;box-shadow:0 0 3px #b50908}}
+    .room-object{position:absolute;z-index:2;border:1px solid rgba(181,9,8,.58);background:rgba(8,6,6,.86);color:#e8ddd3;padding:10px 12px;font:inherit;font-size:8px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 14px rgba(181,9,8,.13);transition:transform .2s,background .2s,border-color .2s}
+    .room-object:hover,.room-object:focus-visible{transform:translateY(-4px);background:#300d0b;border-color:#e34b40;outline:none}
+    .room-object[data-object="guitar"]{left:10%;top:34%}.room-object[data-object="bass"]{right:10%;top:34%}.room-object[data-object="drums"]{left:22%;bottom:24%}.room-object[data-object="mic"]{right:22%;bottom:24%}
+    .room-console-label{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:.25em;color:#8d7772}
+    .room-readout{min-height:54px;max-width:660px;margin:8px auto 0;padding:14px 18px;border-left:2px solid #b50908;background:rgba(0,0,0,.35);color:#a49a91;font-size:10px;line-height:1.7;letter-spacing:.08em}
+    .room-readout strong{color:#e8ddd3;letter-spacing:.18em}
+    .room-enter{display:block;margin:26px auto 0;padding:13px 22px;background:transparent;border:1px solid rgba(181,9,8,.65);color:#e8ddd3;font:inherit;font-size:9px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+    .room-enter:hover{background:#300d0b}
+    @media(max-width:600px){.room-section{margin:60px 12px;padding:48px 12px}.room-stage{height:300px}.room-box{width:100%;height:245px}.room-object{font-size:7px;padding:8px 7px}.room-object[data-object="guitar"]{left:3%;top:30%}.room-object[data-object="bass"]{right:3%;top:30%}.room-object[data-object="drums"]{left:7%;bottom:18%}.room-object[data-object="mic"]{right:7%;bottom:18%}.room-console{width:58%;height:75px}.room-desc{font-size:11px}}
+
+</style>
 </head>
-<body>\n  <label class="language-picker" aria-label="Taal / Język / Language"><span class="language-picker-label">LANG</span><select id="languageSelect" aria-label="Choose language"><option value="pl">PL</option><option value="en">EN</option><option value="nl">NL</option><option value="fr">FR</option><option value="uk">UK</option><option value="cs">CZ</option><option value="de">DE</option><option value="sv">SV</option></select></label>
+<body>
+  <div class="crt-screen-effect" aria-hidden="true"></div>
+  <label class="language-picker" aria-label="Taal / Język / Language"><span class="language-picker-label">LANG</span><select id="languageSelect" aria-label="Choose language"><option value="pl">PL</option><option value="en">EN</option><option value="nl">NL</option><option value="fr">FR</option><option value="uk">UK</option><option value="cs">CZ</option><option value="de">DE</option><option value="sv">SV</option></select></label>
 
   <div class="page-edge-flash" aria-hidden="true"></div>
 
-  <section class="entry-screen" id="entryScreen" aria-label="WYROK intro">
-    <div class="entry-inner">
+  <section class="entry-screen" id="entryScreen" aria-label="WYROK Signal Breach">
+    <div class="entry-inner breach-shell">
       <img class="entry-logo" src="assets/entry-logo-cutout.png" alt="WYROK">
-      <div class="entry-tag">Bydgoszcz · Thrash / Death Metal</div>
-      <div class="entry-actions"><button class="enter-button" id="enterButton" type="button">Enter</button><button class="skip-intro-button" id="skipIntroButton" type="button" data-pl="POMIŃ INTRO ↗" data-en="SKIP INTRO ↗" data-nl="INTRO OVERSLAAN ↗" data-fr="PASSER L’INTRO ↗" data-uk="ПРОПУСТИТИ ІНТРО ↗" data-cs="PŘESKOČIT INTRO ↗" data-de="INTRO ÜBERSPRINGEN ↗" data-sv="HOPPA ÖVER INTROT ↗">POMIŃ INTRO ↗</button></div>
+      <div class="entry-tag">SIGNAL BREACH // Bydgoszcz · Thrash / Death Metal</div>
+      <div class="breach-intro-copy">TRANSMISSION CORRUPTED — RESTORE THE SIGNAL</div>
+      <div class="breach-hud"><span>DATA <b id="breachScore">000</b></span><span>TIME <b id="breachTime">60</b></span><span>INTEGRITY <b id="breachLives">03</b></span></div>
+      <div class="breach-game-frame">
+        <canvas id="signalCanvas" width="640" height="360" aria-label="Signal Breach arcade game"></canvas>
+        <div class="breach-overlay" id="breachOverlay"><div class="breach-overlay-title" id="breachOverlayTitle">SIGNAL BREACH</div><p id="breachOverlayText">STERUJ SYGNAŁEM · ZBIERAJ DANE · UNIKAJ ZAKŁÓCEŃ</p></div>
+      </div>
+      <div class="breach-controls-hint">WASD / ARROWS TO MOVE <span>•</span> MOBILE: TOUCH & DRAG</div>
+      <div class="entry-actions breach-actions">
+        <button class="enter-button" id="enterButton" type="button">START SIGNAL BREACH</button>
+        <button class="skip-intro-button" id="skipIntroButton" type="button" data-pl="POMIŃ GRĘ ↗" data-en="SKIP GAME ↗" data-nl="SPEL OVERSLAAN ↗" data-fr="PASSER LE JEU ↗" data-uk="ПРОПУСТИТИ ГРУ ↗" data-cs="PŘESKOČIT HRU ↗" data-de="SPIEL ÜBERSPRINGEN ↗" data-sv="HOPPA ÖVER SPELET ↗">POMIŃ GRĘ ↗</button>
+        <button class="skip-intro-button breach-continue" id="breachContinue" type="button" hidden>ENTER THE SITE ↗</button>
+      </div>
+      <div class="breach-footnote">60 SEC // ONE TRANSMISSION // NO SECOND CHANCE</div>
     </div>
   </section>
   <div class="topline"></div>
@@ -544,6 +619,24 @@
       <a href="tel:+48503977018"><span class="contact-symbol" aria-hidden="true">✆</span>+48 503 977 018</a>
       <a href="mailto:radek_wyrock@o2.pl"><span class="contact-symbol" aria-hidden="true">✉</span>radek_wyrock@o2.pl</a>
     </div>
+  </section>
+  <section class="room-section" id="the-room" aria-labelledby="roomTitle">
+    <div class="room-kicker">OPTIONAL EXPERIENCE // CLASSIFIED AREA</div>
+    <h2 class="room-title" id="roomTitle">THE ROOM</h2>
+    <p class="room-desc">Nie każda transmisja prowadzi do wyjścia. Wejdź do pomieszczenia kontrolnego i sprawdź, co zostało po ostatniej sesji.</p>
+    <div class="room-stage" aria-label="Interaktywne pomieszczenie kontrolne">
+      <div class="room-box">
+        <div class="room-ceiling"></div>
+        <div class="room-console"><span class="room-light"></span><div class="room-console-screen" id="roomScreenText">NO SIGNAL<br>AWAITING INPUT</div><span class="room-light"></span></div>
+        <button class="room-object" data-object="guitar" type="button">GUITAR // 01</button>
+        <button class="room-object" data-object="bass" type="button">BASS // 02</button>
+        <button class="room-object" data-object="drums" type="button">DRUMS // 03</button>
+        <button class="room-object" data-object="mic" type="button">VOICE // 04</button>
+        <div class="room-console-label">WYROK CONTROL UNIT // 1983—????</div>
+      </div>
+    </div>
+    <div class="room-readout" id="roomReadout" aria-live="polite"><strong>ARCHIVE LOCKED</strong> — Wybierz jeden z obiektów w pomieszczeniu, aby odzyskać fragment transmisji.</div>
+    <button class="room-enter" id="roomEnter" type="button">INITIALIZE ROOM ↗</button>
   </section>
   <footer><span>© <span id="year">2026</span> · All noise reserved</span><span data-pl="Niezależnie / Underground" data-nl="Onafhankelijk / Underground" data-fr="Indépendant / Underground" data-uk="Незалежний / Андеграунд" data-cs="Nezávislí / Underground" data-de="Unabhängig / Underground" data-sv="Oberoende / Underground" data-en="Independent / Underground">Niezależnie / Underground</span></footer>
 
@@ -724,10 +817,14 @@
     });
     const spotifyPlayer = document.getElementById('spotifyPlayer');
     enterButton.addEventListener('click', async () => {
-      if (entered) return;
-      enterSite();
-      // Start intro directly from the user's gesture so browsers allow playback.
+      if (entered || window.wyrokBreachRunning) return;
+      window.dispatchEvent(new CustomEvent('wyrok:breach-start'));
+      // Start the intro track from this user gesture; it is stopped when the game ends.
       await startAudio();
+    });
+    window.addEventListener('wyrok:breach-complete', () => {
+      enterSite();
+      revealSpotify();
     });
 
     audio.addEventListener('ended', revealSpotify, { once: true });
@@ -998,6 +1095,73 @@
     door.addEventListener('pointerenter', () => {
       if (unlocked) door.querySelector('.vault-action').textContent = document.documentElement.lang === 'nl' ? 'OPEN HET LUIK' : document.documentElement.lang === 'fr' ? 'OUVRIR LA TRAPPE' : document.documentElement.lang === 'uk' ? 'ВІДЧИНИТИ ЛЮК' : document.documentElement.lang === 'cs' ? 'OTEVŘÍT POKLOP' : document.documentElement.lang === 'de' ? 'LUKE ÖFFNEN' : document.documentElement.lang === 'sv' ? 'ÖPPNA LUCKAN' : document.documentElement.lang === 'en' ? 'OPEN HATCH' : 'OTWÓRZ WŁAZ';
     });
+  })();
+  </script>
+
+
+  <script>
+  // SIGNAL BREACH — 60-second arcade opening. No external assets or libraries.
+  (() => {
+    const canvas = document.getElementById('signalCanvas');
+    const start = document.getElementById('enterButton');
+    const skip = document.getElementById('skipIntroButton');
+    const cont = document.getElementById('breachContinue');
+    const overlay = document.getElementById('breachOverlay');
+    const overlayTitle = document.getElementById('breachOverlayTitle');
+    const overlayText = document.getElementById('breachOverlayText');
+    if (!canvas || !start) return;
+    const ctx = canvas.getContext('2d');
+    const W=640,H=360;
+    let running=false, finished=false, last=0, elapsed=0, score=0, lives=3, raf=0;
+    let player={x:W/2,y:H*.78,r:9,speed:250};
+    let hazards=[], dataBits=[], keys={}, pointer=null, spawn=0, dataSpawn=0, invuln=0;
+    const scoreEl=document.getElementById('breachScore'), timeEl=document.getElementById('breachTime'), livesEl=document.getElementById('breachLives');
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function reset(){running=false;finished=false;elapsed=0;score=0;lives=3;spawn=0;dataSpawn=0;invuln=0;hazards=[];dataBits=[];player={x:W/2,y:H*.78,r:9,speed:250};scoreEl.textContent='000';timeEl.textContent='60';livesEl.textContent='03';overlay.classList.remove('is-hidden');overlayTitle.textContent='SIGNAL BREACH';overlayText.textContent='STERUJ SYGNAŁEM · ZBIERAJ DANE · UNIKAJ ZAKŁÓCEŃ';start.hidden=false;start.textContent='START SIGNAL BREACH';skip.hidden=false;cont.hidden=true;draw(0);}
+    function startGame(){if(running||finished)return;reset();running=true;window.wyrokBreachRunning=true;overlay.classList.add('is-hidden');start.hidden=true;last=performance.now();raf=requestAnimationFrame(loop);}
+    function endGame(won){if(!running)return;running=false;finished=true;cancelAnimationFrame(raf);window.wyrokBreachRunning=false;overlay.classList.remove('is-hidden');overlayTitle.textContent=won?'SIGNAL RESTORED':'SIGNAL LOST';overlayText.textContent=(won?'TRANSMISSION RECOVERED':'CONNECTION TERMINATED')+' // DATA '+String(score).padStart(3,'0');start.hidden=true;skip.hidden=true;cont.hidden=false;}
+    function spawnHazard(){const size=8+Math.random()*10;hazards.push({x:18+Math.random()*(W-36),y:-20,r:size,v:100+Math.random()*95,spin:Math.random()*6});}
+    function spawnData(){dataBits.push({x:22+Math.random()*(W-44),y:-12,r:5,v:90+Math.random()*50,phase:Math.random()*6});}
+    function hit(a,b,dist){return Math.hypot(a.x-b.x,a.y-b.y)<dist;}
+    function update(dt){elapsed+=dt;spawn+=dt;dataSpawn+=dt;invuln=Math.max(0,invuln-dt);if(spawn>.52){spawn=0;spawnHazard();}if(dataSpawn>1.05){dataSpawn=0;spawnData();}
+      let dx=(keys.ArrowRight||keys.d||keys.D?1:0)-(keys.ArrowLeft||keys.a||keys.A?1:0),dy=(keys.ArrowDown||keys.s||keys.S?1:0)-(keys.ArrowUp||keys.w||keys.W?1:0);
+      if(pointer){const tx=pointer.x,ty=pointer.y;dx=Math.max(-1,Math.min(1,(tx-player.x)/32));dy=Math.max(-1,Math.min(1,(ty-player.y)/32));}
+      const mag=Math.hypot(dx,dy)||1;player.x=Math.max(14,Math.min(W-14,player.x+dx/mag*player.speed*dt));player.y=Math.max(18,Math.min(H-14,player.y+dy/mag*player.speed*dt));
+      hazards.forEach(h=>{h.y+=h.v*dt;h.spin+=dt*2;if(invuln<=0&&hit(player,h,player.r+h.r)){lives--;invuln=1.15;h.y=H+30;livesEl.textContent=String(lives).padStart(2,'0');}});
+      dataBits.forEach(d=>{d.y+=d.v*dt;d.phase+=dt*4;if(hit(player,d,player.r+d.r+3)){score+=10;d.y=H+30;scoreEl.textContent=String(score).padStart(3,'0');}});
+      hazards=hazards.filter(h=>h.y<H+30);dataBits=dataBits.filter(d=>d.y<H+20);
+      timeEl.textContent=String(Math.max(0,Math.ceil(60-elapsed))).padStart(2,'0');
+      if(lives<=0){endGame(false);return;}if(elapsed>=60){endGame(true);return;}
+    }
+    function draw(t){ctx.clearRect(0,0,W,H);ctx.fillStyle='#050505';ctx.fillRect(0,0,W,H);
+      ctx.strokeStyle='rgba(170,35,28,.13)';ctx.lineWidth=1;for(let x=0;x<W;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=0;y<H;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+      ctx.fillStyle='rgba(181,9,8,.12)';for(let i=0;i<36;i++){const y=(i*47+(t*.025))%H;ctx.fillRect((i*83)%W,y,2,2);}
+      dataBits.forEach(d=>{ctx.save();ctx.translate(d.x,d.y);ctx.rotate(d.phase);ctx.strokeStyle='#e7a69c';ctx.shadowColor='#b50908';ctx.shadowBlur=12;ctx.strokeRect(-d.r,-d.r,d.r*2,d.r*2);ctx.restore();});
+      hazards.forEach(h=>{ctx.save();ctx.translate(h.x,h.y);ctx.rotate(h.spin);ctx.fillStyle='#3a0c0a';ctx.strokeStyle='#b50908';ctx.lineWidth=2;ctx.shadowColor='#b50908';ctx.shadowBlur=9;ctx.beginPath();ctx.moveTo(0,-h.r);ctx.lineTo(h.r,h.r);ctx.lineTo(-h.r,h.r);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();});
+      ctx.save();ctx.translate(player.x,player.y);ctx.fillStyle='#f0d7cf';ctx.strokeStyle='#b50908';ctx.lineWidth=2;ctx.shadowColor='#ed3026';ctx.shadowBlur=16;ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(10,10);ctx.lineTo(0,6);ctx.lineTo(-10,10);ctx.closePath();ctx.fill();ctx.stroke();if(invuln>0){ctx.strokeStyle='rgba(255,90,70,.7)';ctx.beginPath();ctx.arc(0,0,18+Math.sin(t/45)*3,0,Math.PI*2);ctx.stroke();}ctx.restore();
+      ctx.fillStyle='rgba(190,40,30,.18)';ctx.fillRect(0,H-2,W,2);
+    }
+    function loop(now){if(!running)return;const dt=Math.min(.04,(now-last)/1000);last=now;update(dt);draw(now);if(running)raf=requestAnimationFrame(loop);}
+    function canvasPoint(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
+    canvas.addEventListener('pointerdown',e=>{pointer=canvasPoint(e);canvas.setPointerCapture?.(e.pointerId);});canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')pointer=canvasPoint(e);});canvas.addEventListener('pointerup',()=>{pointer=null;});canvas.addEventListener('pointercancel',()=>{pointer=null;});
+    window.addEventListener('keydown',e=>{if(!running)return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;});window.addEventListener('keyup',e=>{keys[e.key]=false;});
+    start.addEventListener('click',startGame);cont.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('wyrok:breach-complete')));
+    window.addEventListener('wyrok:breach-start',startGame);skip.addEventListener('click',()=>{running=false;cancelAnimationFrame(raf);window.wyrokBreachRunning=false;});
+    reset();
+  })();
+  </script>
+  <script>
+  // THE ROOM — interactive object readouts; the room is rendered with lightweight CSS 3D.
+  (() => {
+    const readout=document.getElementById('roomReadout'), screen=document.getElementById('roomScreenText');
+    const entries={
+      guitar:['GUITAR // CHANNEL 01','Odzyskano ślad riffu. Taśma jest uszkodzona, ale sygnał nadal pulsuje.'],
+      bass:['BASS // CHANNEL 02','Niskie częstotliwości wskazują lokalizację starego archiwum prób.'],
+      drums:['DRUMS // CHANNEL 03','Sekwencja rytmiczna zapisana. Cztery uderzenia, potem cisza.'],
+      mic:['VOICE // CHANNEL 04','Ostatnia wiadomość: „To nie był koniec transmisji”.']
+    };
+    document.querySelectorAll('.room-object').forEach(button=>button.addEventListener('click',()=>{const item=entries[button.dataset.object];if(!item)return;screen.innerHTML=item[0].replace(' // ','<br>// ');readout.innerHTML='<strong>'+item[0]+'</strong> — '+item[1];button.classList.add('is-found');button.setAttribute('aria-pressed','true');}));
+    document.getElementById('roomEnter')?.addEventListener('click',()=>{const room=document.getElementById('the-room');const active=room.classList.toggle('is-immersive');document.getElementById('roomEnter').textContent=active?'EXIT IMMERSIVE MODE':'INITIALIZE ROOM ↗';readout.innerHTML=active?'<strong>ROOM INITIALIZED</strong> — Tryb immersyjny aktywny. Wybierz cztery obiekty, aby odsłonić komplet zapisów.':'<strong>ROOM STANDBY</strong> — Tryb standardowy.';});
   })();
   </script>
 
