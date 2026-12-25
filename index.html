@@ -52,6 +52,26 @@
       background:linear-gradient(90deg,rgba(255,0,32,.075),transparent 2.5%,transparent 97.5%,rgba(0,170,255,.065)),
       radial-gradient(ellipse at 50% 48%,transparent 66%,rgba(0,0,0,.20) 100%);
       filter:blur(1.2px);}
+    /* Audio-reactive CRT events: each visual pulse is fired by the matching guitar SFX. */
+    .crt-screen-effect.signal-start:before{animation:crtBootPulse .82s steps(2,end) both}
+    .crt-screen-effect.signal-collect:before{animation:crtDataPulse .24s steps(2,end) both}
+    .crt-screen-effect.signal-collect:after{animation:crtDataFringe .24s ease-out both}
+    .crt-screen-effect.signal-hit:before{animation:crtImpactLines .38s steps(2,end) both}
+    .crt-screen-effect.signal-hit:after{animation:crtImpactTear .38s steps(2,end) both}
+    .crt-screen-effect.signal-win:before{animation:crtRestore .95s ease-out both}
+    .crt-screen-effect.signal-win:after{animation:crtRestoreGlow .95s ease-out both}
+    .crt-screen-effect.signal-lose:before{animation:crtDropout .9s steps(3,end) both}
+    .crt-screen-effect.signal-lose:after{animation:crtDropoutTear .9s steps(2,end) both}
+    @keyframes crtBootPulse{0%{opacity:.12;transform:scaleY(.985)}18%{opacity:.72;transform:scaleY(1.012)}35%{opacity:.2}58%{opacity:.56;transform:scaleY(1)}100%{opacity:.24}}
+    @keyframes crtDataPulse{0%{opacity:.18}35%{opacity:.78}100%{opacity:.24}}
+    @keyframes crtDataFringe{0%{opacity:.7;filter:blur(2px);transform:translateX(3px)}100%{opacity:.38;filter:blur(1.2px);transform:translateX(0)}}
+    @keyframes crtImpactLines{0%{opacity:.2;transform:translateX(0)}18%{opacity:.88;transform:translateX(-5px)}38%{opacity:.32;transform:translateX(4px)}62%{opacity:.7;transform:translateX(-2px)}100%{opacity:.24;transform:translateX(0)}}
+    @keyframes crtImpactTear{0%{opacity:.38;transform:translateX(0)}22%{opacity:.9;transform:translateX(7px);background-position:0 0,0 0}48%{opacity:.48;transform:translateX(-5px)}100%{opacity:.38;transform:translateX(0)}}
+    @keyframes crtRestore{0%{opacity:.2}22%{opacity:.95}45%{opacity:.35}70%{opacity:.68}100%{opacity:.24}}
+    @keyframes crtRestoreGlow{0%{opacity:.25;filter:blur(4px)}35%{opacity:.9;filter:blur(2px)}100%{opacity:.38;filter:blur(1.2px)}}
+    @keyframes crtDropout{0%,100%{opacity:.24}12%{opacity:.95;transform:translateX(-8px)}28%{opacity:.12;transform:translateX(5px)}48%{opacity:.82;transform:translateX(-3px)}68%{opacity:.16;transform:translateX(2px)}}
+    @keyframes crtDropoutTear{0%{opacity:.38}15%{opacity:1;transform:translateX(10px)}34%{opacity:.12;transform:translateX(-8px)}58%{opacity:.82;transform:translateX(4px)}100%{opacity:.38;transform:translateX(0)}}
+    @media(prefers-reduced-motion:reduce){.crt-screen-effect[class*="signal-"]:before,.crt-screen-effect[class*="signal-"]:after{animation:none!important}}
     @keyframes crtStatic{0%{background-position:0 0;opacity:.18}25%{background-position:-11px 7px;opacity:.22}50%{background-position:8px -9px;opacity:.16}75%{background-position:4px 11px;opacity:.21}100%{background-position:-7px -4px;opacity:.18}}
     @media(max-width:700px){.crt-screen-effect{border-radius:1.2% / .8%;box-shadow:inset 0 0 12vw 2vw rgba(0,0,0,.42)}.crt-screen-effect:before{opacity:.16;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.16) 0 1px,transparent 1px 4px),linear-gradient(90deg,rgba(255,0,36,.035),transparent 8%,transparent 92%,rgba(0,190,255,.03))}.crt-screen-effect:after{opacity:.22}}
     @media(prefers-reduced-motion:reduce){body:before{animation:none!important}.crt-screen-effect:before{opacity:.12}}
@@ -459,6 +479,68 @@
     .room-enter:hover{background:#300d0b}
     @media(max-width:600px){.room-section{margin:60px 12px;padding:48px 12px}.room-stage{height:300px}.room-box{width:100%;height:245px}.room-object{font-size:7px;padding:8px 7px}.room-object[data-object="guitar"]{left:3%;top:30%}.room-object[data-object="bass"]{right:3%;top:30%}.room-object[data-object="drums"]{left:7%;bottom:18%}.room-object[data-object="mic"]{right:7%;bottom:18%}.room-console{width:58%;height:75px}.room-desc{font-size:11px}}
 
+
+    /* CLASSIFIED TERMINAL — opening interactive puzzle */
+    .terminal-shell{gap:13px!important}
+    .terminal-status{width:min(100%,640px);display:flex;justify-content:space-between;align-items:center;font-size:8px;letter-spacing:.18em;color:#9e8d86}
+    .terminal-led{width:7px;height:7px;border-radius:50%;background:#b50908;box-shadow:0 0 12px #f22;display:inline-block;margin-right:8px;animation:terminalBlink 1.1s steps(2,end) infinite}
+    @keyframes terminalBlink{50%{opacity:.22}}
+    .terminal-frame{width:min(100%,640px);min-height:238px;border:1px solid rgba(181,9,8,.65);background:#030403;box-shadow:0 0 34px rgba(181,9,8,.18),inset 0 0 38px #000;position:relative;overflow:hidden;text-align:left}
+    .terminal-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);opacity:.55}
+    .terminal-topbar{height:27px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;background:#160908;border-bottom:1px solid rgba(181,9,8,.45);font-size:7px;letter-spacing:.17em;color:#bda9a0}
+    .terminal-live{color:#e44b40}
+    .terminal-screen{min-height:196px;padding:20px 22px 14px;color:#d4c8bd;font:11px/1.9 "Courier New",monospace;letter-spacing:.07em;text-shadow:0 0 8px rgba(210,40,30,.35)}
+    .terminal-screen p{margin:0}.terminal-screen .terminal-muted{color:#756b65}.terminal-screen .terminal-prompt{color:#e44b40;animation:terminalBlink .8s steps(2,end) infinite}
+    .terminal-puzzle{padding:0 22px 20px;font-family:"Courier New",monospace}
+    .terminal-stage{font-size:8px;letter-spacing:.2em;color:#e15a4e;margin-bottom:12px}
+    .terminal-question{font-size:clamp(12px,2vw,16px);letter-spacing:.1em;color:#f0e5db;line-height:1.6;margin:0 0 18px;text-shadow:0 0 12px rgba(181,9,8,.45)}
+    .terminal-form label{display:block;color:#8f827b;font-size:8px;letter-spacing:.16em;margin-bottom:8px}
+    .terminal-input-row{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(181,9,8,.6);padding-bottom:8px}
+    .terminal-input-row>span{color:#e34b40}
+    .terminal-input-row input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:#f0e5db;font:16px "Courier New",monospace;letter-spacing:.18em}
+    .terminal-input-row input::placeholder{color:#554b47}
+    .terminal-input-row button,.terminal-hint{background:transparent;border:1px solid rgba(181,9,8,.55);color:#e9dcd2;padding:9px 11px;font:8px "Courier New",monospace;letter-spacing:.13em;cursor:pointer}
+    .terminal-input-row button:hover,.terminal-hint:hover{background:#300d0b;border-color:#e34b40}
+    .terminal-feedback{min-height:20px;padding-top:10px;color:#9d8e85;font-size:8px;letter-spacing:.13em}
+    .terminal-feedback.is-error{color:#f06b5e}.terminal-feedback.is-success{color:#b7c69a}
+    .terminal-hint{margin-top:7px;padding:7px 10px;color:#9c8b82}
+    .terminal-frame.is-error{animation:terminalError .28s linear 1}
+    .terminal-frame.is-success{animation:terminalSuccess .55s ease-out 1}
+    .terminal-frame.is-unlocked{box-shadow:0 0 55px rgba(181,9,8,.42),inset 0 0 50px rgba(181,9,8,.12)}
+    @keyframes terminalError{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+    @keyframes terminalSuccess{0%{filter:brightness(1)}35%{filter:brightness(2.4)}100%{filter:brightness(1.15)}}
+    .terminal-controls-hint{font-size:7px;letter-spacing:.16em;color:#8d827c;text-align:center}
+    .terminal-controls-hint span{color:#b50908;padding:0 7px}
+    @media(max-width:600px){.terminal-frame{min-height:260px}.terminal-screen{padding:16px;font-size:10px}.terminal-puzzle{padding:0 16px 16px}.terminal-topbar{font-size:6px;padding:0 8px}.terminal-input-row button{padding:9px 7px}.terminal-status{font-size:7px}}
+    /* THE ROOM — visible prop activation, scene feedback and power state */
+    .room-box{transition:transform .45s,filter .35s,box-shadow .35s}
+    .room-box.is-powered{filter:contrast(1.12) saturate(1.2);box-shadow:0 24px 70px #000,0 0 42px rgba(181,9,8,.3),inset 0 0 45px rgba(181,9,8,.12)}
+    .room-box.is-powered:before{background:linear-gradient(90deg,transparent 49.8%,rgba(181,9,8,.28) 50%,transparent 50.2%),linear-gradient(180deg,transparent 49.8%,rgba(181,9,8,.22) 50%,transparent 50.2%),repeating-linear-gradient(0deg,transparent 0 38px,rgba(255,255,255,.04) 39px,transparent 40px)}
+    .room-prop{position:absolute;z-index:1;pointer-events:none;opacity:.34;filter:drop-shadow(0 0 3px rgba(181,9,8,.15));transition:opacity .35s,filter .35s,transform .35s}
+    .room-prop svg{display:block;width:100%;height:100%;overflow:visible}
+    .room-prop path,.room-prop circle,.room-prop ellipse,.room-prop rect,.room-prop line{stroke:#b98f87;stroke-width:2;fill:rgba(70,20,18,.5);vector-effect:non-scaling-stroke}
+    .room-prop.is-lit{opacity:1;filter:drop-shadow(0 0 9px rgba(235,55,43,.9));transform:translateY(-5px) scale(1.06)}
+    .room-prop-guitar{left:16%;top:20%;width:70px;height:132px;transform:rotate(-13deg)}
+    .room-prop-bass{right:17%;top:19%;width:60px;height:136px;transform:rotate(12deg)}
+    .room-prop-drums{left:39%;top:22%;width:145px;height:95px}
+    .room-prop-mic{right:39%;top:25%;width:45px;height:112px}
+    .room-object{z-index:3}
+    .room-object.is-found{background:rgba(80,12,10,.94);border-color:#f05a4d;color:#fff;box-shadow:0 0 22px rgba(235,55,43,.48),inset 0 0 12px rgba(181,9,8,.2)}
+    .room-object.is-found:after{content:" // RECOVERED";color:#f17a6e;font-size:7px}
+    .room-box.object-flash{animation:roomObjectFlash .48s ease-out}
+    .room-box.object-hit{animation:roomObjectHit .3s ease-out}
+    @keyframes roomObjectFlash{0%{filter:brightness(1)}28%{filter:brightness(1.9) saturate(1.8)}100%{filter:brightness(1.15)}}
+    @keyframes roomObjectHit{0%,100%{transform:translateX(0)}30%{transform:translateX(-4px)}70%{transform:translateX(4px)}}
+    .room-section.is-immersive .room-box{transform:rotateX(10deg) rotateY(-6deg) scale(1.07)}
+    .room-section.is-immersive .room-stage{height:min(62vh,520px)}
+    .room-section.is-immersive .room-box:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(0,0,0,.62) 100%);box-shadow:inset 0 0 65px #000}
+    .room-readout.is-updated{animation:roomReadout .45s ease-out}
+    @keyframes roomReadout{0%{opacity:.3;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}
+
+    .room-box.archive-complete .room-console-screen{color:#fff;background:radial-gradient(ellipse,rgba(190,35,28,.8),#080505 75%);box-shadow:0 0 34px rgba(235,55,43,.75);animation:roomPulse .7s ease-in-out infinite alternate}
+    .room-box.archive-complete .room-light{background:#ff7166;box-shadow:0 0 20px #ff392d}
+    .room-section.is-immersive .room-prop{filter:drop-shadow(0 0 8px rgba(181,9,8,.35))}
+    @media(prefers-reduced-motion:reduce){.terminal-led,.room-box.archive-complete .room-console-screen{animation:none!important}.terminal-frame.is-error,.terminal-frame.is-success,.room-box.object-flash,.room-box.object-hit{animation:none!important}}
 </style>
 </head>
 <body>
@@ -467,23 +549,41 @@
 
   <div class="page-edge-flash" aria-hidden="true"></div>
 
-  <section class="entry-screen" id="entryScreen" aria-label="WYROK Signal Breach">
-    <div class="entry-inner breach-shell">
+  <section class="entry-screen" id="entryScreen" aria-label="WYROK Classified Terminal">
+    <div class="entry-inner breach-shell terminal-shell">
       <img class="entry-logo" src="assets/entry-logo-cutout.png" alt="WYROK">
-      <div class="entry-tag">SIGNAL BREACH // Bydgoszcz · Thrash / Death Metal</div>
-      <div class="breach-intro-copy">TRANSMISSION CORRUPTED — RESTORE THE SIGNAL</div>
-      <div class="breach-hud"><span>DATA <b id="breachScore">000</b></span><span>TIME <b id="breachTime">60</b></span><span>INTEGRITY <b id="breachLives">03</b></span></div>
-      <div class="breach-game-frame">
-        <canvas id="signalCanvas" width="640" height="360" aria-label="Signal Breach arcade game"></canvas>
-        <div class="breach-overlay" id="breachOverlay"><div class="breach-overlay-title" id="breachOverlayTitle">SIGNAL BREACH</div><p id="breachOverlayText">STERUJ SYGNAŁEM · ZBIERAJ DANE · UNIKAJ ZAKŁÓCEŃ</p></div>
+      <div class="entry-tag">CLASSIFIED TERMINAL // BYDGOSZCZ · THRASH / DEATH METAL</div>
+      <div class="terminal-status"><span class="terminal-led"></span><span id="terminalStatus">SYSTEM STANDBY</span><span>SECURE CHANNEL 04</span></div>
+      <div class="terminal-frame" id="terminalFrame">
+        <div class="terminal-topbar"><span>WYROK CONTROL UNIT</span><span>TTY-04 // REV. 1983</span><span class="terminal-live">● REC</span></div>
+        <div class="terminal-screen" id="terminalLog" aria-live="polite">
+          <p class="terminal-muted">BOOT SEQUENCE READY...</p>
+          <p>UNAUTHORIZED SIGNAL DETECTED.</p>
+          <p>RESTORE ACCESS TO CONTINUE.</p>
+          <p class="terminal-prompt">_</p>
+        </div>
+        <div class="terminal-puzzle" id="terminalPuzzle" hidden>
+          <div class="terminal-stage" id="terminalStage">ENCRYPTION LAYER 01 / 03</div>
+          <p class="terminal-question" id="terminalQuestion">SIGNAL PATTERN: 02 · 04 · 08 · 16 · ?</p>
+          <form class="terminal-form" id="terminalForm">
+            <label for="terminalInput">ENTER RECOVERED VALUE</label>
+            <div class="terminal-input-row">
+              <span>&gt;</span>
+              <input id="terminalInput" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="??" aria-label="Odpowiedź do zagadki">
+              <button type="submit" id="terminalSubmit">EXECUTE ↵</button>
+            </div>
+          </form>
+          <div class="terminal-feedback" id="terminalFeedback" aria-live="polite">AWAITING INPUT...</div>
+          <button class="terminal-hint" id="terminalHint" type="button">REQUEST HINT</button>
+        </div>
       </div>
-      <div class="breach-controls-hint">WASD / ARROWS TO MOVE <span>•</span> MOBILE: TOUCH & DRAG</div>
+      <div class="terminal-controls-hint">SOLVE THE THREE LAYERS <span>•</span> RESTORE THE ARCHIVE <span>•</span> AUDIO TRANSMISSION ACTIVE</div>
       <div class="entry-actions breach-actions">
-        <button class="enter-button" id="enterButton" type="button">START SIGNAL BREACH</button>
-        <button class="skip-intro-button" id="skipIntroButton" type="button" data-pl="POMIŃ GRĘ ↗" data-en="SKIP GAME ↗" data-nl="SPEL OVERSLAAN ↗" data-fr="PASSER LE JEU ↗" data-uk="ПРОПУСТИТИ ГРУ ↗" data-cs="PŘESKOČIT HRU ↗" data-de="SPIEL ÜBERSPRINGEN ↗" data-sv="HOPPA ÖVER SPELET ↗">POMIŃ GRĘ ↗</button>
+        <button class="enter-button" id="enterButton" type="button">INITIALIZE TERMINAL</button>
+        <button class="skip-intro-button" id="skipIntroButton" type="button" data-pl="POMIŃ ZAGADKĘ ↗" data-en="BYPASS TERMINAL ↗" data-nl="TERMINAL OMZEILEN ↗" data-fr="CONTOURNER LE TERMINAL ↗" data-uk="ПРОПУСТИТИ ТЕРМІНАЛ ↗" data-cs="PŘESKOČIT TERMINÁL ↗" data-de="TERMINAL ÜBERSPRINGEN ↗" data-sv="HOPPA ÖVER TERMINALEN ↗">POMIŃ ZAGADKĘ ↗</button>
         <button class="skip-intro-button breach-continue" id="breachContinue" type="button" hidden>ENTER THE SITE ↗</button>
       </div>
-      <div class="breach-footnote">60 SEC // ONE TRANSMISSION // NO SECOND CHANCE</div>
+      <div class="breach-footnote">3 ENCRYPTION LAYERS // ONE CLASSIFIED ARCHIVE</div>
     </div>
   </section>
   <div class="topline"></div>
@@ -627,11 +727,15 @@
     <div class="room-stage" aria-label="Interaktywne pomieszczenie kontrolne">
       <div class="room-box">
         <div class="room-ceiling"></div>
+        <div class="room-prop room-prop-guitar" data-prop="guitar" aria-hidden="true"><svg viewBox="0 0 80 150"><path d="M37 18L42 18L45 75L51 84L48 100L38 110L27 105L22 95L26 82L33 75Z"/><path d="M37 18L42 18L44 4L35 4Z"/><path d="M34 14L43 14M34 22L43 22M35 30L44 30M35 38L44 38M36 46L45 46M36 54L45 54M37 62L46 62M28 90L47 90M27 96L47 96"/><circle cx="37" cy="91" r="3"/><circle cx="43" cy="99" r="2"/></svg></div>
+        <div class="room-prop room-prop-bass" data-prop="bass" aria-hidden="true"><svg viewBox="0 0 70 150"><path d="M31 17L38 17L40 78L47 88L44 103L34 111L23 104L20 93L25 81Z"/><path d="M31 17L38 17L40 4L30 4Z"/><path d="M29 14L40 14M29 25L40 25M30 38L41 38M30 51L41 51M31 64L42 64M31 76L42 76M25 92L44 92M24 99L44 99"/></svg></div>
+        <div class="room-prop room-prop-drums" data-prop="drums" aria-hidden="true"><svg viewBox="0 0 160 110"><circle cx="80" cy="60" r="31"/><circle cx="80" cy="60" r="24"/><circle cx="39" cy="35" r="18"/><circle cx="122" cy="35" r="18"/><path d="M80 91V105M49 49L40 101M111 49L120 101M20 17H58M103 17H142"/></svg></div>
+        <div class="room-prop room-prop-mic" data-prop="mic" aria-hidden="true"><svg viewBox="0 0 50 130"><rect x="17" y="5" width="16" height="43" rx="8"/><path d="M12 30V42Q12 60 25 60Q38 60 38 42V30M25 60V112M13 112H37M25 60L12 77M25 60L38 77"/></svg></div>
         <div class="room-console"><span class="room-light"></span><div class="room-console-screen" id="roomScreenText">NO SIGNAL<br>AWAITING INPUT</div><span class="room-light"></span></div>
-        <button class="room-object" data-object="guitar" type="button">GUITAR // 01</button>
-        <button class="room-object" data-object="bass" type="button">BASS // 02</button>
-        <button class="room-object" data-object="drums" type="button">DRUMS // 03</button>
-        <button class="room-object" data-object="mic" type="button">VOICE // 04</button>
+        <button class="room-object" data-object="guitar" type="button" aria-pressed="false">GUITAR // 01</button>
+        <button class="room-object" data-object="bass" type="button" aria-pressed="false">BASS // 02</button>
+        <button class="room-object" data-object="drums" type="button" aria-pressed="false">DRUMS // 03</button>
+        <button class="room-object" data-object="mic" type="button" aria-pressed="false">VOICE // 04</button>
         <div class="room-console-label">WYROK CONTROL UNIT // 1983—????</div>
       </div>
     </div>
@@ -1100,70 +1204,189 @@
 
 
   <script>
-  // SIGNAL BREACH — 60-second arcade opening. No external assets or libraries.
+  // CLASSIFIED TERMINAL — three-layer interactive signal puzzle.
   (() => {
-    const canvas = document.getElementById('signalCanvas');
     const start = document.getElementById('enterButton');
     const skip = document.getElementById('skipIntroButton');
     const cont = document.getElementById('breachContinue');
-    const overlay = document.getElementById('breachOverlay');
-    const overlayTitle = document.getElementById('breachOverlayTitle');
-    const overlayText = document.getElementById('breachOverlayText');
-    if (!canvas || !start) return;
-    const ctx = canvas.getContext('2d');
-    const W=640,H=360;
-    let running=false, finished=false, last=0, elapsed=0, score=0, lives=3, raf=0;
-    let player={x:W/2,y:H*.78,r:9,speed:250};
-    let hazards=[], dataBits=[], keys={}, pointer=null, spawn=0, dataSpawn=0, invuln=0;
-    const scoreEl=document.getElementById('breachScore'), timeEl=document.getElementById('breachTime'), livesEl=document.getElementById('breachLives');
-    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function reset(){running=false;finished=false;elapsed=0;score=0;lives=3;spawn=0;dataSpawn=0;invuln=0;hazards=[];dataBits=[];player={x:W/2,y:H*.78,r:9,speed:250};scoreEl.textContent='000';timeEl.textContent='60';livesEl.textContent='03';overlay.classList.remove('is-hidden');overlayTitle.textContent='SIGNAL BREACH';overlayText.textContent='STERUJ SYGNAŁEM · ZBIERAJ DANE · UNIKAJ ZAKŁÓCEŃ';start.hidden=false;start.textContent='START SIGNAL BREACH';skip.hidden=false;cont.hidden=true;draw(0);}
-    function startGame(){if(running||finished)return;reset();running=true;window.wyrokBreachRunning=true;overlay.classList.add('is-hidden');start.hidden=true;last=performance.now();raf=requestAnimationFrame(loop);}
-    function endGame(won){if(!running)return;running=false;finished=true;cancelAnimationFrame(raf);window.wyrokBreachRunning=false;overlay.classList.remove('is-hidden');overlayTitle.textContent=won?'SIGNAL RESTORED':'SIGNAL LOST';overlayText.textContent=(won?'TRANSMISSION RECOVERED':'CONNECTION TERMINATED')+' // DATA '+String(score).padStart(3,'0');start.hidden=true;skip.hidden=true;cont.hidden=false;}
-    function spawnHazard(){const size=8+Math.random()*10;hazards.push({x:18+Math.random()*(W-36),y:-20,r:size,v:100+Math.random()*95,spin:Math.random()*6});}
-    function spawnData(){dataBits.push({x:22+Math.random()*(W-44),y:-12,r:5,v:90+Math.random()*50,phase:Math.random()*6});}
-    function hit(a,b,dist){return Math.hypot(a.x-b.x,a.y-b.y)<dist;}
-    function update(dt){elapsed+=dt;spawn+=dt;dataSpawn+=dt;invuln=Math.max(0,invuln-dt);if(spawn>.52){spawn=0;spawnHazard();}if(dataSpawn>1.05){dataSpawn=0;spawnData();}
-      let dx=(keys.ArrowRight||keys.d||keys.D?1:0)-(keys.ArrowLeft||keys.a||keys.A?1:0),dy=(keys.ArrowDown||keys.s||keys.S?1:0)-(keys.ArrowUp||keys.w||keys.W?1:0);
-      if(pointer){const tx=pointer.x,ty=pointer.y;dx=Math.max(-1,Math.min(1,(tx-player.x)/32));dy=Math.max(-1,Math.min(1,(ty-player.y)/32));}
-      const mag=Math.hypot(dx,dy)||1;player.x=Math.max(14,Math.min(W-14,player.x+dx/mag*player.speed*dt));player.y=Math.max(18,Math.min(H-14,player.y+dy/mag*player.speed*dt));
-      hazards.forEach(h=>{h.y+=h.v*dt;h.spin+=dt*2;if(invuln<=0&&hit(player,h,player.r+h.r)){lives--;invuln=1.15;h.y=H+30;livesEl.textContent=String(lives).padStart(2,'0');}});
-      dataBits.forEach(d=>{d.y+=d.v*dt;d.phase+=dt*4;if(hit(player,d,player.r+d.r+3)){score+=10;d.y=H+30;scoreEl.textContent=String(score).padStart(3,'0');}});
-      hazards=hazards.filter(h=>h.y<H+30);dataBits=dataBits.filter(d=>d.y<H+20);
-      timeEl.textContent=String(Math.max(0,Math.ceil(60-elapsed))).padStart(2,'0');
-      if(lives<=0){endGame(false);return;}if(elapsed>=60){endGame(true);return;}
+    const frame = document.getElementById('terminalFrame');
+    const log = document.getElementById('terminalLog');
+    const puzzle = document.getElementById('terminalPuzzle');
+    const stageLabel = document.getElementById('terminalStage');
+    const question = document.getElementById('terminalQuestion');
+    const form = document.getElementById('terminalForm');
+    const input = document.getElementById('terminalInput');
+    const feedback = document.getElementById('terminalFeedback');
+    const hintButton = document.getElementById('terminalHint');
+    const status = document.getElementById('terminalStatus');
+    if (!start || !frame || !form) return;
+
+    const layers = [
+      {label:'ENCRYPTION LAYER 01 / 03', question:'SIGNAL PATTERN: 02 · 04 · 08 · 16 · ?', answer:['32'], hint:'Each value is multiplied by two. Find the next frequency block.', clue:'FREQUENCY DOUBLING CONFIRMED // BLOCK 32 RECOVERED.'},
+      {label:'ENCRYPTION LAYER 02 / 03', question:'PULSE SEQUENCE: 01 · 02 · 04 · 07 · 11 · ?', answer:['16'], hint:'The gaps grow by one each time: +1, +2, +3, +4...', clue:'PULSE INTERVAL RESTORED // BLOCK 16 RECOVERED.'},
+      {label:'ENCRYPTION LAYER 03 / 03', question:'MEMORY TRACE: 01 · 01 · 02 · 03 · 05 · ?', answer:['8','08'], hint:'Each number is the sum of the two previous numbers.', clue:'MEMORY TRACE REBUILT // BLOCK 08 RECOVERED.'}
+    ];
+    let layer=0, attempts=0, started=false, unlocked=false, audioCtx=null;
+    const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function tone(freq=220, duration=.16, type='sawtooth', volume=.045){
+      try{
+        const AC=window.AudioContext||window.webkitAudioContext;
+        if(!AC)return;
+        if(!audioCtx)audioCtx=new AC();
+        if(audioCtx.state==='suspended')audioCtx.resume();
+        const now=audioCtx.currentTime, osc=audioCtx.createOscillator(), gain=audioCtx.createGain(), filter=audioCtx.createBiquadFilter();
+        osc.type=type;osc.frequency.setValueAtTime(freq,now);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(45,freq*.72),now+duration);
+        filter.type='lowpass';filter.frequency.value=2600;
+        gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+        osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+duration+.025);
+      }catch(e){}
     }
-    function draw(t){ctx.clearRect(0,0,W,H);ctx.fillStyle='#050505';ctx.fillRect(0,0,W,H);
-      ctx.strokeStyle='rgba(170,35,28,.13)';ctx.lineWidth=1;for(let x=0;x<W;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=0;y<H;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
-      ctx.fillStyle='rgba(181,9,8,.12)';for(let i=0;i<36;i++){const y=(i*47+(t*.025))%H;ctx.fillRect((i*83)%W,y,2,2);}
-      dataBits.forEach(d=>{ctx.save();ctx.translate(d.x,d.y);ctx.rotate(d.phase);ctx.strokeStyle='#e7a69c';ctx.shadowColor='#b50908';ctx.shadowBlur=12;ctx.strokeRect(-d.r,-d.r,d.r*2,d.r*2);ctx.restore();});
-      hazards.forEach(h=>{ctx.save();ctx.translate(h.x,h.y);ctx.rotate(h.spin);ctx.fillStyle='#3a0c0a';ctx.strokeStyle='#b50908';ctx.lineWidth=2;ctx.shadowColor='#b50908';ctx.shadowBlur=9;ctx.beginPath();ctx.moveTo(0,-h.r);ctx.lineTo(h.r,h.r);ctx.lineTo(-h.r,h.r);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();});
-      ctx.save();ctx.translate(player.x,player.y);ctx.fillStyle='#f0d7cf';ctx.strokeStyle='#b50908';ctx.lineWidth=2;ctx.shadowColor='#ed3026';ctx.shadowBlur=16;ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(10,10);ctx.lineTo(0,6);ctx.lineTo(-10,10);ctx.closePath();ctx.fill();ctx.stroke();if(invuln>0){ctx.strokeStyle='rgba(255,90,70,.7)';ctx.beginPath();ctx.arc(0,0,18+Math.sin(t/45)*3,0,Math.PI*2);ctx.stroke();}ctx.restore();
-      ctx.fillStyle='rgba(190,40,30,.18)';ctx.fillRect(0,H-2,W,2);
+    function appendLine(message,kind=''){
+      const p=document.createElement('p');p.textContent=message;if(kind)p.className=kind;log.appendChild(p);log.scrollTop=log.scrollHeight;
     }
-    function loop(now){if(!running)return;const dt=Math.min(.04,(now-last)/1000);last=now;update(dt);draw(now);if(running)raf=requestAnimationFrame(loop);}
-    function canvasPoint(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
-    canvas.addEventListener('pointerdown',e=>{pointer=canvasPoint(e);canvas.setPointerCapture?.(e.pointerId);});canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')pointer=canvasPoint(e);});canvas.addEventListener('pointerup',()=>{pointer=null;});canvas.addEventListener('pointercancel',()=>{pointer=null;});
-    window.addEventListener('keydown',e=>{if(!running)return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;});window.addEventListener('keyup',e=>{keys[e.key]=false;});
-    start.addEventListener('click',startGame);cont.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('wyrok:breach-complete')));
-    window.addEventListener('wyrok:breach-start',startGame);skip.addEventListener('click',()=>{running=false;cancelAnimationFrame(raf);window.wyrokBreachRunning=false;});
-    reset();
+    function pulse(kind){
+      frame.classList.remove('is-error','is-success','is-unlocked');
+      void frame.offsetWidth;frame.classList.add(kind);
+      if(!reduceMotion)window.setTimeout(()=>frame.classList.remove(kind),650);
+    }
+    function showLayer(){
+      const item=layers[layer];
+      stageLabel.textContent=item.label;
+      question.textContent=item.question;
+      feedback.textContent='AWAITING INPUT...';
+      feedback.className='terminal-feedback';
+      input.value='';input.disabled=false;
+      hintButton.disabled=false;hintButton.textContent='REQUEST HINT [-1]';
+      input.focus();
+    }
+    function initialize(){
+      if(started||unlocked)return;
+      started=true;start.hidden=true;
+      status.textContent='AUTHENTICATION REQUIRED';
+      log.innerHTML='';
+      appendLine('> INITIALIZING WYROK CONTROL UNIT...');
+      appendLine('> ENCRYPTED ARCHIVE FOUND.', 'terminal-muted');
+      appendLine('> THREE SECURITY LAYERS DETECTED.');
+      appendLine('> SOLVE EACH SEQUENCE TO RESTORE THE TRANSMISSION.');
+      puzzle.hidden=false;
+      showLayer();
+      tone(82,.48,'sawtooth',.055);tone(164,.38,'triangle',.035);
+    }
+    function complete(){
+      unlocked=true;status.textContent='ARCHIVE ACCESS GRANTED';
+      puzzle.hidden=true;
+      appendLine('> ALL ENCRYPTION LAYERS DECODED.','terminal-muted');
+      appendLine('> ARCHIVE KEY: 32-16-08');
+      appendLine('> TRANSMISSION RESTORED. WELCOME TO WYROK.');
+      const final=document.createElement('p');final.className='terminal-prompt';final.textContent='ACCESS GRANTED // _';log.appendChild(final);
+      frame.classList.add('is-unlocked');pulse('is-success');
+      tone(110,.55,'sawtooth',.07);tone(164.81,.55,'sawtooth',.06);tone(220,.65,'triangle',.055);
+      start.hidden=true;skip.hidden=true;cont.hidden=false;
+      cont.textContent='ENTER THE SITE ↗';
+    }
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      if(!started||unlocked)return;
+      const answer=input.value.trim().replace(/\s+/g,'');
+      if(!answer){feedback.textContent='INPUT REQUIRED.';feedback.className='terminal-feedback is-error';return;}
+      const item=layers[layer];
+      if(item.answer.includes(answer)){
+        attempts=0;feedback.textContent='ACCESS ACCEPTED // DECRYPTING...';feedback.className='terminal-feedback is-success';
+        appendLine('> '+item.clue,'terminal-muted');pulse('is-success');tone(523.25,.16,'triangle',.055);tone(783.99,.22,'sawtooth',.04);
+        input.disabled=true;hintButton.disabled=true;
+        layer++;
+        if(layer>=layers.length){window.setTimeout(complete,550);}
+        else window.setTimeout(showLayer,620);
+      }else{
+        attempts++;feedback.textContent='ACCESS DENIED // CHECK THE SEQUENCE.';feedback.className='terminal-feedback is-error';
+        pulse('is-error');tone(92,.26,'square',.055);
+        appendLine('> INVALID VALUE // ATTEMPT '+attempts,'terminal-muted');
+        input.select();
+      }
+    });
+    hintButton.addEventListener('click',()=>{
+      if(!started||unlocked)return;
+      feedback.textContent='HINT: '+layers[layer].hint;
+      feedback.className='terminal-feedback';
+      hintButton.disabled=true;hintButton.textContent='HINT TRANSMITTED';
+      tone(330,.12,'triangle',.025);
+    });
+    start.addEventListener('click',initialize);
+    cont.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('wyrok:breach-complete')));
+    window.addEventListener('wyrok:breach-start',initialize);
+    skip.addEventListener('click',()=>{if(audioCtx&&audioCtx.state==='running')audioCtx.suspend();});
   })();
-  </script>
+
+</script>
   <script>
-  // THE ROOM — interactive object readouts; the room is rendered with lightweight CSS 3D.
+  // THE ROOM — interactive instrument props, scene feedback and synthesized audio cues.
   (() => {
-    const readout=document.getElementById('roomReadout'), screen=document.getElementById('roomScreenText');
+    const room=document.getElementById('the-room');
+    const box=room?.querySelector('.room-box');
+    const readout=document.getElementById('roomReadout');
+    const screen=document.getElementById('roomScreenText');
+    const enter=document.getElementById('roomEnter');
+    if(!room||!box||!readout||!screen||!enter)return;
     const entries={
-      guitar:['GUITAR // CHANNEL 01','Odzyskano ślad riffu. Taśma jest uszkodzona, ale sygnał nadal pulsuje.'],
-      bass:['BASS // CHANNEL 02','Niskie częstotliwości wskazują lokalizację starego archiwum prób.'],
-      drums:['DRUMS // CHANNEL 03','Sekwencja rytmiczna zapisana. Cztery uderzenia, potem cisza.'],
-      mic:['VOICE // CHANNEL 04','Ostatnia wiadomość: „To nie był koniec transmisji”.']
+      guitar:{title:'GUITAR // CHANNEL 01',message:'Odzyskano ślad riffu. Taśma jest uszkodzona, ale sygnał nadal pulsuje.',screen:'RIFF TRACE<br>FREQ: 440 HZ',notes:[110,164.81,220]},
+      bass:{title:'BASS // CHANNEL 02',message:'Niskie częstotliwości wskazują lokalizację starego archiwum prób.',screen:'LOW SIGNAL<br>FREQ: 82 HZ',notes:[82.41,110,164.81]},
+      drums:{title:'DRUMS // CHANNEL 03',message:'Sekwencja rytmiczna zapisana. Cztery uderzenia, potem cisza.',screen:'RHYTHM TRACE<br>4 / 4 // LOCKED',notes:[130.81,196,261.63]},
+      mic:{title:'VOICE // CHANNEL 04',message:'Ostatnia wiadomość: „To nie był koniec transmisji”.',screen:'VOICE CAPTURE<br>CHANNEL OPEN',notes:[220,329.63,440]}
     };
-    document.querySelectorAll('.room-object').forEach(button=>button.addEventListener('click',()=>{const item=entries[button.dataset.object];if(!item)return;screen.innerHTML=item[0].replace(' // ','<br>// ');readout.innerHTML='<strong>'+item[0]+'</strong> — '+item[1];button.classList.add('is-found');button.setAttribute('aria-pressed','true');}));
-    document.getElementById('roomEnter')?.addEventListener('click',()=>{const room=document.getElementById('the-room');const active=room.classList.toggle('is-immersive');document.getElementById('roomEnter').textContent=active?'EXIT IMMERSIVE MODE':'INITIALIZE ROOM ↗';readout.innerHTML=active?'<strong>ROOM INITIALIZED</strong> — Tryb immersyjny aktywny. Wybierz cztery obiekty, aby odsłonić komplet zapisów.':'<strong>ROOM STANDBY</strong> — Tryb standardowy.';});
+    const found=new Set();
+    let audioCtx=null, immersive=false, pulseTimer=0;
+    function playSignal(notes){
+      try{
+        const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+        if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();
+        const now=audioCtx.currentTime;
+        notes.forEach((freq,i)=>{
+          const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+          osc.type=i===1?'triangle':'sawtooth';osc.frequency.setValueAtTime(freq,now+i*.085);
+          osc.frequency.exponentialRampToValueAtTime(freq*1.35,now+i*.085+.18);
+          filter.type='lowpass';filter.frequency.value=1800;
+          gain.gain.setValueAtTime(.0001,now+i*.085);gain.gain.linearRampToValueAtTime(.045,now+i*.085+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+i*.085+.24);
+          osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);osc.start(now+i*.085);osc.stop(now+i*.085+.26);
+        });
+      }catch(e){}
+    }
+    function scenePulse(kind){
+      box.classList.remove('object-flash','object-hit');void box.offsetWidth;box.classList.add(kind);
+      clearTimeout(pulseTimer);pulseTimer=setTimeout(()=>box.classList.remove(kind),600);
+      readout.classList.remove('is-updated');void readout.offsetWidth;readout.classList.add('is-updated');
+    }
+    document.querySelectorAll('.room-object').forEach(button=>{
+      button.addEventListener('click',()=>{
+        const key=button.dataset.object,item=entries[key];if(!item)return;
+        found.add(key);
+        button.classList.add('is-found');button.setAttribute('aria-pressed','true');
+        const prop=room.querySelector('[data-prop="'+key+'"]');prop?.classList.add('is-lit');
+        box.classList.add('is-powered');
+        screen.innerHTML=item.screen;
+        readout.innerHTML='<strong>'+item.title+'</strong> — '+item.message+' <span style="color:#e45a4e">['+found.size+'/4]</span>';
+        scenePulse('object-flash');playSignal(item.notes);
+        if(found.size===4){
+          readout.innerHTML+='<br><strong style="color:#e7a69c">ALL CHANNELS RECOVERED // ARCHIVE COMPLETE</strong>';
+          screen.innerHTML='ALL CHANNELS<br>ARCHIVE RESTORED';
+          box.classList.add('archive-complete');playSignal([110,164.81,220,329.63]);
+        }
+      });
+    });
+    enter.addEventListener('click',()=>{
+      immersive=!immersive;
+      room.classList.toggle('is-immersive',immersive);
+      box.classList.add('is-powered');
+      enter.textContent=immersive?'EXIT IMMERSIVE MODE':'ENTER IMMERSIVE MODE ↗';
+      readout.innerHTML=immersive
+        ?'<strong>ROOM INITIALIZED</strong> — Tryb immersyjny aktywny. Wybierz instrumenty, aby odzyskać cztery kanały transmisji.'
+        :'<strong>ROOM STANDARD MODE</strong> — Pomieszczenie pozostaje aktywne. Możesz nadal badać instrumenty.';
+      scenePulse('object-flash');playSignal(immersive?[82.41,123.47,164.81]:[164.81,123.47]);
+    });
   })();
-  </script>
+
+</script>
 
   <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
