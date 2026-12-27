@@ -151,13 +151,13 @@
 
     html:not(.entered){overflow:hidden}
     body:not(.entered){overflow:hidden;height:100vh}
-    .entry-screen{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,5vh,48px);padding:24px;background:
+    .entry-screen{position:fixed;inset:0;z-index:20000;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,5vh,48px);padding:24px;background:
       radial-gradient(ellipse at 50% 43%,rgba(112,8,7,.2),transparent 35%),
       repeating-linear-gradient(0deg,transparent 0 42px,rgba(180,180,180,.018) 43px,transparent 44px 86px),
       linear-gradient(145deg,#090808,#151111 52%,#070606);transition:opacity .85s ease,visibility .85s ease}
     .entry-screen:before{content:"";position:absolute;inset:18px;border:1px solid rgba(181,9,8,.22);pointer-events:none}
     .entry-screen:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
-    .entry-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(25px,5vh,48px)}
+    .entry-inner{position:relative;z-index:1;flex:0 0 auto;margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:clamp(25px,5vh,48px)}
     .entry-logo{display:block;width:min(72vw,680px);max-height:38vh;object-fit:contain;filter:none!important;animation:none!important}
     .entry-tag{color:#8e8580;font-size:9px;letter-spacing:.55em;text-transform:uppercase;text-align:center}
     .enter-button{min-width:132px;padding:13px 28px;border:1px solid rgba(181,9,8,.75);background:rgba(12,8,8,.75);color:#e9e4dc;font:inherit;font-size:10px;letter-spacing:.48em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 22px rgba(181,9,8,.12),inset 0 0 16px rgba(181,9,8,.06);transition:background .25s,box-shadow .25s,letter-spacing .25s,transform .25s}
@@ -244,11 +244,14 @@
     .language-picker{position:fixed;top:18px;right:22px;z-index:25000;display:flex;align-items:center;gap:9px;padding:6px 9px 6px 11px;border:1px solid rgba(181,9,8,.78);background:rgba(8,7,7,.9);backdrop-filter:blur(8px);color:#aaa39b;box-shadow:0 0 18px rgba(181,9,8,.16);font-size:9px;letter-spacing:.2em}.language-picker-label{font-size:8px;opacity:.7}.language-picker select{appearance:none;border:0;outline:0;background:#160908;color:#eee5dc;padding:6px 8px;font:inherit;font-size:10px;letter-spacing:.16em;cursor:pointer}.language-picker select:hover{background:#300d0b;color:#fff}@media(max-width:600px){.language-picker{top:12px;right:12px}}
 
     /* BIO archive reader — one fragment at a time */
-    .bio-home .bio-reader{display:grid;grid-template-columns:minmax(0,1fr) 118px;align-items:stretch;gap:22px;max-width:1040px;margin:0 auto}\n    .bio-home .bio-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0;margin:0}
+    .bio-home .bio-reader{display:grid;grid-template-columns:minmax(0,1fr) 118px;align-items:stretch;gap:22px;max-width:1040px;margin:0 auto}
+    .bio-home .bio-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0;margin:0}
     .bio-home .bio-card[hidden]{display:none!important}
     .bio-home .bio-card{min-height:0}
     .bio-home .bio-next{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;margin:24px 0 0;padding:13px 15px;border:1px solid rgba(181,9,8,.5);border-left:2px solid #b50908;background:linear-gradient(90deg,rgba(60,8,7,.28),rgba(8,7,7,.8));color:#d8cec4;font:inherit;font-size:9px;letter-spacing:.22em;text-transform:uppercase;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
-    .bio-home .bio-next-global{max-width:900px;margin:18px auto 0;min-height:50px;visibility:visible!important;opacity:1!important;pointer-events:auto!important}\n    .bio-home .bio-next-global[hidden]{display:none!important}\n    .bio-home .bio-next:hover{background:rgba(65,10,8,.5);border-color:#d51b16;box-shadow:0 0 22px rgba(181,9,8,.2)}
+    .bio-home .bio-next-global{max-width:900px;margin:18px auto 0;min-height:50px;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+    .bio-home .bio-next-global[hidden]{display:none!important}
+    .bio-home .bio-next:hover{background:rgba(65,10,8,.5);border-color:#d51b16;box-shadow:0 0 22px rgba(181,9,8,.2)}
     .bio-home .bio-next span{font-size:17px;color:#d51b16;transition:transform .2s}
     .bio-home .bio-next:hover span{transform:translateX(5px)}
     .bio-home .bio-card.loading{animation:terminalLoad .72s steps(7,end) both}
@@ -425,16 +428,19 @@
     .spotify-frame-wrap{border:1px solid rgba(181,9,8,.25);background:#121010;overflow:hidden}
     .spotify-frame-wrap iframe{display:block;width:100%;min-height:352px;border:0}
     .sound-dock.intro-complete .sound-mark{letter-spacing:.2em}
-    .sound-dock.intro-complete .sound-toggle,.sound-dock.intro-complete .volume-control{display:none}
+    .sound-dock.intro-complete .sound-toggle{display:none}
+    .sound-dock.intro-complete .volume-control{display:flex;flex:0 0 128px}
+    .sound-dock.intro-complete #volumeSlider{background:linear-gradient(90deg,#b50908 0%,#b50908 42%,#443331 42%,#443331 100%)}
     .sound-dock.intro-complete{justify-content:space-between}
     .sound-dock.intro-complete #soundViz{flex:1;opacity:.72}
     .sound-dock.intro-complete .sound-state{color:#a7b49d;min-width:120px;animation:dockPulse 2.4s ease-in-out infinite}
     .sound-dock.spotify-playing #soundViz{opacity:1}
     .sound-dock.spotify-playing .sound-state{color:#e15a4f}
-    @media(max-width:600px){.entry-actions{gap:9px}.skip-intro-button{padding:12px 13px;font-size:8px;letter-spacing:.14em}.sound-dock.intro-complete .sound-state{display:block;min-width:0;font-size:7px}.sound-dock.intro-complete .sound-mark{font-size:7px;letter-spacing:.12em}.sound-dock.intro-complete #soundViz{height:34px}}
+    @media(max-width:600px){.entry-actions{gap:9px}.skip-intro-button{padding:12px 13px;font-size:8px;letter-spacing:.14em}.sound-dock.intro-complete .sound-state{display:block;min-width:0;font-size:7px}.sound-dock.intro-complete .sound-mark{font-size:7px;letter-spacing:.12em}.sound-dock.intro-complete #soundViz{height:34px}.sound-dock.intro-complete .volume-control{flex-basis:88px;max-width:88px}}
     @media(max-width:600px){.spotify-heading-row{align-items:flex-start;flex-direction:column;gap:14px}.spotify-section{margin-bottom:58px}.spotify-inner{padding:18px 14px}.spotify-kicker{font-size:8px;letter-spacing:.18em}.spotify-frame-wrap iframe{min-height:352px}}
     @media(prefers-reduced-motion:reduce){.spotify-section.is-visible{animation:none;opacity:1;transform:none}}
-\n  
+
+  
     /* SIGNAL BREACH — playable opening sequence */
     .breach-shell{width:min(94vw,850px);gap:clamp(10px,2vh,18px)!important}
     .breach-shell .entry-logo{width:min(48vw,420px);max-height:17vh}
@@ -453,33 +459,6 @@
     .breach-continue[hidden]{display:none!important}
     .breach-footnote{font-size:7px;opacity:.65}
     @media(max-width:600px){.breach-shell{gap:10px!important}.breach-shell .entry-logo{width:60vw;max-height:13vh}.breach-intro-copy{font-size:7px;letter-spacing:.14em}.breach-hud{font-size:8px}.breach-actions .enter-button,.breach-actions .skip-intro-button{padding:11px 12px}.breach-controls-hint{font-size:7px;letter-spacing:.12em}}
-    /* THE ROOM — optional CSS 3D discovery space */
-    .room-section.is-immersive .room-stage{height:min(62vh,520px)}
-    .room-section.is-immersive .room-box{transform:rotateX(10deg) rotateY(-6deg) scale(1.07);transition:transform .45s,height .45s}
-    .room-section.is-immersive .room-box:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(0,0,0,.62) 100%);box-shadow:inset 0 0 65px #000}
-    .room-section{position:relative;margin:100px auto 80px;padding:70px 5vw 76px;max-width:1180px;border-top:1px solid rgba(181,9,8,.28);border-bottom:1px solid rgba(181,9,8,.18);overflow:hidden;background:radial-gradient(ellipse at 50% 70%,rgba(90,8,7,.16),transparent 58%),linear-gradient(180deg,rgba(8,7,7,.3),rgba(12,9,9,.78))}
-    .room-kicker{font-size:9px;letter-spacing:.35em;color:#a39a92;text-align:center}
-    .room-title{font-size:clamp(28px,5vw,54px);letter-spacing:.18em;text-align:center;margin:14px 0;color:#e5ddd4}
-    .room-desc{max-width:620px;margin:0 auto 34px;text-align:center;color:#8d8580;font-size:12px;line-height:1.8}
-    .room-stage{height:340px;max-width:850px;margin:0 auto;position:relative;perspective:900px;display:grid;place-items:center;isolation:isolate}
-    .room-box{position:relative;width:min(90%,660px);height:270px;transform-style:preserve-3d;transform:rotateX(4deg);background:linear-gradient(180deg,#141111 0%,#080707 100%);border:1px solid rgba(181,9,8,.4);box-shadow:0 24px 70px #000,0 0 30px rgba(181,9,8,.12);overflow:hidden}
-    .room-box:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,rgba(181,9,8,.14) 50%,transparent 50.2%),linear-gradient(180deg,transparent 49.8%,rgba(181,9,8,.12) 50%,transparent 50.2%),repeating-linear-gradient(0deg,transparent 0 38px,rgba(255,255,255,.025) 39px,transparent 40px);pointer-events:none}
-    .room-ceiling{position:absolute;left:8%;right:8%;top:0;height:22%;background:linear-gradient(180deg,#272020,#100d0d);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-bottom:1px solid rgba(181,9,8,.3)}
-    .room-console{position:absolute;left:50%;bottom:18px;transform:translateX(-50%) rotateX(10deg);width:48%;height:90px;background:linear-gradient(180deg,#302827,#100d0d);border:1px solid #5b2925;box-shadow:0 15px 20px #000;display:flex;align-items:center;justify-content:center;gap:12px}
-    .room-console-screen{width:56%;height:55px;background:radial-gradient(ellipse,#4b0d0b,#080505 72%);border:1px solid #7d2420;box-shadow:0 0 18px rgba(181,9,8,.32);display:grid;place-items:center;color:#e6a39a;font-size:8px;letter-spacing:.2em;text-align:center}
-    .room-light{width:7px;height:7px;border-radius:50%;background:#c21b16;box-shadow:0 0 12px #b50908;animation:roomPulse 1.8s infinite alternate}
-    @keyframes roomPulse{to{opacity:.35;box-shadow:0 0 3px #b50908}}
-    .room-object{position:absolute;z-index:2;border:1px solid rgba(181,9,8,.58);background:rgba(8,6,6,.86);color:#e8ddd3;padding:10px 12px;font:inherit;font-size:8px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 14px rgba(181,9,8,.13);transition:transform .2s,background .2s,border-color .2s}
-    .room-object:hover,.room-object:focus-visible{transform:translateY(-4px);background:#300d0b;border-color:#e34b40;outline:none}
-    .room-object[data-object="guitar"]{left:10%;top:34%}.room-object[data-object="bass"]{right:10%;top:34%}.room-object[data-object="drums"]{left:22%;bottom:24%}.room-object[data-object="mic"]{right:22%;bottom:24%}
-    .room-console-label{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:.25em;color:#8d7772}
-    .room-readout{min-height:54px;max-width:660px;margin:8px auto 0;padding:14px 18px;border-left:2px solid #b50908;background:rgba(0,0,0,.35);color:#a49a91;font-size:10px;line-height:1.7;letter-spacing:.08em}
-    .room-readout strong{color:#e8ddd3;letter-spacing:.18em}
-    .room-enter{display:block;margin:26px auto 0;padding:13px 22px;background:transparent;border:1px solid rgba(181,9,8,.65);color:#e8ddd3;font:inherit;font-size:9px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
-    .room-enter:hover{background:#300d0b}
-    @media(max-width:600px){.room-section{margin:60px 12px;padding:48px 12px}.room-stage{height:300px}.room-box{width:100%;height:245px}.room-object{font-size:7px;padding:8px 7px}.room-object[data-object="guitar"]{left:3%;top:30%}.room-object[data-object="bass"]{right:3%;top:30%}.room-object[data-object="drums"]{left:7%;bottom:18%}.room-object[data-object="mic"]{right:7%;bottom:18%}.room-console{width:58%;height:75px}.room-desc{font-size:11px}}
-
-
     /* CLASSIFIED TERMINAL — opening interactive puzzle */
     .terminal-shell{gap:13px!important}
     .terminal-status{width:min(100%,640px);display:flex;justify-content:space-between;align-items:center;font-size:8px;letter-spacing:.18em;color:#9e8d86}
@@ -510,37 +489,95 @@
     @keyframes terminalError{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
     @keyframes terminalSuccess{0%{filter:brightness(1)}35%{filter:brightness(2.4)}100%{filter:brightness(1.15)}}
     .terminal-controls-hint{font-size:7px;letter-spacing:.16em;color:#8d827c;text-align:center}
+    .terminal-timing{padding:4px 0 2px;font-family:"Courier New",monospace}
+    .terminal-timing[hidden]{display:none!important}
+    .terminal-timing-label{display:flex;justify-content:space-between;gap:12px;margin:2px 0 12px;color:#d76a60;font-size:8px;letter-spacing:.13em}
+    .terminal-track{height:30px;position:relative;overflow:hidden;border:1px solid rgba(181,9,8,.55);background:linear-gradient(180deg,#100908,#050404);box-shadow:inset 0 0 14px #000;touch-action:manipulation}
+    .terminal-target{position:absolute;top:0;bottom:0;background:rgba(181,9,8,.28);border-left:1px solid #e85a50;border-right:1px solid #e85a50;box-shadow:0 0 15px rgba(229,53,43,.35)}
+    .terminal-marker{position:absolute;top:2px;bottom:2px;width:5px;left:0;background:#f4e8dd;box-shadow:0 0 9px #fff,0 0 18px #ed4035;will-change:left}
+    .terminal-lock{display:block;width:100%;margin-top:10px;padding:12px;background:linear-gradient(180deg,#260b09,#100606);border:1px solid #9b3029;color:#f0e5db;font:9px "Courier New",monospace;letter-spacing:.2em;cursor:pointer;box-shadow:0 0 16px rgba(181,9,8,.12)}
+    .terminal-lock span{color:#e45a4e;margin-left:10px;font-size:8px}
+    .terminal-lock:hover,.terminal-lock:focus-visible{background:#3a100d;border-color:#f06b5e;outline:1px solid rgba(240,107,94,.35)}
+    .terminal-lock:disabled{opacity:.55;cursor:default}
+    .terminal-timing-help{margin-top:8px;color:#776b65;font-size:7px;letter-spacing:.12em;text-align:center}
+    .terminal-track.is-miss{animation:terminalError .22s linear 1}
+    .terminal-track.is-hit{box-shadow:0 0 22px rgba(235,65,52,.65),inset 0 0 16px rgba(235,65,52,.35)}
     .terminal-controls-hint span{color:#b50908;padding:0 7px}
-    @media(max-width:600px){.terminal-frame{min-height:260px}.terminal-screen{padding:16px;font-size:10px}.terminal-puzzle{padding:0 16px 16px}.terminal-topbar{font-size:6px;padding:0 8px}.terminal-input-row button{padding:9px 7px}.terminal-status{font-size:7px}}
-    /* THE ROOM — visible prop activation, scene feedback and power state */
-    .room-box{transition:transform .45s,filter .35s,box-shadow .35s}
-    .room-box.is-powered{filter:contrast(1.12) saturate(1.2);box-shadow:0 24px 70px #000,0 0 42px rgba(181,9,8,.3),inset 0 0 45px rgba(181,9,8,.12)}
-    .room-box.is-powered:before{background:linear-gradient(90deg,transparent 49.8%,rgba(181,9,8,.28) 50%,transparent 50.2%),linear-gradient(180deg,transparent 49.8%,rgba(181,9,8,.22) 50%,transparent 50.2%),repeating-linear-gradient(0deg,transparent 0 38px,rgba(255,255,255,.04) 39px,transparent 40px)}
-    .room-prop{position:absolute;z-index:1;pointer-events:none;opacity:.34;filter:drop-shadow(0 0 3px rgba(181,9,8,.15));transition:opacity .35s,filter .35s,transform .35s}
-    .room-prop svg{display:block;width:100%;height:100%;overflow:visible}
-    .room-prop path,.room-prop circle,.room-prop ellipse,.room-prop rect,.room-prop line{stroke:#b98f87;stroke-width:2;fill:rgba(70,20,18,.5);vector-effect:non-scaling-stroke}
-    .room-prop.is-lit{opacity:1;filter:drop-shadow(0 0 9px rgba(235,55,43,.9));transform:translateY(-5px) scale(1.06)}
-    .room-prop-guitar{left:16%;top:20%;width:70px;height:132px;transform:rotate(-13deg)}
-    .room-prop-bass{right:17%;top:19%;width:60px;height:136px;transform:rotate(12deg)}
-    .room-prop-drums{left:39%;top:22%;width:145px;height:95px}
-    .room-prop-mic{right:39%;top:25%;width:45px;height:112px}
-    .room-object{z-index:3}
-    .room-object.is-found{background:rgba(80,12,10,.94);border-color:#f05a4d;color:#fff;box-shadow:0 0 22px rgba(235,55,43,.48),inset 0 0 12px rgba(181,9,8,.2)}
-    .room-object.is-found:after{content:" // RECOVERED";color:#f17a6e;font-size:7px}
-    .room-box.object-flash{animation:roomObjectFlash .48s ease-out}
-    .room-box.object-hit{animation:roomObjectHit .3s ease-out}
-    @keyframes roomObjectFlash{0%{filter:brightness(1)}28%{filter:brightness(1.9) saturate(1.8)}100%{filter:brightness(1.15)}}
-    @keyframes roomObjectHit{0%,100%{transform:translateX(0)}30%{transform:translateX(-4px)}70%{transform:translateX(4px)}}
-    .room-section.is-immersive .room-box{transform:rotateX(10deg) rotateY(-6deg) scale(1.07)}
-    .room-section.is-immersive .room-stage{height:min(62vh,520px)}
-    .room-section.is-immersive .room-box:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(0,0,0,.62) 100%);box-shadow:inset 0 0 65px #000}
-    .room-readout.is-updated{animation:roomReadout .45s ease-out}
-    @keyframes roomReadout{0%{opacity:.3;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}
+    @media(max-width:600px){.terminal-frame{min-height:260px}.terminal-screen{padding:16px;font-size:10px}.terminal-puzzle{padding:0 16px 16px}.terminal-topbar{font-size:6px;padding:0 8px}.terminal-input-row button{padding:9px 7px}.terminal-status{font-size:7px}.terminal-timing-label{font-size:7px}.terminal-track{height:34px}.terminal-lock{padding:14px}}
+    @media(prefers-reduced-motion:reduce){.terminal-led{animation:none!important}.terminal-frame.is-error,.terminal-frame.is-success,.terminal-track.is-miss{animation:none!important}}
 
-    .room-box.archive-complete .room-console-screen{color:#fff;background:radial-gradient(ellipse,rgba(190,35,28,.8),#080505 75%);box-shadow:0 0 34px rgba(235,55,43,.75);animation:roomPulse .7s ease-in-out infinite alternate}
-    .room-box.archive-complete .room-light{background:#ff7166;box-shadow:0 0 20px #ff392d}
-    .room-section.is-immersive .room-prop{filter:drop-shadow(0 0 8px rgba(181,9,8,.35))}
-    @media(prefers-reduced-motion:reduce){.terminal-led,.room-box.archive-complete .room-console-screen{animation:none!important}.terminal-frame.is-error,.terminal-frame.is-success,.room-box.object-flash,.room-box.object-hit{animation:none!important}}
+    /* Hidden 420 side-channel: revealed only by the terminal command. */
+    .secret-frequency{max-width:900px;margin:0 auto 54px;padding:26px clamp(18px,4vw,34px);position:relative;overflow:hidden;border:1px solid rgba(181,9,8,.52);background:linear-gradient(135deg,rgba(24,8,8,.94),rgba(7,7,7,.96));box-shadow:0 0 32px rgba(181,9,8,.12),inset 0 0 35px rgba(181,9,8,.06);font-family:"Courier New",monospace}
+    .secret-frequency[hidden]{display:none!important}
+    .secret-frequency:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(220,70,55,.12) 4px,transparent 5px)}
+    .secret-frequency.is-replaying{animation:secretSignalKick .7s steps(2,end)}
+    @keyframes secretSignalKick{0%,100%{transform:none;filter:none}18%{transform:translateX(-4px);filter:hue-rotate(-22deg)}36%{transform:translateX(5px);filter:contrast(1.7)}55%{transform:translateX(-2px);filter:brightness(1.6)}}
+    .secret-head{display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;color:#d65a50;font-size:9px;letter-spacing:.2em}
+    .secret-led{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#c31a13;box-shadow:0 0 10px #e52d22;animation:terminalBlink 1s steps(2,end) infinite}
+    .secret-title{position:relative;margin:22px 0 10px;color:#f0e5dc;font-size:clamp(22px,4vw,36px);font-weight:400;letter-spacing:.12em;text-shadow:0 0 18px rgba(181,9,8,.38)}
+    .secret-copy{position:relative;max-width:620px;color:#a99b91;font-size:11px;line-height:1.9;letter-spacing:.08em}
+    .secret-wave{height:54px;display:flex;align-items:center;gap:5px;margin:22px 0 18px;position:relative;overflow:hidden}
+    .secret-wave i{display:block;flex:1;min-width:2px;height:var(--h);background:linear-gradient(180deg,#ef7569,#7d1713);opacity:.78;box-shadow:0 0 9px rgba(181,9,8,.42);animation:secretWave .62s ease-in-out infinite alternate;animation-delay:var(--d)}
+    @keyframes secretWave{from{transform:scaleY(.28);opacity:.42}to{transform:scaleY(1);opacity:.95}}
+    .secret-replay{position:relative;padding:11px 16px;border:1px solid #8e3029;background:#160908;color:#e9e4dc;font:9px "Courier New",monospace;letter-spacing:.18em;cursor:pointer}
+    .secret-replay:hover,.secret-replay:focus-visible{background:#35100e;border-color:#ef6256;box-shadow:0 0 18px rgba(181,9,8,.25);outline:none}
+    .secret-foot{position:relative;margin-top:18px;color:#6e625d;font-size:8px;letter-spacing:.16em}
+    @media(max-width:600px){.secret-frequency{margin-left:14px;margin-right:14px;padding:22px 17px}.secret-head{font-size:7px}.secret-copy{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){.secret-frequency.is-replaying,.secret-led,.secret-wave i{animation:none!important}}
+
+
+    .lost-transmission{position:relative;margin:34px 0 28px;padding:22px 0 8px;border-top:1px solid rgba(181,9,8,.35);font-family:"Courier New",monospace}
+    .lost-kicker{color:#d65a50;font-size:9px;letter-spacing:.22em}
+    .lost-title{margin:10px 0 8px;color:#eee1d8;font-size:clamp(23px,4vw,36px);letter-spacing:.1em;font-weight:400;text-shadow:0 0 18px rgba(181,9,8,.28)}
+    .lost-desc{max-width:680px;color:#a99b91;font-size:11px;line-height:1.8;letter-spacing:.05em}
+    .lost-select{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+    .lost-fighter{display:flex;align-items:center;gap:12px;min-width:220px;padding:10px 14px;border:1px solid #4b2925;background:#0b0909;color:#ddd;cursor:pointer;text-align:left;font:10px "Courier New",monospace;letter-spacing:.12em}
+    .lost-fighter img{width:62px;height:68px;object-fit:contain;image-rendering:pixelated}
+    .lost-fighter[aria-pressed=true]{border-color:#d94b40;background:#210c0b;box-shadow:0 0 18px rgba(181,9,8,.2)}
+    .lost-game-shell{position:relative;border:1px solid #74312b;background:#050505;box-shadow:0 0 28px rgba(181,9,8,.12);overflow:hidden}
+    .lost-hud{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;color:#d66b60;background:#100707;font-size:9px;letter-spacing:.14em}
+    #lostCanvas{display:block;width:100%;height:auto;aspect-ratio:16/7;background:#080809;image-rendering:pixelated;touch-action:none}
+    .lost-overlay{position:absolute;inset:36px 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:20px;text-align:center;background:rgba(0,0,0,.72);color:#eee;font:11px "Courier New",monospace;letter-spacing:.14em}
+    .lost-overlay[hidden]{display:none}
+    .lost-overlay strong{font-size:clamp(18px,3vw,27px);color:#e45a50;letter-spacing:.12em}
+    .lost-start{padding:11px 18px;border:1px solid #a33b32;background:#210b0a;color:#eee;font:10px "Courier New",monospace;letter-spacing:.16em;cursor:pointer}
+    .lost-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .lost-help{color:#897c75;font-size:9px;line-height:1.7}
+    .lost-pad{display:flex;gap:6px;flex-wrap:wrap}
+    .lost-pad button{min-width:48px;min-height:42px;padding:8px;border:1px solid #57302c;background:#100909;color:#e8d8d1;font:9px "Courier New",monospace;touch-action:none}
+    .lost-pad button:active,.lost-pad button.active{background:#671b17;border-color:#ef6659}
+    @media(max-width:600px){.lost-fighter{flex:1;min-width:135px;padding:8px}.lost-fighter img{width:48px;height:58px}.lost-hud{font-size:7px}.lost-pad{width:100%;justify-content:space-between}.lost-pad button{flex:1;min-width:0}}
+
+
+    /* Right-side retractable Spotify console */
+    .spotify-section{position:fixed!important;z-index:10020;top:0;right:0;bottom:0;width:min(430px,92vw);max-width:100%;height:100vh;height:100dvh;margin:0!important;padding:0!important;display:block!important;opacity:1!important;transform:translateX(105%)!important;visibility:hidden;pointer-events:none;transition:transform .42s cubic-bezier(.2,.8,.2,1),visibility .42s;overflow-y:auto;overscroll-behavior:contain;background:rgba(5,5,6,.96);border-left:1px solid rgba(181,9,8,.55);box-shadow:-22px 0 65px rgba(0,0,0,.62)}
+    .spotify-section.is-visible{display:block!important;animation:none!important}
+    .spotify-section.drawer-open{transform:translateX(0)!important;visibility:visible;pointer-events:auto}
+    .spotify-inner{min-height:100%;padding:clamp(22px,4vw,34px) 22px 30px!important;border:0!important;background:linear-gradient(145deg,rgba(49,9,8,.42),rgba(8,8,9,.98) 42%,rgba(15,12,12,.98))!important;box-shadow:none!important}
+    .spotify-heading-row{align-items:flex-start!important}
+    .spotify-frame-wrap iframe{min-height:440px!important}
+    .spotify-drawer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+    .spotify-drawer-close,.spotify-drawer-trigger{border:1px solid rgba(181,9,8,.65);background:rgba(12,8,8,.96);color:#e8d8ce;font:9px "Courier New",monospace;letter-spacing:.16em;cursor:pointer;box-shadow:0 0 18px rgba(181,9,8,.12)}
+    .spotify-drawer-close{padding:10px 12px}
+    .spotify-drawer-trigger{position:fixed;z-index:10021;right:0;top:46%;transform:translateY(-50%);writing-mode:vertical-rl;padding:18px 12px;border-right:0;display:none}
+    .spotify-drawer-trigger.is-ready{display:block;animation:spotifyTabIn .45s ease both}
+    .spotify-drawer-trigger:hover,.spotify-drawer-close:hover{background:#35100e;border-color:#ef6256;color:#fff}
+    .spotify-drawer-trigger .spotify-tab-led{display:inline-block;width:6px;height:6px;margin-bottom:8px;border-radius:50%;background:#c93229;box-shadow:0 0 9px #e13b31}
+    body.spotify-drawer-active .spotify-drawer-trigger{opacity:0;pointer-events:none}
+    .spotify-section.drawer-open~.spotify-drawer-trigger{right:min(430px,92vw)}
+    .spotify-scrim{position:fixed;inset:0;z-index:10019;background:rgba(0,0,0,.48);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+    .spotify-scrim.is-active{opacity:1;visibility:visible}
+    @keyframes spotifyTabIn{from{opacity:0;transform:translate(20px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
+    @media(max-width:600px){
+      .spotify-section{width:min(94vw,430px)}
+      .spotify-inner{padding:20px 15px 26px!important}
+      .spotify-heading-row{flex-direction:column!important}
+      .spotify-frame-wrap iframe{min-height:440px!important}
+      .spotify-drawer-trigger{top:auto;bottom:18%;transform:none;padding:15px 10px}
+      .spotify-drawer-trigger.is-ready{animation:none}
+    }
+    @media(prefers-reduced-motion:reduce){.spotify-section,.spotify-scrim{transition:none}.spotify-drawer-trigger.is-ready{animation:none}}
+
 </style>
 </head>
 <body>
@@ -573,17 +610,26 @@
               <button type="submit" id="terminalSubmit">EXECUTE ↵</button>
             </div>
           </form>
+          <div class="terminal-timing" id="terminalTiming" hidden>
+            <div class="terminal-timing-label"><span>SYNC WINDOW // LOCK THE SIGNAL</span><span id="terminalSyncCount">LOCKS 0 / 3</span></div>
+            <div class="terminal-track" id="terminalTrack" aria-label="Ruchomy sygnał — zatrzymaj go w czerwonym polu">
+              <div class="terminal-target" id="terminalTarget"></div>
+              <div class="terminal-marker" id="terminalMarker"></div>
+            </div>
+            <button class="terminal-lock" id="terminalLock" type="button">LOCK SIGNAL <span>SPACE</span></button>
+            <div class="terminal-timing-help">ZATRZYMAJ RUCHOMY ZNACZNIK W POLU SYNCHRONIZACJI</div>
+          </div>
           <div class="terminal-feedback" id="terminalFeedback" aria-live="polite">AWAITING INPUT...</div>
           <button class="terminal-hint" id="terminalHint" type="button">REQUEST HINT</button>
         </div>
       </div>
-      <div class="terminal-controls-hint">SOLVE THE THREE LAYERS <span>•</span> RESTORE THE ARCHIVE <span>•</span> AUDIO TRANSMISSION ACTIVE</div>
+      <div class="terminal-controls-hint">DECODE THE SEQUENCES <span>•</span> LOCK THE SIGNAL <span>•</span> RESTORE THE ARCHIVE</div>
       <div class="entry-actions breach-actions">
         <button class="enter-button" id="enterButton" type="button">INITIALIZE TERMINAL</button>
         <button class="skip-intro-button" id="skipIntroButton" type="button" data-pl="POMIŃ ZAGADKĘ ↗" data-en="BYPASS TERMINAL ↗" data-nl="TERMINAL OMZEILEN ↗" data-fr="CONTOURNER LE TERMINAL ↗" data-uk="ПРОПУСТИТИ ТЕРМІНАЛ ↗" data-cs="PŘESKOČIT TERMINÁL ↗" data-de="TERMINAL ÜBERSPRINGEN ↗" data-sv="HOPPA ÖVER TERMINALEN ↗">POMIŃ ZAGADKĘ ↗</button>
         <button class="skip-intro-button breach-continue" id="breachContinue" type="button" hidden>ENTER THE SITE ↗</button>
       </div>
-      <div class="breach-footnote">3 ENCRYPTION LAYERS // ONE CLASSIFIED ARCHIVE</div>
+      <div class="breach-footnote">3 LOGIC LAYERS // 3 PRECISION LOCKS // ONE CLASSIFIED ARCHIVE</div>
     </div>
   </section>
   <div class="topline"></div>
@@ -595,6 +641,10 @@
 
   <section class="spotify-section" id="spotifyPlayer" aria-labelledby="spotifyHeading" aria-hidden="true">
     <div class="spotify-inner">
+      <div class="spotify-drawer-top">
+        <span class="spotify-kicker" style="margin:0">AUDIO CONSOLE // 420 MHz</span>
+        <button class="spotify-drawer-close" id="spotifyDrawerClose" type="button" aria-label="Zamknij odtwarzacz">CLOSE ✕</button>
+      </div>
       <div class="spotify-kicker" data-pl="TRANSMISJA ZAKOŃCZONA · ODTWARZACZ ONLINE" data-en="TRANSMISSION COMPLETE · PLAYER ONLINE" data-nl="TRANSMISSIE VOLTOOID · SPELER ONLINE" data-fr="TRANSMISSION TERMINÉE · LECTEUR EN LIGNE" data-uk="ТРАНСЛЯЦІЮ ЗАВЕРШЕНО · ПЛЕЄР ОНЛАЙН" data-cs="PŘENOS DOKONČEN · PŘEHRÁVAČ ONLINE" data-de="ÜBERTRAGUNG BEENDET · PLAYER ONLINE" data-sv="SÄNDNING KLAR · SPELARE ONLINE">TRANSMISJA ZAKOŃCZONA · ODTWARZACZ ONLINE</div>
       <div class="spotify-heading-row">
         <div>
@@ -608,6 +658,12 @@
       </div>
     </div>
   </section>
+
+
+  <div class="spotify-scrim" id="spotifyScrim" aria-hidden="true"></div>
+  <button class="spotify-drawer-trigger" id="spotifyDrawerTrigger" type="button" aria-controls="spotifyPlayer" aria-expanded="false">
+    <span class="spotify-tab-led" aria-hidden="true"></span> WYROK // AUDIO
+  </button>
 
   <nav class="site-nav" aria-label="Nawigacja główna">
     <a href="#bio">Bio</a>
@@ -713,34 +769,61 @@
     </a>
   </nav>
 
+
+  <section class="secret-frequency" id="secretFrequency" aria-label="Ukryta transmisja" hidden>
+    <div class="secret-head">
+      <span><i class="secret-led" aria-hidden="true"></i>CHANNEL 420 // SIDE FREQUENCY</span>
+      <span>UNLISTED SIGNAL</span>
+    </div>
+    <h2 class="secret-title" data-pl="CZĘSTOTLIWOŚĆ ODNALEZIONA." data-en="FREQUENCY FOUND." data-nl="FREQUENTIE GEVONDEN." data-fr="FRÉQUENCE TROUVÉE." data-de="FREQUENZ GEFUNDEN." data-cs="FREKVENCE NALEZENA." data-sv="FREKVENS HITTAD." data-uk="ЧАСТОТУ ЗНАЙДЕНО.">CZĘSTOTLIWOŚĆ ODNALEZIONA.</h2>
+    <p class="secret-copy" data-pl="Dobra robota. Znalazłeś boczny kanał. Oficjalnie nie ma tu nic do zobaczenia. Nieoficjalnie — podkręć wzmacniacz i zostań chwilę." data-en="Good work. You found the side channel. Officially, there is nothing to see here. Unofficially — turn the amp up and stay a while." data-nl="Goed gedaan. Je hebt het zijkanaal gevonden. Officieel is hier niets te zien. Onofficieel — zet de versterker harder en blijf even." data-fr="Bien joué. Vous avez trouvé le canal latéral. Officiellement, il n'y a rien à voir ici. Officieusement — montez l'ampli et restez un peu." data-de="Gut gemacht. Du hast den Seitenkanal gefunden. Offiziell gibt es hier nichts zu sehen. Inoffiziell — dreh den Verstärker auf und bleib kurz." data-cs="Dobrá práce. Našel jsi vedlejší kanál. Oficiálně tu není nic k vidění. Neoficiálně — zesilovač nahlas a chvíli zůstaň." data-sv="Bra jobbat. Du hittade sidokanalen. Officiellt finns inget att se här. Inofficiellt — skruva upp förstärkaren och stanna en stund." data-uk="Гарна робота. Ти знайшов бічний канал. Офіційно тут нічого немає. Неофіційно — додай гучності й залишайся трохи.">Dobra robota. Znalazłeś boczny kanał. Oficjalnie nie ma tu nic do zobaczenia. Nieoficjalnie — podkręć wzmacniacz i zostań chwilę.</p>
+    <div class="secret-wave" aria-hidden="true">
+      <i style="--h:18%;--d:-.1s"></i><i style="--h:42%;--d:-.4s"></i><i style="--h:76%;--d:-.2s"></i><i style="--h:34%;--d:-.5s"></i><i style="--h:92%;--d:-.3s"></i><i style="--h:48%;--d:-.1s"></i><i style="--h:68%;--d:-.6s"></i><i style="--h:28%;--d:-.2s"></i><i style="--h:84%;--d:-.4s"></i><i style="--h:40%;--d:-.3s"></i><i style="--h:62%;--d:-.1s"></i><i style="--h:24%;--d:-.5s"></i><i style="--h:74%;--d:-.2s"></i><i style="--h:38%;--d:-.4s"></i><i style="--h:88%;--d:-.3s"></i><i style="--h:30%;--d:-.1s"></i><i style="--h:58%;--d:-.6s"></i><i style="--h:20%;--d:-.2s"></i><i style="--h:80%;--d:-.5s"></i><i style="--h:46%;--d:-.3s"></i>
+    </div>
+    <button class="secret-replay" id="secretReplay" type="button" data-pl="PONÓW ZAKŁÓCENIE ↗" data-en="REPLAY INTERFERENCE ↗">PONÓW ZAKŁÓCENIE ↗</button>
+
+    <section class="lost-transmission" id="lostTransmission" aria-label="The Lost Transmission">
+      <div class="lost-kicker">05 // CLASSIFIED SIDE-SCROLLING COMBAT</div>
+      <h3 class="lost-title">THE LOST TRANSMISSION</h3>
+      <p class="lost-desc">Mały brawler 2D. Wybierz postać i przedzieraj się przez postapokaliptyczne pustkowia. Świat generuje się bez końca — transmisja nie ma końca.</p>
+      <div class="lost-select" role="group" aria-label="Wybór postaci">
+        <button class="lost-fighter" type="button" data-fighter="guitarist" aria-pressed="true">
+          <img src="assets/fighter-guitarist.png" alt="Gitarzysta"/>
+          <span>01 / GUITARIST</span>
+        </button>
+        <button class="lost-fighter" type="button" data-fighter="vocalist" aria-pressed="false">
+          <img src="assets/fighter-vocalist.png" alt="Wokalista"/>
+          <span>02 / VOCALIST</span>
+        </button>
+      </div>
+      <div class="lost-game-shell">
+        <div class="lost-hud"><span id="lostHealth">VITALS ♥♥♥</span><span id="lostDistance">DISTANCE 0000 M</span><span id="lostScore">KILLS 000</span></div>
+        <canvas id="lostCanvas" width="960" height="420" aria-label="The Lost Transmission – arena gry"></canvas>
+        <div class="lost-overlay" id="lostOverlay">
+          <strong id="lostOverlayTitle">TRANSMISSION LOST</strong>
+          <span id="lostOverlayText">WYBIERZ POSTAĆ I ROZPOCZNIJ PRZEBIJANIE SIĘ PRZEZ PUSTKOWIA.</span>
+          <button class="lost-start" id="lostStart" type="button">START TRANSMISSION</button>
+        </div>
+      </div>
+      <div class="lost-controls">
+        <div class="lost-help">A / D lub ← / →: ruch · J: pięść · K: kopnięcie<br>S / ↓: kucanie · W / ↑ / SPACE: skok</div>
+        <div class="lost-pad" aria-label="Sterowanie dotykowe">
+          <button type="button" data-action="left">◀</button><button type="button" data-action="right">▶</button>
+          <button type="button" data-action="punch">PUNCH</button><button type="button" data-action="kick">KICK</button>
+          <button type="button" data-action="crouch">CROUCH</button><button type="button" data-action="jump">JUMP</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="secret-foot">420.000 MHz // NO RECORD // NO TRACE</div>
+  </section>
+
   <section class="contact" id="contact" aria-label="Kontakt">
     <h2 data-pl="04 / Kontakt" data-nl="04 / Contact" data-fr="04 / Contact" data-uk="04 / Контакт" data-cs="04 / Kontakt" data-de="04 / Kontakt" data-sv="04 / Kontakt" data-en="04 / Contact">04 / Kontakt</h2>
     <div class="contact-list">
       <a href="tel:+48503977018"><span class="contact-symbol" aria-hidden="true">✆</span>+48 503 977 018</a>
       <a href="mailto:radek_wyrock@o2.pl"><span class="contact-symbol" aria-hidden="true">✉</span>radek_wyrock@o2.pl</a>
     </div>
-  </section>
-  <section class="room-section" id="the-room" aria-labelledby="roomTitle">
-    <div class="room-kicker">OPTIONAL EXPERIENCE // CLASSIFIED AREA</div>
-    <h2 class="room-title" id="roomTitle">THE ROOM</h2>
-    <p class="room-desc">Nie każda transmisja prowadzi do wyjścia. Wejdź do pomieszczenia kontrolnego i sprawdź, co zostało po ostatniej sesji.</p>
-    <div class="room-stage" aria-label="Interaktywne pomieszczenie kontrolne">
-      <div class="room-box">
-        <div class="room-ceiling"></div>
-        <div class="room-prop room-prop-guitar" data-prop="guitar" aria-hidden="true"><svg viewBox="0 0 80 150"><path d="M37 18L42 18L45 75L51 84L48 100L38 110L27 105L22 95L26 82L33 75Z"/><path d="M37 18L42 18L44 4L35 4Z"/><path d="M34 14L43 14M34 22L43 22M35 30L44 30M35 38L44 38M36 46L45 46M36 54L45 54M37 62L46 62M28 90L47 90M27 96L47 96"/><circle cx="37" cy="91" r="3"/><circle cx="43" cy="99" r="2"/></svg></div>
-        <div class="room-prop room-prop-bass" data-prop="bass" aria-hidden="true"><svg viewBox="0 0 70 150"><path d="M31 17L38 17L40 78L47 88L44 103L34 111L23 104L20 93L25 81Z"/><path d="M31 17L38 17L40 4L30 4Z"/><path d="M29 14L40 14M29 25L40 25M30 38L41 38M30 51L41 51M31 64L42 64M31 76L42 76M25 92L44 92M24 99L44 99"/></svg></div>
-        <div class="room-prop room-prop-drums" data-prop="drums" aria-hidden="true"><svg viewBox="0 0 160 110"><circle cx="80" cy="60" r="31"/><circle cx="80" cy="60" r="24"/><circle cx="39" cy="35" r="18"/><circle cx="122" cy="35" r="18"/><path d="M80 91V105M49 49L40 101M111 49L120 101M20 17H58M103 17H142"/></svg></div>
-        <div class="room-prop room-prop-mic" data-prop="mic" aria-hidden="true"><svg viewBox="0 0 50 130"><rect x="17" y="5" width="16" height="43" rx="8"/><path d="M12 30V42Q12 60 25 60Q38 60 38 42V30M25 60V112M13 112H37M25 60L12 77M25 60L38 77"/></svg></div>
-        <div class="room-console"><span class="room-light"></span><div class="room-console-screen" id="roomScreenText">NO SIGNAL<br>AWAITING INPUT</div><span class="room-light"></span></div>
-        <button class="room-object" data-object="guitar" type="button" aria-pressed="false">GUITAR // 01</button>
-        <button class="room-object" data-object="bass" type="button" aria-pressed="false">BASS // 02</button>
-        <button class="room-object" data-object="drums" type="button" aria-pressed="false">DRUMS // 03</button>
-        <button class="room-object" data-object="mic" type="button" aria-pressed="false">VOICE // 04</button>
-        <div class="room-console-label">WYROK CONTROL UNIT // 1983—????</div>
-      </div>
-    </div>
-    <div class="room-readout" id="roomReadout" aria-live="polite"><strong>ARCHIVE LOCKED</strong> — Wybierz jeden z obiektów w pomieszczeniu, aby odzyskać fragment transmisji.</div>
-    <button class="room-enter" id="roomEnter" type="button">INITIALIZE ROOM ↗</button>
   </section>
   <footer><span>© <span id="year">2026</span> · All noise reserved</span><span data-pl="Niezależnie / Underground" data-nl="Onafhankelijk / Underground" data-fr="Indépendant / Underground" data-uk="Незалежний / Андеграунд" data-cs="Nezávislí / Underground" data-de="Unabhängig / Underground" data-sv="Oberoende / Underground" data-en="Independent / Underground">Niezależnie / Underground</span></footer>
 
@@ -804,6 +887,7 @@
     const audio = document.getElementById('wyrokAudio');
     const toggle = document.getElementById('soundToggle');
     const volumeSlider = document.getElementById('volumeSlider');
+    const volumeLabel = document.querySelector('.volume-label');
     const icon = document.getElementById('soundIcon');
     const state = document.getElementById('soundState');
     const canvas = document.getElementById('soundViz');
@@ -814,6 +898,7 @@
     volumeSlider.addEventListener('input', () => {
       const level = Number(volumeSlider.value);
       audio.volume = level / 100;
+      window.dispatchEvent(new CustomEvent('wyrok:volume', {detail:{level:level/100}}));
       volumeSlider.style.background = `linear-gradient(90deg,#b50908 0%,#b50908 ${level}%,#443331 ${level}%,#443331 100%)`;
       volumeSlider.setAttribute('aria-valuetext', `${level} procent`);
       volumeSlider.title = `Głośność: ${level}%`;
@@ -879,12 +964,14 @@
       audio.pause();
       audio.currentTime = audio.duration || 0;
       state.textContent = 'SPOTIFY READY';
+      if (volumeLabel) volumeLabel.textContent = 'SFX';
+      const volumeControl = document.querySelector('.volume-control');
+      if (volumeControl) volumeControl.setAttribute('aria-label','Głośność efektów dźwiękowych');
       soundDock.classList.add('intro-complete');
       spotifyPlayer.classList.add('is-visible');
       spotifyPlayer.setAttribute('aria-hidden', 'false');
-      if (window.matchMedia('(max-width: 600px)').matches) {
-        window.setTimeout(() => spotifyPlayer.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'}), 250);
-      }
+      const drawerTrigger=document.getElementById('spotifyDrawerTrigger');
+      if(drawerTrigger)drawerTrigger.classList.add('is-ready');
     }
 
     function enterSite(){
@@ -920,6 +1007,24 @@
       revealSpotify();
     });
     const spotifyPlayer = document.getElementById('spotifyPlayer');
+    const spotifyDrawerTrigger=document.getElementById('spotifyDrawerTrigger');
+    const spotifyDrawerClose=document.getElementById('spotifyDrawerClose');
+    const spotifyScrim=document.getElementById('spotifyScrim');
+    function setSpotifyDrawer(open){
+      if(!spotifyPlayer||!spotifyDrawerTrigger)return;
+      spotifyPlayer.classList.toggle('drawer-open',open);
+      spotifyDrawerTrigger.setAttribute('aria-expanded',String(open));
+      if(spotifyScrim)spotifyScrim.classList.toggle('is-active',open);
+      document.body.classList.toggle('spotify-drawer-active',open);
+      if(open&&window.spotifyController&&typeof window.spotifyController.loadUri==='function'){
+        // Keep the existing embed instance; opening the drawer must not restart playback.
+      }
+    }
+    if(spotifyDrawerTrigger)spotifyDrawerTrigger.addEventListener('click',()=>setSpotifyDrawer(!spotifyPlayer.classList.contains('drawer-open')));
+    if(spotifyDrawerClose)spotifyDrawerClose.addEventListener('click',()=>setSpotifyDrawer(false));
+    if(spotifyScrim)spotifyScrim.addEventListener('click',()=>setSpotifyDrawer(false));
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&spotifyPlayer&&spotifyPlayer.classList.contains('drawer-open'))setSpotifyDrawer(false);});
+
     enterButton.addEventListener('click', async () => {
       if (entered || window.wyrokBreachRunning) return;
       window.dispatchEvent(new CustomEvent('wyrok:breach-start'));
@@ -1086,7 +1191,8 @@
   update();
 })();
 </script>
-\n<script>
+
+<script>
 (() => {
   const grid = document.querySelector('#bioArchive');
   const button = document.querySelector('#bioNext');
@@ -1113,7 +1219,8 @@
   });
 })();
 </script>
-\n
+
+
   <script>
   (() => {
     const frame = document.getElementById('wyrokClipFrame');
@@ -1204,7 +1311,7 @@
 
 
   <script>
-  // CLASSIFIED TERMINAL — three-layer interactive signal puzzle.
+  // CLASSIFIED TERMINAL — three logic layers followed by a precision timing lock.
   (() => {
     const start = document.getElementById('enterButton');
     const skip = document.getElementById('skipIntroButton');
@@ -1219,15 +1326,38 @@
     const feedback = document.getElementById('terminalFeedback');
     const hintButton = document.getElementById('terminalHint');
     const status = document.getElementById('terminalStatus');
-    if (!start || !frame || !form) return;
+    const timing = document.getElementById('terminalTiming');
+    const track = document.getElementById('terminalTrack');
+    const target = document.getElementById('terminalTarget');
+    const marker = document.getElementById('terminalMarker');
+    const lockButton = document.getElementById('terminalLock');
+    const syncCount = document.getElementById('terminalSyncCount');
+    if (!start || !frame || !form || !timing || !track || !target || !marker || !lockButton) return;
 
     const layers = [
-      {label:'ENCRYPTION LAYER 01 / 03', question:'SIGNAL PATTERN: 02 · 04 · 08 · 16 · ?', answer:['32'], hint:'Each value is multiplied by two. Find the next frequency block.', clue:'FREQUENCY DOUBLING CONFIRMED // BLOCK 32 RECOVERED.'},
-      {label:'ENCRYPTION LAYER 02 / 03', question:'PULSE SEQUENCE: 01 · 02 · 04 · 07 · 11 · ?', answer:['16'], hint:'The gaps grow by one each time: +1, +2, +3, +4...', clue:'PULSE INTERVAL RESTORED // BLOCK 16 RECOVERED.'},
-      {label:'ENCRYPTION LAYER 03 / 03', question:'MEMORY TRACE: 01 · 01 · 02 · 03 · 05 · ?', answer:['8','08'], hint:'Each number is the sum of the two previous numbers.', clue:'MEMORY TRACE REBUILT // BLOCK 08 RECOVERED.'}
+      {label:'ENCRYPTION LAYER 01 / 03', question:'SIGNAL PATTERN: 02 · 04 · 08 · 16 · ?', answer:['32'], hint:'Each value is multiplied by two. Find the next frequency block.', clue:'FREQUENCY DOUBLING CONFIRMED // BLOCK 32 RECOVERED.', zone: {left:38,width:24,speed:.28}},
+      {label:'ENCRYPTION LAYER 02 / 03', question:'PULSE SEQUENCE: 01 · 02 · 04 · 07 · 11 · ?', answer:['16'], hint:'The gaps grow by one each time: +1, +2, +3, +4...', clue:'PULSE INTERVAL RESTORED // BLOCK 16 RECOVERED.', zone: {left:62,width:18,speed:.37}},
+      {label:'ENCRYPTION LAYER 03 / 03', question:'MEMORY TRACE: 01 · 01 · 02 · 03 · 05 · ?', answer:['8','08'], hint:'Each number is the sum of the two previous numbers.', clue:'MEMORY TRACE REBUILT // BLOCK 08 RECOVERED.', zone: {left:22,width:14,speed:.46}}
     ];
     let layer=0, attempts=0, started=false, unlocked=false, audioCtx=null;
+    let challengeActive=false, rafId=0, challengeStart=0, markerPosition=0, syncLocks=0, misses=0, challengeStartTimer=0;
     const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const secretSegment=document.getElementById('secretFrequency');
+    const secretReplay=document.getElementById('secretReplay');
+    let sfxVolume=.42, secretUnlocked=false;
+    window.addEventListener('wyrok:volume',event=>{if(event.detail&&Number.isFinite(event.detail.level))sfxVolume=Math.max(0,Math.min(1,event.detail.level));});
+
+    function revealSecret(){
+      if(secretUnlocked||!secretSegment)return;
+      secretUnlocked=true;
+      secretSegment.hidden=false;
+      secretSegment.setAttribute('aria-hidden','false');
+      appendLine('> SIDE CHANNEL 420 DETECTED.','terminal-muted');
+      appendLine('> UNLISTED FREQUENCY UNLOCKED // 420.000 MHz.');
+      pulse('is-success');
+      tone(110,.28,'sawtooth',.055);tone(220,.22,'triangle',.045);tone(330,.34,'sawtooth',.04);
+      window.dispatchEvent(new CustomEvent('wyrok:secret-unlocked'));
+    }
 
     function tone(freq=220, duration=.16, type='sawtooth', volume=.045){
       try{
@@ -1239,7 +1369,7 @@
         osc.type=type;osc.frequency.setValueAtTime(freq,now);
         osc.frequency.exponentialRampToValueAtTime(Math.max(45,freq*.72),now+duration);
         filter.type='lowpass';filter.frequency.value=2600;
-        gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+        gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume*sfxVolume,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
         osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+duration+.025);
       }catch(e){}
     }
@@ -1251,34 +1381,101 @@
       void frame.offsetWidth;frame.classList.add(kind);
       if(!reduceMotion)window.setTimeout(()=>frame.classList.remove(kind),650);
     }
+    function stopChallenge(){
+      challengeActive=false;
+      if(challengeStartTimer){clearTimeout(challengeStartTimer);challengeStartTimer=0;}
+      if(rafId)cancelAnimationFrame(rafId);
+      rafId=0;lockButton.disabled=true;
+    }
     function showLayer(){
       const item=layers[layer];
       stageLabel.textContent=item.label;
       question.textContent=item.question;
       feedback.textContent='AWAITING INPUT...';
       feedback.className='terminal-feedback';
+      form.hidden=false;timing.hidden=true;hintButton.hidden=false;
       input.value='';input.disabled=false;
-      hintButton.disabled=false;hintButton.textContent='REQUEST HINT [-1]';
+      hintButton.disabled=false;hintButton.textContent='REQUEST HINT';
       input.focus();
+    }
+    function animateMarker(now){
+      if(!challengeActive)return;
+      const width=track.clientWidth;
+      const markerWidth=marker.offsetWidth||5;
+      const range=Math.max(1,width-markerWidth);
+      const speed=layers[layer].zone.speed;
+      const phase=((now-challengeStart)*speed)%(range*2);
+      markerPosition=phase<=range?phase:(range*2-phase);
+      marker.style.left=markerPosition+'px';
+      rafId=requestAnimationFrame(animateMarker);
+    }
+    function startTimingChallenge(){
+      const item=layers[layer];
+      form.hidden=true;hintButton.hidden=true;timing.hidden=false;
+      track.classList.remove('is-hit','is-miss');
+      stageLabel.textContent='SYNCHRONIZATION LOCK // '+String(layer+1).padStart(2,'0')+' / 03';
+      question.textContent='SIGNAL UNSTABLE. STOP THE MOVING TRACE INSIDE THE RED WINDOW.';
+      feedback.textContent='TIMING WINDOW ACTIVE // PRESS SPACE OR LOCK SIGNAL.';
+      feedback.className='terminal-feedback';
+      target.style.left=item.zone.left+'%';
+      target.style.width=item.zone.width+'%';
+      marker.style.left='0px';
+      lockButton.disabled=false;
+      challengeActive=true;
+      challengeStart=performance.now();
+      if(rafId)cancelAnimationFrame(rafId);
+      rafId=requestAnimationFrame(animateMarker);
+      tone(146.83,.18,'sawtooth',.035);tone(293.66,.12,'triangle',.025);
+    }
+    function advanceLayer(){
+      syncLocks++;
+      syncCount.textContent='LOCKS '+syncLocks+' / 3';
+      appendLine('> SYNCHRONIZATION LOCK '+syncLocks+'/3 CONFIRMED.','terminal-muted');
+      tone(659.25,.12,'triangle',.045);tone(987.77,.2,'sawtooth',.035);
+      layer++;
+      if(layer>=layers.length)window.setTimeout(complete,450);
+      else window.setTimeout(showLayer,520);
+    }
+    function lockSignal(){
+      if(!challengeActive||unlocked)return;
+      const item=layers[layer].zone;
+      const trackWidth=track.clientWidth||1;
+      const markerCenter=(markerPosition+(marker.offsetWidth||5)/2)/trackWidth*100;
+      const hit=markerCenter>=item.left && markerCenter<=item.left+item.width;
+      if(hit){
+        stopChallenge();
+        track.classList.remove('is-miss');track.classList.add('is-hit');
+        feedback.textContent='SYNC LOCKED // SIGNAL STABILIZED.';
+        feedback.className='terminal-feedback is-success';
+        pulse('is-success');tone(440,.13,'triangle',.05);tone(660,.17,'sawtooth',.045);tone(880,.24,'triangle',.04);
+        window.setTimeout(()=>{track.classList.remove('is-hit');advanceLayer();},420);
+      }else{
+        misses++;
+        feedback.textContent='SYNC MISSED // RETRY THE LOCK. MISSES: '+misses;
+        feedback.className='terminal-feedback is-error';
+        track.classList.remove('is-miss');void track.offsetWidth;track.classList.add('is-miss');
+        pulse('is-error');tone(78,.2,'square',.05);
+      }
     }
     function initialize(){
       if(started||unlocked)return;
       started=true;start.hidden=true;
       status.textContent='AUTHENTICATION REQUIRED';
-      log.innerHTML='';
+      log.innerHTML='';syncLocks=0;misses=0;syncCount.textContent='LOCKS 0 / 3';
       appendLine('> INITIALIZING WYROK CONTROL UNIT...');
-      appendLine('> ENCRYPTED ARCHIVE FOUND.', 'terminal-muted');
+      appendLine('> ENCRYPTED ARCHIVE FOUND.','terminal-muted');
       appendLine('> THREE SECURITY LAYERS DETECTED.');
-      appendLine('> SOLVE EACH SEQUENCE TO RESTORE THE TRANSMISSION.');
+      appendLine('> SOLVE EACH SEQUENCE, THEN LOCK THE SIGNAL WITH PRECISE TIMING.');
       puzzle.hidden=false;
       showLayer();
       tone(82,.48,'sawtooth',.055);tone(164,.38,'triangle',.035);
     }
     function complete(){
-      unlocked=true;status.textContent='ARCHIVE ACCESS GRANTED';
+      stopChallenge();unlocked=true;status.textContent='ARCHIVE ACCESS GRANTED';
       puzzle.hidden=true;
       appendLine('> ALL ENCRYPTION LAYERS DECODED.','terminal-muted');
       appendLine('> ARCHIVE KEY: 32-16-08');
+      appendLine('> THREE SYNCHRONIZATION LOCKS CONFIRMED.');
       appendLine('> TRANSMISSION RESTORED. WELCOME TO WYROK.');
       const final=document.createElement('p');final.className='terminal-prompt';final.textContent='ACCESS GRANTED // _';log.appendChild(final);
       frame.classList.add('is-unlocked');pulse('is-success');
@@ -1288,17 +1485,23 @@
     }
     form.addEventListener('submit',event=>{
       event.preventDefault();
-      if(!started||unlocked)return;
+      if(!started||unlocked||challengeActive)return;
       const answer=input.value.trim().replace(/\s+/g,'');
+      if(answer==='420'){
+        revealSecret();
+        feedback.textContent='SIDE CHANNEL OPEN // RETURN TO PRIMARY AUTHENTICATION.';
+        feedback.className='terminal-feedback is-success';
+        input.value='';
+        input.focus();
+        return;
+      }
       if(!answer){feedback.textContent='INPUT REQUIRED.';feedback.className='terminal-feedback is-error';return;}
       const item=layers[layer];
       if(item.answer.includes(answer)){
-        attempts=0;feedback.textContent='ACCESS ACCEPTED // DECRYPTING...';feedback.className='terminal-feedback is-success';
+        attempts=0;feedback.textContent='ACCESS ACCEPTED // INITIATING SYNCHRONIZATION...';feedback.className='terminal-feedback is-success';
         appendLine('> '+item.clue,'terminal-muted');pulse('is-success');tone(523.25,.16,'triangle',.055);tone(783.99,.22,'sawtooth',.04);
         input.disabled=true;hintButton.disabled=true;
-        layer++;
-        if(layer>=layers.length){window.setTimeout(complete,550);}
-        else window.setTimeout(showLayer,620);
+        challengeStartTimer=window.setTimeout(()=>{challengeStartTimer=0;startTimingChallenge();},360);
       }else{
         attempts++;feedback.textContent='ACCESS DENIED // CHECK THE SEQUENCE.';feedback.className='terminal-feedback is-error';
         pulse('is-error');tone(92,.26,'square',.055);
@@ -1306,88 +1509,271 @@
         input.select();
       }
     });
+    if(secretReplay){
+      secretReplay.addEventListener('click',()=>{
+        if(secretSegment){
+          secretSegment.classList.remove('is-replaying');
+          void secretSegment.offsetWidth;
+          secretSegment.classList.add('is-replaying');
+          window.setTimeout(()=>secretSegment.classList.remove('is-replaying'),760);
+        }
+        tone(146.83,.18,'sawtooth',.05);tone(220,.22,'triangle',.045);tone(293.66,.3,'sawtooth',.04);
+      });
+    }
     hintButton.addEventListener('click',()=>{
-      if(!started||unlocked)return;
+      if(!started||unlocked||challengeActive)return;
       feedback.textContent='HINT: '+layers[layer].hint;
       feedback.className='terminal-feedback';
       hintButton.disabled=true;hintButton.textContent='HINT TRANSMITTED';
       tone(330,.12,'triangle',.025);
     });
+    lockButton.addEventListener('click',lockSignal);
+    document.addEventListener('keydown',event=>{
+      if(challengeActive&&event.code==='Space'){
+        event.preventDefault();lockSignal();
+      }
+    });
     start.addEventListener('click',initialize);
     cont.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('wyrok:breach-complete')));
     window.addEventListener('wyrok:breach-start',initialize);
-    skip.addEventListener('click',()=>{if(audioCtx&&audioCtx.state==='running')audioCtx.suspend();});
+    skip.addEventListener('click',()=>{stopChallenge();if(audioCtx&&audioCtx.state==='running')audioCtx.suspend();});
+    window.addEventListener('pagehide',stopChallenge);
   })();
 
 </script>
-  <script>
-  // THE ROOM — interactive instrument props, scene feedback and synthesized audio cues.
-  (() => {
-    const room=document.getElementById('the-room');
-    const box=room?.querySelector('.room-box');
-    const readout=document.getElementById('roomReadout');
-    const screen=document.getElementById('roomScreenText');
-    const enter=document.getElementById('roomEnter');
-    if(!room||!box||!readout||!screen||!enter)return;
-    const entries={
-      guitar:{title:'GUITAR // CHANNEL 01',message:'Odzyskano ślad riffu. Taśma jest uszkodzona, ale sygnał nadal pulsuje.',screen:'RIFF TRACE<br>FREQ: 440 HZ',notes:[110,164.81,220]},
-      bass:{title:'BASS // CHANNEL 02',message:'Niskie częstotliwości wskazują lokalizację starego archiwum prób.',screen:'LOW SIGNAL<br>FREQ: 82 HZ',notes:[82.41,110,164.81]},
-      drums:{title:'DRUMS // CHANNEL 03',message:'Sekwencja rytmiczna zapisana. Cztery uderzenia, potem cisza.',screen:'RHYTHM TRACE<br>4 / 4 // LOCKED',notes:[130.81,196,261.63]},
-      mic:{title:'VOICE // CHANNEL 04',message:'Ostatnia wiadomość: „To nie był koniec transmisji”.',screen:'VOICE CAPTURE<br>CHANNEL OPEN',notes:[220,329.63,440]}
-    };
-    const found=new Set();
-    let audioCtx=null, immersive=false, pulseTimer=0;
-    function playSignal(notes){
-      try{
-        const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-        if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();
-        const now=audioCtx.currentTime;
-        notes.forEach((freq,i)=>{
-          const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
-          osc.type=i===1?'triangle':'sawtooth';osc.frequency.setValueAtTime(freq,now+i*.085);
-          osc.frequency.exponentialRampToValueAtTime(freq*1.35,now+i*.085+.18);
-          filter.type='lowpass';filter.frequency.value=1800;
-          gain.gain.setValueAtTime(.0001,now+i*.085);gain.gain.linearRampToValueAtTime(.045,now+i*.085+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+i*.085+.24);
-          osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);osc.start(now+i*.085);osc.stop(now+i*.085+.26);
-        });
-      }catch(e){}
-    }
-    function scenePulse(kind){
-      box.classList.remove('object-flash','object-hit');void box.offsetWidth;box.classList.add(kind);
-      clearTimeout(pulseTimer);pulseTimer=setTimeout(()=>box.classList.remove(kind),600);
-      readout.classList.remove('is-updated');void readout.offsetWidth;readout.classList.add('is-updated');
-    }
-    document.querySelectorAll('.room-object').forEach(button=>{
-      button.addEventListener('click',()=>{
-        const key=button.dataset.object,item=entries[key];if(!item)return;
-        found.add(key);
-        button.classList.add('is-found');button.setAttribute('aria-pressed','true');
-        const prop=room.querySelector('[data-prop="'+key+'"]');prop?.classList.add('is-lit');
-        box.classList.add('is-powered');
-        screen.innerHTML=item.screen;
-        readout.innerHTML='<strong>'+item.title+'</strong> — '+item.message+' <span style="color:#e45a4e">['+found.size+'/4]</span>';
-        scenePulse('object-flash');playSignal(item.notes);
-        if(found.size===4){
-          readout.innerHTML+='<br><strong style="color:#e7a69c">ALL CHANNELS RECOVERED // ARCHIVE COMPLETE</strong>';
-          screen.innerHTML='ALL CHANNELS<br>ARCHIVE RESTORED';
-          box.classList.add('archive-complete');playSignal([110,164.81,220,329.63]);
-        }
-      });
-    });
-    enter.addEventListener('click',()=>{
-      immersive=!immersive;
-      room.classList.toggle('is-immersive',immersive);
-      box.classList.add('is-powered');
-      enter.textContent=immersive?'EXIT IMMERSIVE MODE':'ENTER IMMERSIVE MODE ↗';
-      readout.innerHTML=immersive
-        ?'<strong>ROOM INITIALIZED</strong> — Tryb immersyjny aktywny. Wybierz instrumenty, aby odzyskać cztery kanały transmisji.'
-        :'<strong>ROOM STANDARD MODE</strong> — Pomieszczenie pozostaje aktywne. Możesz nadal badać instrumenty.';
-      scenePulse('object-flash');playSignal(immersive?[82.41,123.47,164.81]:[164.81,123.47]);
-    });
-  })();
-
-</script>
+  
 
   <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+
+<script>
+(() => {
+  const canvas=document.getElementById('lostCanvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const W=960,H=420,ground=344;
+  const overlay=document.getElementById('lostOverlay');
+  const overlayTitle=document.getElementById('lostOverlayTitle');
+  const overlayText=document.getElementById('lostOverlayText');
+  const startBtn=document.getElementById('lostStart');
+  const healthEl=document.getElementById('lostHealth');
+  const distanceEl=document.getElementById('lostDistance');
+  const scoreEl=document.getElementById('lostScore');
+  const fighters={
+    guitarist:{src:'assets/fighter-guitarist.png',flip:false},
+    vocalist:{src:'assets/fighter-vocalist.png',flip:true}
+  };
+  const sprites={};
+  Object.entries(fighters).forEach(([key,data])=>{const im=new Image();im.src=data.src;sprites[key]=im;});
+  let selected='guitarist',running=false,last=0,raf=0,world=0,score=0,health=3,spawnTimer=1.2,hitFlash=0,gameAudio=null,sfx=.42;
+  const keys={left:false,right:false,crouch:false,jump:false,punch:false,kick:false};
+  const player={x:225,y:ground,w:86,h:112,vy:0,onGround:true,face:1,attack:'',attackT:0,cool:0,invuln:0,anim:0};
+  let enemies=[];
+  const rand=(n)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+  function sound(freq=110,dur=.1,type='sawtooth',vol=.035){
+    try{
+      gameAudio=gameAudio||new (window.AudioContext||window.webkitAudioContext)();
+      if(gameAudio.state==='suspended')gameAudio.resume();
+      const o=gameAudio.createOscillator(),g=gameAudio.createGain();
+      o.type=type;o.frequency.setValueAtTime(freq,gameAudio.currentTime);
+      o.frequency.exponentialRampToValueAtTime(Math.max(35,freq*.48),gameAudio.currentTime+dur);
+      g.gain.setValueAtTime(.0001,gameAudio.currentTime);g.gain.linearRampToValueAtTime(vol*sfx,gameAudio.currentTime+.008);g.gain.exponentialRampToValueAtTime(.0001,gameAudio.currentTime+dur);
+      o.connect(g);g.connect(gameAudio.destination);o.start();o.stop(gameAudio.currentTime+dur+.02);
+    }catch(e){}
+  }
+  window.addEventListener('wyrok:volume',e=>{if(e.detail&&Number.isFinite(e.detail.level))sfx=Math.max(0,Math.min(1,e.detail.level));});
+  function reset(){
+    world=0;score=0;health=3;spawnTimer=.8;hitFlash=0;enemies=[];
+    Object.assign(player,{x:225,y:ground,vy:0,onGround:true,face:1,attack:'',attackT:0,cool:0,invuln:0,anim:0});
+    updateHud();
+  }
+  function updateHud(){
+    healthEl.textContent='VITALS '+'♥'.repeat(health)+'♡'.repeat(3-health);
+    distanceEl.textContent='DISTANCE '+String(Math.floor(world/18)).padStart(4,'0')+' M';
+    scoreEl.textContent='KILLS '+String(score).padStart(3,'0');
+  }
+  function start(){
+    reset();running=true;overlay.hidden=true;last=performance.now();sound(95,.22,'sawtooth',.045);sound(190,.16,'triangle',.03);cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  }
+  function finish(){
+    running=false;overlay.hidden=false;overlayTitle.textContent='SIGNAL TERMINATED';
+    overlayText.textContent='DYSTANS '+Math.floor(world/18)+' M  //  ELIMINACJE '+score+' // SPRÓBUJ PONOWNIE';
+    startBtn.textContent='RESTART TRANSMISSION';sound(75,.5,'square',.055);
+  }
+  function triggerAttack(kind){
+    if(!running||player.cool>0)return;
+    player.attack=kind;player.attackT=kind==='kick'?.34:.25;player.cool=kind==='kick'?.48:.34;
+    sound(kind==='kick'?145:230,kind==='kick'?.16:.11,kind==='kick'?'sawtooth':'square',kind==='kick'?.05:.035);
+    const reach=kind==='kick'?100:76;
+    enemies.forEach(e=>{
+      if(!e.dead&&Math.abs(e.x-player.x)<reach&&Math.abs((e.y||ground)-player.y)<65){
+        e.hp-=1;e.stun=.24;e.x+=player.face*24;
+        if(e.hp<=0){e.dead=true;score++;sound(82,.2,'square',.045);}
+      }
+    });
+    updateHud();
+  }
+  function keyAction(code,down){
+    if(code==='ArrowLeft'||code==='KeyA')keys.left=down;
+    if(code==='ArrowRight'||code==='KeyD')keys.right=down;
+    if(code==='ArrowDown'||code==='KeyS')keys.crouch=down;
+    if(code==='KeyJ')keys.punch=down;
+    if(code==='KeyK')keys.kick=down;
+    if((code==='ArrowUp'||code==='KeyW'||code==='Space')&&down)keys.jump=true;
+  }
+  document.addEventListener('keydown',e=>{
+    if(!running)return;
+    if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Space'].includes(e.code))e.preventDefault();
+    if(e.repeat)return;
+    keyAction(e.code,true);
+    if(e.code==='KeyJ')triggerAttack('punch');
+    if(e.code==='KeyK')triggerAttack('kick');
+  });
+  document.addEventListener('keyup',e=>keyAction(e.code,false));
+  document.querySelectorAll('.lost-fighter').forEach(btn=>btn.addEventListener('click',()=>{
+    if(running)return;
+    selected=btn.dataset.fighter;
+    document.querySelectorAll('.lost-fighter').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    sound(260,.09,'triangle',.025);
+  }));
+  document.querySelectorAll('.lost-pad button').forEach(btn=>{
+    const action=btn.dataset.action;
+    const set=(on)=>{
+      if(action==='left')keys.left=on;
+      if(action==='right')keys.right=on;
+      if(action==='crouch')keys.crouch=on;
+      if(action==='jump'&&on)keys.jump=true;
+      if(action==='punch'&&on)triggerAttack('punch');
+      if(action==='kick'&&on)triggerAttack('kick');
+      btn.classList.toggle('active',on);
+    };
+    btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);set(true);});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,()=>set(false)));
+  });
+  startBtn.addEventListener('click',start);
+  function spawnEnemy(){
+    const lane=rand(Math.floor(world/100)+enemies.length+score);
+    enemies.push({x:W+30,y:ground,w:58,h:82,hp:1+(world>1700?1:0),stun:0,dead:false,attack:0,seed:lane});
+  }
+  function update(dt){
+    world+=dt*112;
+    player.anim+=dt*10;
+    player.cool=Math.max(0,player.cool-dt);
+    player.attackT=Math.max(0,player.attackT-dt);
+    if(player.attackT===0)player.attack='';
+    player.invuln=Math.max(0,player.invuln-dt);
+    player.face=keys.left?-1:keys.right?1:player.face;
+    if(keys.left)player.x-=dt*170;
+    if(keys.right)player.x+=dt*170;
+    player.x=Math.max(95,Math.min(430,player.x));
+    if(keys.jump&&player.onGround){player.vy=-410;player.onGround=false;sound(310,.09,'triangle',.022);}
+    keys.jump=false;
+    player.vy+=950*dt;player.y+=player.vy*dt;
+    if(player.y>=ground){player.y=ground;player.vy=0;player.onGround=true;}
+    if(keys.punch){triggerAttack('punch');keys.punch=false;}
+    if(keys.kick){triggerAttack('kick');keys.kick=false;}
+    spawnTimer-=dt;
+    if(spawnTimer<=0){spawnEnemy();spawnTimer=Math.max(.85,2.1-world/9000)+rand(score+world)*.9;}
+    enemies.forEach(e=>{
+      if(e.dead)return;
+      if(e.stun>0){e.stun-=dt;return;}
+      const dx=player.x-e.x;
+      if(Math.abs(dx)>53)e.x+=Math.sign(dx)*dt*(58+Math.min(35,world/1500));
+      else{
+        e.attack-=dt;
+        if(e.attack<=0&&player.invuln<=0&&Math.abs(player.y-e.y)<55){
+          health--;player.invuln=.9;e.attack=1.1;hitFlash=.2;sound(62,.18,'square',.06);updateHud();
+          if(health<=0)finish();
+        }
+      }
+    });
+    enemies=enemies.filter(e=>!e.dead&&e.x>-80);
+    hitFlash=Math.max(0,hitFlash-dt);
+    updateHud();
+  }
+  function drawBackground(){
+    ctx.fillStyle='#08090b';ctx.fillRect(0,0,W,H);
+    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#111319');g.addColorStop(.72,'#30201d');g.addColorStop(1,'#100d0d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // distant ruined skyline, generated deterministically as the world scrolls forever
+    const base=Math.floor(world/150),offset=world%150;
+    for(let i=-1;i<9;i++){
+      const n=base+i, x=i*150-offset;
+      const hh=75+rand(n+3)*105,ww=55+rand(n+9)*65;
+      ctx.fillStyle=rand(n+5)>.5?'#17191d':'#201719';
+      ctx.fillRect(x,ground-hh-34,ww,hh);
+      ctx.fillStyle='#5c2924';ctx.fillRect(x+ww*.2,ground-hh-22,5,14);
+      ctx.fillRect(x+ww*.62,ground-hh+8,4,10);
+      if(rand(n+13)>.55){ctx.fillStyle='#090a0d';ctx.beginPath();ctx.moveTo(x-12,ground-hh-34);ctx.lineTo(x+ww*.35,ground-hh-57);ctx.lineTo(x+ww+8,ground-hh-34);ctx.fill();}
+    }
+    // broken poles / cables
+    for(let i=-1;i<6;i++){
+      const x=i*230-(world*.45%230);
+      ctx.strokeStyle='#282326';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,ground-20);ctx.lineTo(x+8,ground-205);ctx.lineTo(x+80,ground-190);ctx.stroke();
+      ctx.strokeStyle='#4b2522';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+8,ground-205);ctx.quadraticCurveTo(x+100,ground-145,x+220,ground-195);ctx.stroke();
+    }
+    ctx.fillStyle='#211817';ctx.fillRect(0,ground,W,H-ground);
+    ctx.fillStyle='#5a2924';ctx.fillRect(0,ground,W,3);
+    for(let i=0;i<24;i++){
+      const x=(i*57-(world%57));
+      ctx.fillStyle=i%3===0?'#47201e':'#171314';ctx.fillRect(x,ground+26+(i%4)*12,22+(i%5)*7,2);
+    }
+    // distant red warning glow
+    const glow=ctx.createRadialGradient(760,230,8,760,230,260);glow.addColorStop(0,'rgba(146,23,17,.15)');glow.addColorStop(1,'rgba(146,23,17,0)');
+    ctx.fillStyle=glow;ctx.fillRect(480,0,480,ground);
+  }
+  function drawFighter(){
+    const im=sprites[selected],h=player.onGround?(keys.crouch?82:118):112,w=player.onGround?(keys.crouch?78:95):92;
+    const x=player.x-w/2,y=player.y-h;
+    if(player.invuln>0&&Math.floor(performance.now()/75)%2===0)ctx.globalAlpha=.35;
+    if(im.complete&&im.naturalWidth){
+      ctx.save();
+      if(fighters[selected].flip){ctx.translate(x+w,y);ctx.scale(-1,1);ctx.drawImage(im,0,0,w,h);}
+      else ctx.drawImage(im,x,y,w,h);
+      ctx.restore();
+    }else{
+      ctx.fillStyle='#c45a39';ctx.fillRect(x,y+15,w,h-15);ctx.fillStyle='#e7a17b';ctx.fillRect(x+25,y,w-40,32);
+    }
+    ctx.globalAlpha=1;
+    // attack arcs visibly communicate punch / kick and direction
+    if(player.attackT>0){
+      const reach=player.attack==='kick'?92:66;
+      ctx.strokeStyle=player.attack==='kick'?'#f0a45b':'#f15a4e';ctx.lineWidth=player.attack==='kick'?7:5;
+      ctx.beginPath();ctx.arc(player.x+player.face*28,player.y-(player.attack==='kick'?35:72),reach*.48,-.9,1.05);ctx.stroke();
+      ctx.fillStyle='rgba(236,70,53,.28)';ctx.fillRect(player.x+player.face*25,player.y-70,player.face*reach,player.attack==='kick'?18:10);
+    }
+    if(keys.crouch&&player.onGround){ctx.fillStyle='#d44c40';ctx.fillRect(player.x-24,player.y-8,48,3);}
+  }
+  function drawEnemy(e){
+    const x=e.x,y=e.y;
+    ctx.save();ctx.translate(x,y);
+    ctx.fillStyle='#09090b';ctx.fillRect(-20,-76,40,68);
+    ctx.fillStyle='#5a2926';ctx.fillRect(-17,-98,34,27);
+    ctx.fillStyle='#d45b45';ctx.fillRect(-12,-88,5,4);ctx.fillRect(7,-88,5,4);
+    ctx.fillStyle='#17171b';ctx.fillRect(-31,-67,13,39);ctx.fillRect(18,-67,13,39);
+    ctx.fillStyle='#09090b';ctx.fillRect(-18,-12,14,12);ctx.fillRect(5,-12,14,12);
+    ctx.fillStyle='#81312b';ctx.fillRect(-20,-73,40,4);
+    if(e.hp>1){ctx.fillStyle='#c74c40';ctx.fillRect(-20,-108,40,3);}
+    ctx.restore();
+  }
+  function draw(){
+    drawBackground();
+    enemies.forEach(drawEnemy);
+    drawFighter();
+    // CRT pass inside game viewport
+    ctx.fillStyle='rgba(0,0,0,.12)';
+    for(let y=0;y<H;y+=4)ctx.fillRect(0,y,W,1);
+    if(hitFlash>0){ctx.fillStyle='rgba(210,30,20,'+(hitFlash*1.1)+')';ctx.fillRect(0,0,W,H);}
+    const vignette=ctx.createRadialGradient(W/2,H/2,80,W/2,H/2,560);vignette.addColorStop(.65,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.52)');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
+  }
+  function loop(now){
+    if(!running)return;
+    const dt=Math.min(.034,(now-last)/1000||.016);last=now;
+    update(dt);draw();
+    if(running)raf=requestAnimationFrame(loop);
+  }
+  draw();
+  window.addEventListener('pagehide',()=>{running=false;cancelAnimationFrame(raf);});
+})();
+</script>
+
 </body>
 </html>
