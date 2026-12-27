@@ -528,26 +528,27 @@
 
     .lost-transmission{position:relative;margin:34px 0 28px;padding:22px 0 8px;border-top:1px solid rgba(181,9,8,.35);font-family:"Courier New",monospace}
     .lost-kicker{color:#d65a50;font-size:9px;letter-spacing:.22em}
-    .lost-title{margin:10px 0 8px;color:#eee1d8;font-size:clamp(23px,4vw,36px);letter-spacing:.1em;font-weight:400;text-shadow:0 0 18px rgba(181,9,8,.28)}
-    .lost-desc{max-width:680px;color:#a99b91;font-size:11px;line-height:1.8;letter-spacing:.05em}
-    .lost-select{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
-    .lost-fighter{display:flex;align-items:center;gap:12px;min-width:220px;padding:10px 14px;border:1px solid #4b2925;background:#0b0909;color:#ddd;cursor:pointer;text-align:left;font:10px "Courier New",monospace;letter-spacing:.12em}
-    .lost-fighter img{width:62px;height:68px;object-fit:contain;image-rendering:pixelated}
-    .lost-fighter[aria-pressed=true]{border-color:#d94b40;background:#210c0b;box-shadow:0 0 18px rgba(181,9,8,.2)}
+    .lost-game-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:10px 0 20px}
+    .lost-title{margin:0 0 8px;color:#eee1d8;font-size:clamp(23px,4vw,36px);letter-spacing:.1em;font-weight:400;text-shadow:0 0 18px rgba(181,9,8,.28)}
+    .lost-desc{max-width:680px;margin:0;color:#a99b91;font-size:11px;line-height:1.8;letter-spacing:.05em}
+    .lost-game-open{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:11px 15px;border:1px solid #8e3029;background:#160908;color:#e9e4dc;text-decoration:none;font:9px "Courier New",monospace;letter-spacing:.16em;white-space:nowrap;transition:background .2s,border-color .2s,box-shadow .2s}
+    .lost-game-open:hover,.lost-game-open:focus-visible{background:#35100e;border-color:#ef6256;box-shadow:0 0 18px rgba(181,9,8,.25);outline:none}
     .lost-game-shell{position:relative;border:1px solid #74312b;background:#050505;box-shadow:0 0 28px rgba(181,9,8,.12);overflow:hidden}
-    .lost-hud{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;color:#d66b60;background:#100707;font-size:9px;letter-spacing:.14em}
-    #lostCanvas{display:block;width:100%;height:auto;aspect-ratio:16/7;background:#080809;image-rendering:pixelated;touch-action:none}
-    .lost-overlay{position:absolute;inset:36px 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:20px;text-align:center;background:rgba(0,0,0,.72);color:#eee;font:11px "Courier New",monospace;letter-spacing:.14em}
-    .lost-overlay[hidden]{display:none}
-    .lost-overlay strong{font-size:clamp(18px,3vw,27px);color:#e45a50;letter-spacing:.12em}
-    .lost-start{padding:11px 18px;border:1px solid #a33b32;background:#210b0a;color:#eee;font:10px "Courier New",monospace;letter-spacing:.16em;cursor:pointer}
-    .lost-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
-    .lost-help{color:#897c75;font-size:9px;line-height:1.7}
-    .lost-pad{display:flex;gap:6px;flex-wrap:wrap}
-    .lost-pad button{min-width:48px;min-height:42px;padding:8px;border:1px solid #57302c;background:#100909;color:#e8d8d1;font:9px "Courier New",monospace;touch-action:none}
-    .lost-pad button:active,.lost-pad button.active{background:#671b17;border-color:#ef6659}
-    @media(max-width:600px){.lost-fighter{flex:1;min-width:135px;padding:8px}.lost-fighter img{width:48px;height:58px}.lost-hud{font-size:7px}.lost-pad{width:100%;justify-content:space-between}.lost-pad button{flex:1;min-width:0}}
-
+    .lost-game-status{min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;color:#d66b60;background:#100707;border-bottom:1px solid rgba(181,9,8,.28);font-size:8px;letter-spacing:.16em}
+    .lost-game-status span:first-child{display:inline-flex;align-items:center;gap:9px}
+    .lost-game-status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#c31a13;box-shadow:0 0 9px #e52d22;animation:terminalBlink 1s steps(2,end) infinite}
+    .lost-game-viewport{position:relative;width:100%;height:clamp(540px,74vh,820px);background:#050506}
+    #lostGameFrame{display:block;width:100%;height:100%;border:0;background:#050506}
+    .lost-game-note{margin:12px 0 0;color:#897c75;font-size:9px;line-height:1.8;letter-spacing:.08em}
+    .lost-game-note a{color:#d66b60;text-decoration:none;border-bottom:1px solid rgba(181,9,8,.55)}
+    .lost-game-note a:hover{color:#fff}
+    @media(max-width:700px){
+      .lost-game-heading{align-items:flex-start;flex-direction:column;gap:14px}
+      .lost-game-open{min-height:38px}
+      .lost-game-status{font-size:7px;letter-spacing:.1em}
+      .lost-game-viewport{height:70svh;min-height:500px;max-height:760px}
+    }
+    @media(prefers-reduced-motion:reduce){.lost-game-status i{animation:none}}
 
     /* Right-side retractable Spotify console */
     .spotify-section{position:fixed!important;z-index:10020;top:0;right:0;bottom:0;width:min(430px,92vw);max-width:100%;height:100vh;height:100dvh;margin:0!important;padding:0!important;display:block!important;opacity:1!important;transform:translateX(105%)!important;visibility:hidden;pointer-events:none;transition:transform .42s cubic-bezier(.2,.8,.2,1),visibility .42s;overflow-y:auto;overscroll-behavior:contain;background:rgba(5,5,6,.96);border-left:1px solid rgba(181,9,8,.55);box-shadow:-22px 0 65px rgba(0,0,0,.62)}
@@ -784,35 +785,31 @@
 
     <section class="lost-transmission" id="lostTransmission" aria-label="The Lost Transmission">
       <div class="lost-kicker">05 // CLASSIFIED SIDE-SCROLLING COMBAT</div>
-      <h3 class="lost-title">THE LOST TRANSMISSION</h3>
-      <p class="lost-desc">Mały brawler 2D. Wybierz postać i przedzieraj się przez postapokaliptyczne pustkowia. Świat generuje się bez końca — transmisja nie ma końca.</p>
-      <div class="lost-select" role="group" aria-label="Wybór postaci">
-        <button class="lost-fighter" type="button" data-fighter="guitarist" aria-pressed="true">
-          <img src="assets/fighter-guitarist.png" alt="Gitarzysta"/>
-          <span>01 / GUITARIST</span>
-        </button>
-        <button class="lost-fighter" type="button" data-fighter="vocalist" aria-pressed="false">
-          <img src="assets/fighter-vocalist.png" alt="Wokalista"/>
-          <span>02 / VOCALIST</span>
-        </button>
+      <div class="lost-game-heading">
+        <div>
+          <h3 class="lost-title">THE LOST TRANSMISSION</h3>
+          <p class="lost-desc">Wybierz jednego z muzyków WYROKU i przedzieraj się przez postapokaliptyczne pustkowia. Świat nie kończy transmisji.</p>
+        </div>
+        <a class="lost-game-open" href="https://the-lost-transmission.replit.app/" target="_blank" rel="noopener noreferrer">OPEN FULL TRANSMISSION ↗</a>
       </div>
       <div class="lost-game-shell">
-        <div class="lost-hud"><span id="lostHealth">VITALS ♥♥♥</span><span id="lostDistance">DISTANCE 0000 M</span><span id="lostScore">KILLS 000</span></div>
-        <canvas id="lostCanvas" width="960" height="420" aria-label="The Lost Transmission – arena gry"></canvas>
-        <div class="lost-overlay" id="lostOverlay">
-          <strong id="lostOverlayTitle">TRANSMISSION LOST</strong>
-          <span id="lostOverlayText">WYBIERZ POSTAĆ I ROZPOCZNIJ PRZEBIJANIE SIĘ PRZEZ PUSTKOWIA.</span>
-          <button class="lost-start" id="lostStart" type="button">START TRANSMISSION</button>
+        <div class="lost-game-status">
+          <span><i aria-hidden="true"></i> CHANNEL 420 // LIVE GAME SIGNAL</span>
+          <span>WYROK COMBAT SIMULATION</span>
+        </div>
+        <div class="lost-game-viewport">
+          <iframe
+            id="lostGameFrame"
+            data-src="https://the-lost-transmission.replit.app/"
+            title="THE LOST TRANSMISSION — WYROK"
+            loading="lazy"
+            allow="autoplay; fullscreen; gamepad"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
         </div>
       </div>
-      <div class="lost-controls">
-        <div class="lost-help">A / D lub ← / →: ruch · J: pięść · K: kopnięcie<br>S / ↓: kucanie · W / ↑ / SPACE: skok</div>
-        <div class="lost-pad" aria-label="Sterowanie dotykowe">
-          <button type="button" data-action="left">◀</button><button type="button" data-action="right">▶</button>
-          <button type="button" data-action="punch">PUNCH</button><button type="button" data-action="kick">KICK</button>
-          <button type="button" data-action="crouch">CROUCH</button><button type="button" data-action="jump">JUMP</button>
-        </div>
-      </div>
+      <p class="lost-game-note">STEROWANIE: A / D lub ← / → — ruch · W / S — zmiana głębi · SPACE — skok · J / K — ataki. Na telefonie użyj panelu dotykowego w grze. <a href="https://the-lost-transmission.replit.app/" target="_blank" rel="noopener noreferrer">OPEN IN A SEPARATE WINDOW ↗</a></p>
     </section>
 
     <div class="secret-foot">420.000 MHz // NO RECORD // NO TRACE</div>
@@ -1547,231 +1544,21 @@
 
 <script>
 (() => {
-  const canvas=document.getElementById('lostCanvas');
-  if(!canvas)return;
-  const ctx=canvas.getContext('2d');
-  const W=960,H=420,ground=344;
-  const overlay=document.getElementById('lostOverlay');
-  const overlayTitle=document.getElementById('lostOverlayTitle');
-  const overlayText=document.getElementById('lostOverlayText');
-  const startBtn=document.getElementById('lostStart');
-  const healthEl=document.getElementById('lostHealth');
-  const distanceEl=document.getElementById('lostDistance');
-  const scoreEl=document.getElementById('lostScore');
-  const fighters={
-    guitarist:{src:'assets/fighter-guitarist.png',flip:false},
-    vocalist:{src:'assets/fighter-vocalist.png',flip:true}
+  const frame = document.getElementById('lostGameFrame');
+  if (!frame) return;
+
+  let started = false;
+  const connectTransmission = () => {
+    if (started) return;
+    const source = frame.dataset.src;
+    if (!source) return;
+    started = true;
+    frame.src = source;
   };
-  const sprites={};
-  Object.entries(fighters).forEach(([key,data])=>{const im=new Image();im.src=data.src;sprites[key]=im;});
-  let selected='guitarist',running=false,last=0,raf=0,world=0,score=0,health=3,spawnTimer=1.2,hitFlash=0,gameAudio=null,sfx=.42;
-  const keys={left:false,right:false,crouch:false,jump:false,punch:false,kick:false};
-  const player={x:225,y:ground,w:86,h:112,vy:0,onGround:true,face:1,attack:'',attackT:0,cool:0,invuln:0,anim:0};
-  let enemies=[];
-  const rand=(n)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
-  function sound(freq=110,dur=.1,type='sawtooth',vol=.035){
-    try{
-      gameAudio=gameAudio||new (window.AudioContext||window.webkitAudioContext)();
-      if(gameAudio.state==='suspended')gameAudio.resume();
-      const o=gameAudio.createOscillator(),g=gameAudio.createGain();
-      o.type=type;o.frequency.setValueAtTime(freq,gameAudio.currentTime);
-      o.frequency.exponentialRampToValueAtTime(Math.max(35,freq*.48),gameAudio.currentTime+dur);
-      g.gain.setValueAtTime(.0001,gameAudio.currentTime);g.gain.linearRampToValueAtTime(vol*sfx,gameAudio.currentTime+.008);g.gain.exponentialRampToValueAtTime(.0001,gameAudio.currentTime+dur);
-      o.connect(g);g.connect(gameAudio.destination);o.start();o.stop(gameAudio.currentTime+dur+.02);
-    }catch(e){}
-  }
-  window.addEventListener('wyrok:volume',e=>{if(e.detail&&Number.isFinite(e.detail.level))sfx=Math.max(0,Math.min(1,e.detail.level));});
-  function reset(){
-    world=0;score=0;health=3;spawnTimer=.8;hitFlash=0;enemies=[];
-    Object.assign(player,{x:225,y:ground,vy:0,onGround:true,face:1,attack:'',attackT:0,cool:0,invuln:0,anim:0});
-    updateHud();
-  }
-  function updateHud(){
-    healthEl.textContent='VITALS '+'♥'.repeat(health)+'♡'.repeat(3-health);
-    distanceEl.textContent='DISTANCE '+String(Math.floor(world/18)).padStart(4,'0')+' M';
-    scoreEl.textContent='KILLS '+String(score).padStart(3,'0');
-  }
-  function start(){
-    reset();running=true;overlay.hidden=true;last=performance.now();sound(95,.22,'sawtooth',.045);sound(190,.16,'triangle',.03);cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
-  }
-  function finish(){
-    running=false;overlay.hidden=false;overlayTitle.textContent='SIGNAL TERMINATED';
-    overlayText.textContent='DYSTANS '+Math.floor(world/18)+' M  //  ELIMINACJE '+score+' // SPRÓBUJ PONOWNIE';
-    startBtn.textContent='RESTART TRANSMISSION';sound(75,.5,'square',.055);
-  }
-  function triggerAttack(kind){
-    if(!running||player.cool>0)return;
-    player.attack=kind;player.attackT=kind==='kick'?.34:.25;player.cool=kind==='kick'?.48:.34;
-    sound(kind==='kick'?145:230,kind==='kick'?.16:.11,kind==='kick'?'sawtooth':'square',kind==='kick'?.05:.035);
-    const reach=kind==='kick'?100:76;
-    enemies.forEach(e=>{
-      if(!e.dead&&Math.abs(e.x-player.x)<reach&&Math.abs((e.y||ground)-player.y)<65){
-        e.hp-=1;e.stun=.24;e.x+=player.face*24;
-        if(e.hp<=0){e.dead=true;score++;sound(82,.2,'square',.045);}
-      }
-    });
-    updateHud();
-  }
-  function keyAction(code,down){
-    if(code==='ArrowLeft'||code==='KeyA')keys.left=down;
-    if(code==='ArrowRight'||code==='KeyD')keys.right=down;
-    if(code==='ArrowDown'||code==='KeyS')keys.crouch=down;
-    if(code==='KeyJ')keys.punch=down;
-    if(code==='KeyK')keys.kick=down;
-    if((code==='ArrowUp'||code==='KeyW'||code==='Space')&&down)keys.jump=true;
-  }
-  document.addEventListener('keydown',e=>{
-    if(!running)return;
-    if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Space'].includes(e.code))e.preventDefault();
-    if(e.repeat)return;
-    keyAction(e.code,true);
-    if(e.code==='KeyJ')triggerAttack('punch');
-    if(e.code==='KeyK')triggerAttack('kick');
-  });
-  document.addEventListener('keyup',e=>keyAction(e.code,false));
-  document.querySelectorAll('.lost-fighter').forEach(btn=>btn.addEventListener('click',()=>{
-    if(running)return;
-    selected=btn.dataset.fighter;
-    document.querySelectorAll('.lost-fighter').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-    sound(260,.09,'triangle',.025);
-  }));
-  document.querySelectorAll('.lost-pad button').forEach(btn=>{
-    const action=btn.dataset.action;
-    const set=(on)=>{
-      if(action==='left')keys.left=on;
-      if(action==='right')keys.right=on;
-      if(action==='crouch')keys.crouch=on;
-      if(action==='jump'&&on)keys.jump=true;
-      if(action==='punch'&&on)triggerAttack('punch');
-      if(action==='kick'&&on)triggerAttack('kick');
-      btn.classList.toggle('active',on);
-    };
-    btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);set(true);});
-    ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,()=>set(false)));
-  });
-  startBtn.addEventListener('click',start);
-  function spawnEnemy(){
-    const lane=rand(Math.floor(world/100)+enemies.length+score);
-    enemies.push({x:W+30,y:ground,w:58,h:82,hp:1+(world>1700?1:0),stun:0,dead:false,attack:0,seed:lane});
-  }
-  function update(dt){
-    world+=dt*112;
-    player.anim+=dt*10;
-    player.cool=Math.max(0,player.cool-dt);
-    player.attackT=Math.max(0,player.attackT-dt);
-    if(player.attackT===0)player.attack='';
-    player.invuln=Math.max(0,player.invuln-dt);
-    player.face=keys.left?-1:keys.right?1:player.face;
-    if(keys.left)player.x-=dt*170;
-    if(keys.right)player.x+=dt*170;
-    player.x=Math.max(95,Math.min(430,player.x));
-    if(keys.jump&&player.onGround){player.vy=-410;player.onGround=false;sound(310,.09,'triangle',.022);}
-    keys.jump=false;
-    player.vy+=950*dt;player.y+=player.vy*dt;
-    if(player.y>=ground){player.y=ground;player.vy=0;player.onGround=true;}
-    if(keys.punch){triggerAttack('punch');keys.punch=false;}
-    if(keys.kick){triggerAttack('kick');keys.kick=false;}
-    spawnTimer-=dt;
-    if(spawnTimer<=0){spawnEnemy();spawnTimer=Math.max(.85,2.1-world/9000)+rand(score+world)*.9;}
-    enemies.forEach(e=>{
-      if(e.dead)return;
-      if(e.stun>0){e.stun-=dt;return;}
-      const dx=player.x-e.x;
-      if(Math.abs(dx)>53)e.x+=Math.sign(dx)*dt*(58+Math.min(35,world/1500));
-      else{
-        e.attack-=dt;
-        if(e.attack<=0&&player.invuln<=0&&Math.abs(player.y-e.y)<55){
-          health--;player.invuln=.9;e.attack=1.1;hitFlash=.2;sound(62,.18,'square',.06);updateHud();
-          if(health<=0)finish();
-        }
-      }
-    });
-    enemies=enemies.filter(e=>!e.dead&&e.x>-80);
-    hitFlash=Math.max(0,hitFlash-dt);
-    updateHud();
-  }
-  function drawBackground(){
-    ctx.fillStyle='#08090b';ctx.fillRect(0,0,W,H);
-    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#111319');g.addColorStop(.72,'#30201d');g.addColorStop(1,'#100d0d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    // distant ruined skyline, generated deterministically as the world scrolls forever
-    const base=Math.floor(world/150),offset=world%150;
-    for(let i=-1;i<9;i++){
-      const n=base+i, x=i*150-offset;
-      const hh=75+rand(n+3)*105,ww=55+rand(n+9)*65;
-      ctx.fillStyle=rand(n+5)>.5?'#17191d':'#201719';
-      ctx.fillRect(x,ground-hh-34,ww,hh);
-      ctx.fillStyle='#5c2924';ctx.fillRect(x+ww*.2,ground-hh-22,5,14);
-      ctx.fillRect(x+ww*.62,ground-hh+8,4,10);
-      if(rand(n+13)>.55){ctx.fillStyle='#090a0d';ctx.beginPath();ctx.moveTo(x-12,ground-hh-34);ctx.lineTo(x+ww*.35,ground-hh-57);ctx.lineTo(x+ww+8,ground-hh-34);ctx.fill();}
-    }
-    // broken poles / cables
-    for(let i=-1;i<6;i++){
-      const x=i*230-(world*.45%230);
-      ctx.strokeStyle='#282326';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,ground-20);ctx.lineTo(x+8,ground-205);ctx.lineTo(x+80,ground-190);ctx.stroke();
-      ctx.strokeStyle='#4b2522';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+8,ground-205);ctx.quadraticCurveTo(x+100,ground-145,x+220,ground-195);ctx.stroke();
-    }
-    ctx.fillStyle='#211817';ctx.fillRect(0,ground,W,H-ground);
-    ctx.fillStyle='#5a2924';ctx.fillRect(0,ground,W,3);
-    for(let i=0;i<24;i++){
-      const x=(i*57-(world%57));
-      ctx.fillStyle=i%3===0?'#47201e':'#171314';ctx.fillRect(x,ground+26+(i%4)*12,22+(i%5)*7,2);
-    }
-    // distant red warning glow
-    const glow=ctx.createRadialGradient(760,230,8,760,230,260);glow.addColorStop(0,'rgba(146,23,17,.15)');glow.addColorStop(1,'rgba(146,23,17,0)');
-    ctx.fillStyle=glow;ctx.fillRect(480,0,480,ground);
-  }
-  function drawFighter(){
-    const im=sprites[selected],h=player.onGround?(keys.crouch?82:118):112,w=player.onGround?(keys.crouch?78:95):92;
-    const x=player.x-w/2,y=player.y-h;
-    if(player.invuln>0&&Math.floor(performance.now()/75)%2===0)ctx.globalAlpha=.35;
-    if(im.complete&&im.naturalWidth){
-      ctx.save();
-      if(fighters[selected].flip){ctx.translate(x+w,y);ctx.scale(-1,1);ctx.drawImage(im,0,0,w,h);}
-      else ctx.drawImage(im,x,y,w,h);
-      ctx.restore();
-    }else{
-      ctx.fillStyle='#c45a39';ctx.fillRect(x,y+15,w,h-15);ctx.fillStyle='#e7a17b';ctx.fillRect(x+25,y,w-40,32);
-    }
-    ctx.globalAlpha=1;
-    // attack arcs visibly communicate punch / kick and direction
-    if(player.attackT>0){
-      const reach=player.attack==='kick'?92:66;
-      ctx.strokeStyle=player.attack==='kick'?'#f0a45b':'#f15a4e';ctx.lineWidth=player.attack==='kick'?7:5;
-      ctx.beginPath();ctx.arc(player.x+player.face*28,player.y-(player.attack==='kick'?35:72),reach*.48,-.9,1.05);ctx.stroke();
-      ctx.fillStyle='rgba(236,70,53,.28)';ctx.fillRect(player.x+player.face*25,player.y-70,player.face*reach,player.attack==='kick'?18:10);
-    }
-    if(keys.crouch&&player.onGround){ctx.fillStyle='#d44c40';ctx.fillRect(player.x-24,player.y-8,48,3);}
-  }
-  function drawEnemy(e){
-    const x=e.x,y=e.y;
-    ctx.save();ctx.translate(x,y);
-    ctx.fillStyle='#09090b';ctx.fillRect(-20,-76,40,68);
-    ctx.fillStyle='#5a2926';ctx.fillRect(-17,-98,34,27);
-    ctx.fillStyle='#d45b45';ctx.fillRect(-12,-88,5,4);ctx.fillRect(7,-88,5,4);
-    ctx.fillStyle='#17171b';ctx.fillRect(-31,-67,13,39);ctx.fillRect(18,-67,13,39);
-    ctx.fillStyle='#09090b';ctx.fillRect(-18,-12,14,12);ctx.fillRect(5,-12,14,12);
-    ctx.fillStyle='#81312b';ctx.fillRect(-20,-73,40,4);
-    if(e.hp>1){ctx.fillStyle='#c74c40';ctx.fillRect(-20,-108,40,3);}
-    ctx.restore();
-  }
-  function draw(){
-    drawBackground();
-    enemies.forEach(drawEnemy);
-    drawFighter();
-    // CRT pass inside game viewport
-    ctx.fillStyle='rgba(0,0,0,.12)';
-    for(let y=0;y<H;y+=4)ctx.fillRect(0,y,W,1);
-    if(hitFlash>0){ctx.fillStyle='rgba(210,30,20,'+(hitFlash*1.1)+')';ctx.fillRect(0,0,W,H);}
-    const vignette=ctx.createRadialGradient(W/2,H/2,80,W/2,H/2,560);vignette.addColorStop(.65,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.52)');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
-  }
-  function loop(now){
-    if(!running)return;
-    const dt=Math.min(.034,(now-last)/1000||.016);last=now;
-    update(dt);draw();
-    if(running)raf=requestAnimationFrame(loop);
-  }
-  draw();
-  window.addEventListener('pagehide',()=>{running=false;cancelAnimationFrame(raf);});
+
+  window.addEventListener('wyrok:secret-unlocked', connectTransmission, { once: true });
+  const secret = document.getElementById('secretFrequency');
+  if (secret && !secret.hidden) connectTransmission();
 })();
 </script>
 
